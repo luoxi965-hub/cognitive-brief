@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English Documentation (README.md)</a> · <strong>简体中文</strong> · <a href="./docs/whitepaper.md">架构与数学白皮书（670+ 行）</a> · <a href="./examples/index.html">早会总控与复利星图</a> · <a href="./examples/playground.html">浏览器实时编译工坊</a>
+  <a href="./README.md">English Documentation (README.md)</a> · <strong>简体中文</strong> · <a href="./docs/whitepaper.md">架构与数学白皮书（670+ 行）</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">早会总控与复利星图</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">浏览器实时编译工坊</a>
 </p>
 
 > **拒绝把 5 万字深度调研压成丢失边界条件的 3 句话有损摘要（TL;DR）。**  
@@ -57,9 +57,9 @@ flowchart LR
 | 8 | **`meeting_debrief`** | 高噪商务会谈 / 客户访谈 ASR 逐字稿解码 | **ASR 行业黑话勘误条** + **表面原话 vs 潜台词 vs 应对三列矩阵** + **硬共识/灰区对照** + **球权归属看板** | [`08_medtech_clinical_debrief.html`](./examples/08_medtech_clinical_debrief.html) |
 
 配套三大平台级离线单页应用：
-- **[`examples/index.html`](./examples/index.html)** —— **CEO 早会跨项目认知总控舱**：集成 **「跨项目战略复利星图（Portfolio Synergy Graph）」**（纯离线零重叠 SVG 贝塞尔星座拓扑，将跨行业项目聚类至三大底层复利引擎）与免跳页 **30 秒速览批阅抽屉**。
-- **[`examples/playground.html`](./examples/playground.html)** —— **零服务端浏览器实时认知体检与编译工坊**：无需安装 Python，左侧一键切换 8 大母型真实 JSON、一键模拟门禁违规压测，右侧实时运行原生 JS 6 维认知负荷 Linter 并预览活体画布。
-- **[`examples/benchmark_10x.html`](./examples/benchmark_10x.html)** —— **15× 认知压缩演进实证与学术基准页**：完整呈现 `G0 → G8` 八代协议演进数据与 6 大经典论文工程映射。
+- **[`examples/index.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/)** —— **CEO 早会跨项目认知总控舱**：集成 **「跨项目战略复利星图（Portfolio Synergy Graph）」**（纯离线零重叠 SVG 贝塞尔星座拓扑，将跨行业项目聚类至三大底层复利引擎）与免跳页 **30 秒速览批阅抽屉**。
+- **[`examples/playground.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html)** —— **零服务端浏览器实时认知体检与编译工坊**：无需安装 Python，左侧一键切换 8 大母型真实 JSON、一键模拟门禁违规压测，右侧实时运行原生 JS 6 维认知负荷 Linter 并预览活体画布。
+- **[`examples/benchmark_10x.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/benchmark_10x.html)** —— **15× 认知压缩演进实证与学术基准页**：完整呈现 `G0 → G8` 八代协议演进数据与 6 大经典论文工程映射。
 
 ---
 
