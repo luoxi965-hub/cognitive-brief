@@ -5,11 +5,27 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English Documentation (README.md)</a> · <strong>简体中文</strong> · <a href="./docs/whitepaper.md">架构与数学白皮书（670+ 行）</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">早会总控与复利星图</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">浏览器实时编译工坊</a>
+  <a href="./README.md">English Documentation (README.md)</a> · <strong>简体中文</strong> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=zh">官方宣传片（中 / EN）</a> · <a href="./docs/whitepaper.md">架构与数学白皮书（670+ 行）</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">早会总控与复利星图</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">浏览器实时编译工坊</a>
 </p>
 
 > **拒绝把 5 万字深度调研压成丢失边界条件的 3 句话有损摘要（TL;DR）。**  
 > 在多 Agent 并发调研时代，AI 生产 5 万字报告只需 15 分钟，但人类决策者的工作记忆上限永远锁死在 **$4 \pm 1$ 个意义组块**（Cowan, 2001）。**Brief IR** 借鉴现代编译器（LLVM IR）思想，把人类大脑视为目标执行硬件——通过强类型协议与 7 道认知负荷硬门禁，将万字商业调研、竞品评估、财务预算、合规核查与高噪会议 ASR 逐字稿，无损编译为**可溯源、可推演、100% 零外链离线的活体决策简报（Living Decision Brief）**，并支持**一键物理剥离内部底牌导出对外客户汇报版 HTML**。
+
+### 官方宣传片（1080p · 中英双语）
+
+<p align="center">
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=zh">
+    <img src="./examples/assets/cover_16x9_zh.jpg" alt="观看 Brief IR v1.6 官方宣传片（简体中文 / English）" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=zh"><strong>▶ 在线观看（简体中文 · 1:42）</strong></a> ·
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=en"><strong>▶ Watch Online (English · 1:30)</strong></a> ·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_zh_1080p.mp4">中文 1080p MP4</a>（<a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_zh_1080p.srt">SRT 字幕</a>）·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_en_1080p.mp4">English 1080p MP4</a>（<a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_en_1080p.srt">SRT</a>）·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/tag/v1.6.0">Release v1.6.0</a>
+</p>
 
 ---
 

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README_ZH.md">简体中文旗舰文档 (README_ZH.md)</a> · <a href="./docs/whitepaper.md">Architecture Whitepaper (670+ Lines)</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">Live Showcase Hub</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">Browser Live Playground</a>
+  <strong>English</strong> · <a href="./README_ZH.md">简体中文旗舰文档 (README_ZH.md)</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=en">Launch Film (EN / 中文)</a> · <a href="./docs/whitepaper.md">Architecture Whitepaper (670+ Lines)</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">Live Showcase Hub</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">Browser Live Playground</a>
 </p>
 
 <p align="center">
@@ -17,6 +17,22 @@
 
 > **Stop summarizing 50,000-word AI research into lossy 3-bullet TL;DRs.**  
 > In the multi-agent era, LLMs generate tens of thousands of words in minutes, while human working memory remains biologically locked at **$4 \pm 1$ chunks** (Cowan, 2001). **Brief IR** treats the human brain as a target hardware architecture—compiling sprawling research, competitive teardowns, financial models, regulatory audits, and noisy meeting transcripts into **verifiable, task-isomorphic, 100% offline Living Decision Briefs** with **1-click physical sanitization for external client sharing**.
+
+### Official Launch Film (90s · English & 中文)
+
+<p align="center">
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=en">
+    <img src="./examples/assets/cover_16x9_en.jpg" alt="Watch the Brief IR v1.6 Official Launch Film (EN / 中文)" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=en"><strong>▶ Watch Online (English · 1:30)</strong></a> ·
+  <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/promo.html?lang=zh"><strong>▶ 在线观看（简体中文 · 1:42）</strong></a> ·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_en_1080p.mp4">English 1080p MP4</a> (<a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_en_1080p.srt">SRT</a>) ·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_zh_1080p.mp4">中文 1080p MP4</a> (<a href="https://github.com/luoxi965-hub/cognitive-brief/releases/download/v1.6.0/brief_ir_promo_zh_1080p.srt">SRT</a>) ·
+  <a href="https://github.com/luoxi965-hub/cognitive-brief/releases/tag/v1.6.0">Release v1.6.0</a>
+</p>
 
 ---
 

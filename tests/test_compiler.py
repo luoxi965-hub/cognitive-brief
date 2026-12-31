@@ -477,12 +477,12 @@ class OpenSourceCompilerTestCase(unittest.TestCase):
 
         self.assertEqual(covered, cb.ALLOWED_ARCHETYPES)
 
-        for app_page in ("index.html", "playground.html", "benchmark_10x.html"):
+        for app_page in ("index.html", "playground.html", "benchmark_10x.html", "promo.html"):
             self.assertTrue((ex_dir / app_page).exists(), f"Missing {app_page} in examples/")
 
-        # Static 0-dead-link verification across all 11 HTML files in examples/
+        # Static 0-dead-link verification across all 12 HTML files in examples/
         html_files = sorted(ex_dir.glob("*.html"))
-        self.assertEqual(len(html_files), 11)
+        self.assertEqual(len(html_files), 12)
         rel_link_re = re.compile(r'(?:href|src)="(\.\.?/[^"#?]+)')
         for hp in html_files:
             txt = hp.read_text(encoding="utf-8")
@@ -500,6 +500,7 @@ class OpenSourceCompilerTestCase(unittest.TestCase):
         self.assertEqual(len(entries), 8)
         hub_html = ch.build_hub_html(entries)
         self.assertIn('id="synergy-constellation-svg"', hub_html)
+        self.assertIn("./promo.html?lang=zh", hub_html)
         self.assertIn("./playground.html", hub_html)
         self.assertIn("./benchmark_10x.html", hub_html)
 
