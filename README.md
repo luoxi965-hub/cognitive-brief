@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README_ZH.md">简体中文旗舰文档 (README_ZH.md)</a> · <a href="./docs/whitepaper.md">Architecture Whitepaper (670+ Lines)</a> · <a href="./examples/index.html">Live Showcase Hub</a> · <a href="./examples/playground.html">Browser Live Playground</a>
+  <strong>English</strong> · <a href="./README_ZH.md">简体中文旗舰文档 (README_ZH.md)</a> · <a href="./docs/whitepaper.md">Architecture Whitepaper (670+ Lines)</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/">Live Showcase Hub</a> · <a href="https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html">Browser Live Playground</a>
 </p>
 
 <p align="center">
@@ -49,9 +49,9 @@ Every brief in [`examples/`](./examples/) is a 100% self-contained, zero-CDN off
 | 8 | **`meeting_debrief`** | Noisy ASR client/partner meeting transcript decoding | **ASR Jargon Errata Bar** + **Surface-Quote vs. Subtext vs. Counter-Play Matrix** + **Consensus/Gray-Zone Split** + **Ball-in-Court Tracker** | [`08_medtech_clinical_debrief.html`](./examples/08_medtech_clinical_debrief.html) |
 
 Plus three portfolio-level offline web apps in [`examples/`](./examples/):
-- **[`examples/index.html`](./examples/index.html)** — **CEO Morning Hub & Portfolio Synergy Constellation**: zero-navigation 30-second Quick Peek approval drawer + interactive zero-overlap SVG Bezier constellation clustering projects around 3 strategic compounding engines.
-- **[`examples/playground.html`](./examples/playground.html)** — **Zero-Server Browser Live Studio**: no Python required; load any of the 8 archetype templates, test 1-click gate-violation injection, and run the 6-dimension JS Cognitive Load Linter live in your browser.
-- **[`examples/benchmark_10x.html`](./examples/benchmark_10x.html)** — **Empirical Evolution & Academic Benchmark**: tracks 8 protocol generations (`G0` → `G8`) and maps 6 classic HCI / cognitive science papers to concrete compiler gates.
+- **[`examples/index.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/)** — **CEO Morning Hub & Portfolio Synergy Constellation**: zero-navigation 30-second Quick Peek approval drawer + interactive zero-overlap SVG Bezier constellation clustering projects around 3 strategic compounding engines.
+- **[`examples/playground.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/playground.html)** — **Zero-Server Browser Live Studio**: no Python required; load any of the 8 archetype templates, test 1-click gate-violation injection, and run the 6-dimension JS Cognitive Load Linter live in your browser.
+- **[`examples/benchmark_10x.html`](https://luoxi965-hub.github.io/cognitive-brief/examples/benchmark_10x.html)** — **Empirical Evolution & Academic Benchmark**: tracks 8 protocol generations (`G0` → `G8`) and maps 6 classic HCI / cognitive science papers to concrete compiler gates.
 
 ---
 
