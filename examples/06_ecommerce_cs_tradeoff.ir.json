@@ -1,0 +1,827 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "亚马逊中东站智能客服技术架构选型与 FDE 商业化决策简报",
+    "subtitle": "Amazon.ae/.sa 3D 打印机售后 × 四大架构动态权重赛马 × 三抽屉零串型与三段式试点报价｜52,535 字源稿 v1.4 压缩版",
+    "kind": "decision",
+    "archetype": "tradeoff_decision",
+    "schema_hook": "就像给跨国急诊室配熟背机型手册的副手：先查清病历拟双语处方，医生签字才发药。",
+    "source_words": 52535,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "fde_lead",
+        "label": "FDE 架构与商业操盘视角",
+        "focus": "规避恒洁重度驻场与 RPA/按条计价巨坑，用三抽屉策略 Skill + 代码硬闸门吃下 ¥3,000 诊断与 ¥15,000 试点高毛利闭环"
+      },
+      {
+        "id": "seller_ops",
+        "label": "卖家老板与客服主管视角",
+        "focus": "守住账号 0 封店红线与 24h SLA，杜绝 3D 打印机跨代串型号误退，让 15+ 客服浏览器零安装高效审稿"
+      }
+    ],
+    "source_files": [
+      "corpus/06_ecommerce_ai_support/source_doc_01.md",
+      "corpus/06_ecommerce_ai_support/source_doc_02.md",
+      "corpus/06_ecommerce_ai_support/source_doc_03.md",
+      "corpus/06_ecommerce_ai_support/source_doc_04.md",
+      "corpus/06_ecommerce_ai_support/source_doc_05.md",
+      "corpus/06_ecommerce_ai_support/source_doc_06.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "SP-API",
+      "aliases": [
+        "Messaging API",
+        "Messaging Automations API"
+      ],
+      "plain_explain": "亚马逊官方卖家伙伴接口：Messaging API 仅能按订单主动发少数规定模板，完全没有读取买家入站来信收件箱的接口。",
+      "why_it_matters": "直接证伪了“纯靠官方 API 自研收件箱”的幻想，入站消息必须走亚马逊官方匿名邮件中继或现成 ERP 工具。"
+    },
+    {
+      "term": "邮件中继",
+      "aliases": [
+        "匿名邮件中继",
+        "amazonses"
+      ],
+      "plain_explain": "亚马逊把买家站内信通过 @marketplace.amazon.com 匿名别名转发至卖家授权客服邮箱，原链回信自动同步回后台。",
+      "why_it_matters": "Demo 第 1 页已实测跑通 Amazon.ae 真实买家来信，完整带出订单号、ASIN、品名与买家正文。"
+    },
+    {
+      "term": "24h SLA",
+      "aliases": [
+        "A-to-z",
+        "ODR"
+      ],
+      "plain_explain": "亚马逊强制要求含周末节假日在内 24 小时实质回复买家（自动应答“已收到”不计入），超 48 小时买家可发起 A-to-z 索赔拉高订单缺陷率 ODR。",
+      "why_it_matters": "AI 客服的核心价值不是无人秒回，而是缩短人工查资料拟稿耗时并配合 12h/18h/22h 三级倒计时防漏单。"
+    },
+    {
+      "term": "SMA",
+      "aliases": [
+        "Seller Messaging Assistant",
+        "CSBA"
+      ],
+      "plain_explain": "亚马逊后台免费的原生自动应答助手（买家点联系卖家时按 ASIN 先弹常见问答）；CSBA 则是官方自发货代管客服。",
+      "why_it_matters": "第 0 步应先免费配好 SMA 拦掉固定问答，剩余 ≥300–1,600 会话/月的高客单复杂售后才是 FDE 真正该切的价值区。"
+    },
+    {
+      "term": "三抽屉知识库",
+      "aliases": [
+        "策略Skill",
+        "三抽屉"
+      ],
+      "plain_explain": "60% 机型参数走 JSON 按 ASIN 精确查表、30% 售后流程走 Markdown 策略 Skill 整篇注入、仅 10% 厚维修手册走按型号硬过滤的轻量检索。",
+      "why_it_matters": "彻底根治纯向量 RAG 把 CFS 与 CFS 2 两代 3D 打印机配件参数张冠李戴的致命幻觉，同时吃满前缀缓存降本提速。"
+    },
+    {
+      "term": "代码合规闸门",
+      "aliases": [
+        "硬合规闸门",
+        "L3永远人工"
+      ],
+      "plain_explain": "发信前由确定性正则与独立校验模型硬拦截站外链接、联系方式、Emoji、索评改评词与无授权退款承诺；涉退款/冒烟触电/差评一律 L3 推飞书转主管。",
+      "why_it_matters": "亚马逊对站内信内容违规零容忍（重则禁言封店），绝不能把店铺生死押在 Prompt 软约束上。"
+    },
+    {
+      "term": "DPP",
+      "aliases": [
+        "数据保护政策",
+        "渗透测试"
+      ],
+      "plain_explain": "亚马逊 SP-API 数据保护政策：要求买家 PII 最长留存不超过 30 天、全程加密，且第三方多租户服务商须承受高昂的年度渗透测试合规重担。",
+      "why_it_matters": "决定对外商业化绝不做大而全多租户 SaaS，而走「单客户 Docker 私有化轻量工作台 + 品类策略 Skill 包」，入模前本地脱敏。"
+    },
+    {
+      "term": "FastGPT",
+      "aliases": [
+        "Eureka工作台"
+      ],
+      "plain_explain": "国内开源团队 Labring 开发的 RAG 与可视化工作流平台（与 OpenAI 无血缘关系）；业务合作方已用 Codex + FastGPT 跑通本机 18765 端口Eureka演示台。",
+      "why_it_matters": "做 0→1 演示极快，但生产环境应将其降级为长说明书外挂检索器，主回复大脑改由代码精确查表 + 策略 Skill 接管，且严禁用单机 Codex 账号跑生产并发。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "拍板「授权邮件中继+只读查单+三抽屉Skill+代码硬闸门+人工审核」架构，走¥3千诊断+¥1.5万试点。",
+    "delta": "SP-API无收信接口且Amazon.ae邮件中继带全正文已实测跑通；禁碰RPA抓屏与全自动直发，用精确查表消灭3D打印机跨代串型号。",
+    "actions": [
+      {
+        "id": "acs-act-1",
+        "text": "收到老板反馈后先开 45 分钟业务复盘并签 2 天诊断包（¥3,000 可抵试点）：拉近 30 天脱敏会话量基线、老板最不满的 3 条案例与只读订单接口权限。",
+        "urgency": "high",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-act-2",
+        "text": "用 2 周补齐 Eureka Demo 上线 5 大缺口：切通真实 HTML 邮件解析与回执过滤、接只读订单状态、建三抽屉知识库、加中文回译与代码硬拦截、上 2C4G Docker 多人防撞车锁。",
+        "urgency": "high",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-act-3",
+        "text": "锁死三段式商业与风控铁律：3 周试点 ¥15,000（1 站 1 店 ≤5 款 SKU，全程人工审核不自动直发）+ 运维 ¥2,500/月封顶（月更 ≤10 条，客户直付 ¥300–1,000 API 费）。",
+        "urgency": "medium",
+        "roles": [
+          "fde_lead"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "fde_lead": {
+        "verdict": "拒做重型多租户SaaS与按UV计价！主推「单店私有化轻工作台+3D打印策略Skill+代码闸门」收项目费+封顶运维。",
+        "delta": "复盘恒洁卫浴关停教训：Token每会话仅¥0.07–0.8根本不决定盈亏，真正亏钱元凶是RPA维护、按条拼低价与无上限驻场改话术。",
+        "focus_tip": "拖动帕累托滑块验证：只要账号安全与参数准确权重占主导，轻集成+策略Skill方案稳居第一，全面碾压纯向量RAG与RPA。"
+      },
+      "seller_ops": {
+        "verdict": "不开全自动秒回、不交主账号密码！用官方授权邮箱+AI拟阿/英双语草稿附中文回译，人工10秒核验发送最稳。",
+        "delta": "自动回复“已收到”不计入亚马逊24h有效响应，发错外链或串型号反而封店赔钱；先配免费SMA，复杂售后用三抽屉精准止损。",
+        "focus_tip": "重点查看思维导图第二切面「Demo 距生产上线 5 大缺口」与 3 周试点四大硬验收指标（覆盖率≥80%、实质改写≤20%）。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "pareto_arena": {
+      "title": "亚马逊站内信智能客服 · 四大技术与交付架构动态权重帕累托赛马台",
+      "description": "严格对齐 6 份调研与 Demo 诊断实证：围绕 Amazon.ae/.sa 高客单 3D 打印机售后场景，拉动左侧 4 项核心权重滑块实时测算架构稳健度与反超临界条件。",
+      "criteria": [
+        {
+          "id": "acct_safe",
+          "label": "账号零封号与数据合规度",
+          "default_weight": 9,
+          "desc": "严守亚马逊 AUP/DPP 与站内信内容红线，不抓屏、不越权承诺退款、不出境泄露买家 PII"
+        },
+        {
+          "id": "param_acc",
+          "label": "多代机型参数零幻觉准确度",
+          "default_weight": 8,
+          "desc": "同款不同代（如 CFS vs CFS 2 线盘尺寸）精确匹配不串台，且实时感知签收与 FBA 履约状态"
+        },
+        {
+          "id": "ship_speed",
+          "label": "轻量化上线速度与低运维负担",
+          "default_weight": 6,
+          "desc": "2–3 周快速上线支撑 15+ 客服浏览器协作，飞书表格改知识免工程师驻场"
+        },
+        {
+          "id": "fde_margin",
+          "label": "客户 ROI 与 FDE 商业毛利健康度",
+          "default_weight": 5,
+          "desc": "避开 ¥8–12 万重研发与第三方年度渗透测试重税，在 300–2,000 会话/月区间双方算得过账"
+        }
+      ],
+      "options": [
+        {
+          "id": "opt-relay-skill",
+          "name": "方案 A · 授权邮件中继 + 只读查单 + 三抽屉策略 Skill + 代码硬闸门 + 人工审发（榜首推荐）",
+          "tagline": "复用邮件中继/现成工单 + 60% JSON 按 ASIN 精确查表 + 30% Markdown 售后决策树 + 正则硬拦截 + 2C4G Docker 共享工作台。",
+          "scores": {
+            "acct_safe": 9.6,
+            "param_acc": 9.4,
+            "ship_speed": 8.6,
+            "fde_margin": 8.8
+          },
+          "pros": "100% 合规零封店风险、ASIN 硬匹配零串型号、双语草稿附中文回译、2–3 周 ¥1.5 万轻试点即可跑通 15+ 客服并发",
+          "cons": "保留人工最终点击发送（非 0 人力无人值守），上线前须逐店实测邮件中继 HTML 解析与回执过滤",
+          "anchor_id": "ACS-E3"
+        },
+        {
+          "id": "opt-erp-native",
+          "name": "方案 B · 亚马逊原生 SMA + 现成 ERP 客服模块（领星 Shulex / eDesk 仅做轻配置）",
+          "tagline": "不写自定义策略大脑，直接使用后台免费 SMA 自动应答叠加领星/Nextop/eDesk 自带通用 AI 拟稿。",
+          "scores": {
+            "acct_safe": 8.5,
+            "param_acc": 5.2,
+            "ship_speed": 9.2,
+            "fde_margin": 6.4
+          },
+          "pros": "月会话 <300 时最具性价比，开箱即用无需额外部署容器",
+          "cons": "难以处理 3D 打印机跨代配件兼容与二次退货受阻多轮追问；领星自动开关作用于全企业店铺易误触，eDesk 席位+API 高达 $414/月",
+          "anchor_id": "ACS-E2"
+        },
+        {
+          "id": "opt-heavy-rag",
+          "name": "方案 C · 重型自研多租户收件箱 + 纯向量库切片 RAG 直连大脑（FastGPT 全托管回复）",
+          "tagline": "从零自研多卖家 SaaS 收件箱，把全部 PDF 说明书塞进向量库切片检索并由工作流直接拍板生成话术。",
+          "scores": {
+            "acct_safe": 6.2,
+            "param_acc": 5.4,
+            "ship_speed": 3.5,
+            "fde_margin": 3.8
+          },
+          "pros": "多租户形态表面看起来像标准化 SaaS 产品",
+          "cons": "研发需 6–10 周烧 ¥8–12 万且对外服务须过 SP-API DPP 年度渗透测试；纯向量切片会把售后条件逻辑打碎并导致相似机型参数串台",
+          "anchor_id": "ACS-E4"
+        },
+        {
+          "id": "opt-rpa-auto",
+          "name": "方案 D · 紫鸟/浏览器 RPA 抓屏模拟登录 + AI 全自动秒回直发（恒洁式高危禁区）",
+          "tagline": "用桌面 RPA 机器人轮询抓取 Seller Central 网页并跳过人工审核直接由 Prompt 驱动秒回买家。",
+          "scores": {
+            "acct_safe": 1.0,
+            "param_acc": 3.8,
+            "ship_speed": 3.0,
+            "fde_margin": 1.6
+          },
+          "pros": "表面迎合“完全不用人工点发送”的幻想",
+          "cons": "直接违反亚马逊 AUP 自动代理条款触发验证码与关联封店；一旦 Prompt 漏拦外链/索评或乱答应退款即酿成重大经营事故",
+          "anchor_id": "ACS-E1"
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "亚马逊智能客服技术架构与商业防线 · 4-组块多维思维导图",
+    "lenses": [
+      {
+        "id": "arch_loop",
+        "label": "按三抽屉大脑与六步闭环解构",
+        "focus": "看清一封中东站买家来信如何零幻觉、零违规变成高质量双语回复",
+        "root": {
+          "id": "acs-r1",
+          "label": "亚马逊 Buy Message 轻集成生产架构",
+          "children": [
+            {
+              "id": "acs-b1",
+              "label": "官方合规收发通道",
+              "scent": "Amazon.ae已通",
+              "weight_pct": 92,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "绕开 SP-API 无收信接口限制，严禁触碰浏览器 RPA。",
+              "children": [
+                {
+                  "id": "acs-b1-1",
+                  "label": "前置免费 SMA 拦固定问答 + CSBA/FBA 平台分流",
+                  "scent": "先扣免费量",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E1"
+                },
+                {
+                  "id": "acs-b1-2",
+                  "label": "授权邮件中继收发（Demo 实测带齐订单号/ASIN/正文）",
+                  "scent": "P01实证",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-b1-3",
+                  "label": "只读 ERP / SP-API Orders 补全签收与 FBA 履约状态",
+                  "scent": "禁模型猜状态",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E4"
+                }
+              ]
+            },
+            {
+              "id": "acs-b2",
+              "label": "三抽屉防串型知识库",
+              "scent": "60/30/10配比",
+              "weight_pct": 95,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "精确查表管参数、策略 Skill 管决策树、轻量检索仅兜底厚手册。",
+              "children": [
+                {
+                  "id": "acs-b2-1",
+                  "label": "抽屉1（60%）：JSON/表格按 ASIN 硬匹配，CFS/CFS2 零串台",
+                  "scent": "100%不串型",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-b2-2",
+                  "label": "抽屉2（30%）：6 大售后场景 Markdown Skill 命中缓存",
+                  "scent": "逻辑不切碎",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-b2-3",
+                  "label": "抽屉3（10%）：厚维修手册按型号过滤检索 + 飞书表同步 Git",
+                  "scent": "免驻场改词",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E3"
+                }
+              ]
+            },
+            {
+              "id": "acs-b3",
+              "label": "三级风控与代码硬闸门",
+              "scent": "0违规封店",
+              "weight_pct": 96,
+              "tier": "external_amber",
+              "polarity": "+",
+              "detail": "确定性代码拦违规词，高危诉求 1 小时内飞书卡片转主管。",
+              "children": [
+                {
+                  "id": "acs-b3-1",
+                  "label": "正则+独立复核硬拦外链/电话/Emoji/索评/无据退款承诺",
+                  "scent": "确定性拦截",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E1"
+                },
+                {
+                  "id": "acs-b3-2",
+                  "label": "L3 退款/冒烟触电/差评/二次受阻永转主管 + L2 附中文回译",
+                  "scent": "10秒速审",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E4"
+                }
+              ]
+            },
+            {
+              "id": "acs-b4",
+              "label": "2C4G 私有化并发底座",
+              "scent": "支撑15+客服",
+              "weight_pct": 84,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "单台轻量主机 Docker 一键拉起，严禁用个人 Codex 账号跑生产。",
+              "children": [
+                {
+                  "id": "acs-b4-1",
+                  "label": "Docker Compose 共享会话防撞车锁 + 12h/18h/22h SLA 告警",
+                  "scent": "浏览器零安装",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-b4-2",
+                  "label": "接商用 API 分层调用：3,000 会话/月 Token 费仅 ¥200–800",
+                  "scent": "¥0.07–0.8/单",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitfalls_pricing",
+        "label": "按 Demo 五大缺口与商业止损线解构",
+        "focus": "拆解从本机演示走向生产交付的必补工程缺口与恒洁反面教材",
+        "root": {
+          "id": "acs-r2",
+          "label": "生产上线排雷与 FDE 商业护城河",
+          "children": [
+            {
+              "id": "acs-p1",
+              "label": "Eureka Demo 五大上线缺口",
+              "scent": "2周补齐",
+              "weight_pct": 90,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "当前 127.0.0.1 演示版已通链路，但直接上生产会撞单与空承诺。",
+              "children": [
+                {
+                  "id": "acs-p1-1",
+                  "label": "缺真实 HTML 表格邮件解析 & 平台发信回执自动过滤",
+                  "scent": "防死循环",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-p1-2",
+                  "label": "缺实时订单签收状态 + 草稿写转人工却未联动飞书工单",
+                  "scent": "防空头支票",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "ACS-E3"
+                },
+                {
+                  "id": "acs-p1-3",
+                  "label": "单机无多客服会话锁与 Seller Central 后台已回对账",
+                  "scent": "防重复回信",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "ACS-E4"
+                }
+              ]
+            },
+            {
+              "id": "acs-p2",
+              "label": "恒洁卫浴关停三大血泪教训",
+              "scent": "严禁重演",
+              "weight_pct": 94,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "亏损根源从来不是大模型 Token，而是接入形态与计价模式错误。",
+              "children": [
+                {
+                  "id": "acs-p2-1",
+                  "label": "禁桌面 RPA 外挂、禁按 UV/条数与通用工具拼地板价",
+                  "scent": "收项目+封顶费",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E5"
+                },
+                {
+                  "id": "acs-p2-2",
+                  "label": "合同锁定客户方知识维护责任人，运维月更 ≤10 条封顶",
+                  "scent": "拒驻场代班",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E6"
+                }
+              ]
+            },
+            {
+              "id": "acs-p3",
+              "label": "会话量 ROI 分水岭与报价锚点",
+              "scent": "≥284/1600单",
+              "weight_pct": 86,
+              "tier": "external_amber",
+              "polarity": "⚡",
+              "detail": "先算清扣除平台代管后的真实人工会话量，不硬推无效定制。",
+              "children": [
+                {
+                  "id": "acs-p3-1",
+                  "label": "<300单/月仅配原生；300–2,000单或高客单防误退主推¥1.5万试点",
+                  "scent": "免¥600/月误退即平",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E5"
+                },
+                {
+                  "id": "acs-p3-2",
+                  "label": "3周试点硬验收：草拟≥80% · 实质改写≤20% · 高危0漏转",
+                  "scent": "≥30单真实样本",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ACS-E6"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "director_walkthrough": {
+    "title": "亚马逊智能客服架构与报价拍板 · 4 幕分屏聚光灯汇报",
+    "presenter_name": "AI 落地总架构师",
+    "presenter_role": "联合跨境合规与商业风控官同台审校",
+    "beats": [
+      {
+        "id": "acs-bt1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "通道真相与定调",
+        "slide_headline": "SP-API无收信接口，Amazon.ae邮件中继带全正文已跑通",
+        "focal_kpi": "0 封号红线",
+        "focal_caption": "授权邮件中继 + AI只写双语草稿 + 人工核验发送",
+        "executive_note": "先破除两个技术迷思：亚马逊官方 SP-API 根本读不到买家来信，但中东站邮件中继已实测完整带出订单号、ASIN 与正文；而且自动回复不算有效 SLA，AI 拟稿配人工点发送才是零封号最优解。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-verdict-box",
+        "turn_ids": [
+          "acs-t1",
+          "acs-t2"
+        ],
+        "anchor_id": "ACS-E1"
+      },
+      {
+        "id": "acs-bt2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "四架构权重赛马",
+        "slide_headline": "三抽屉Skill+代码闸门完胜纯向量RAG与浏览器RPA",
+        "focal_kpi": "60/30/10 查表",
+        "focal_caption": "ASIN 精确查表杜绝 3D 打印机跨代配件张冠李戴",
+        "executive_note": "看右屏四方案赛马：RPA 抓屏有封店死穴；纯向量 RAG 会把两代 3D 打印机线盘参数搞混并带来 8–12 万重研发。60% JSON 查表加 30% 策略 Skill 既 100% 不串型号，又能在 3 周内轻装上线。",
+        "target_view": "canvas",
+        "spotlight_target": "#pareto-arena-card",
+        "turn_ids": [
+          "acs-t3",
+          "acs-t4",
+          "acs-t5"
+        ],
+        "anchor_id": "ACS-E3"
+      },
+      {
+        "id": "acs-bt3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "补齐Demo五大缺口",
+        "slide_headline": "补齐只读订单与硬合规拦截，吸取恒洁教训拒按条计价",
+        "focal_kpi": "¥0.07–0.8/单",
+        "focal_caption": "Token 成本极低 · 真正防亏损靠封顶运维与防空头支票",
+        "executive_note": "业务合作方的本地 Demo 起步很棒，但上生产前必须补齐真实 HTML 解析、只读订单状态、转人工飞书告警、代码硬拦外链索评词和 Docker 多人防撞车锁；商务上严禁按条数计价，锁死封顶运维。",
+        "target_view": "l2",
+        "spotlight_target": "#view-l2",
+        "turn_ids": [
+          "acs-t6",
+          "acs-t7",
+          "acs-t8"
+        ],
+        "anchor_id": "ACS-E5"
+      },
+      {
+        "id": "acs-bt4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "三周试点报价拍板",
+        "slide_headline": "先签3千诊断核清会话基线，再推1.5万三周闭环试点",
+        "focal_kpi": "¥15,000 试点",
+        "focal_caption": "覆盖率 ≥80% · 实质改写 ≤20% · 高危来信 100% 转主管",
+        "executive_note": "等老板反馈后第一步先约 45 分钟复盘并走 3 千元 2 天诊断（可抵试点款）：若扣除 FBA 后月会话不足 300 就只做轻配置；300 单以上或高客单防误退直接进 1.5 万三周试点，按硬指标交卷。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-actions-card",
+        "turn_ids": [
+          "acs-t9",
+          "acs-t10"
+        ],
+        "anchor_id": "ACS-E6"
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "acs-obj-1",
+        "title": "Demo 缺乏真实订单履约状态与飞书升级联动，直接上线会开出“空头支票”或答错开票/退货资格",
+        "severity": "critical",
+        "detail": "真实买家只问“能否开 VAT 发票”或“为什么退不了”，不会自报是否已签收、是否 FBA；且当前 Eureka Demo 草稿写了“已标记人工跟进”却未自动触发任何待办卡片，极易超 24h/48h 酿成 A-to-z 索赔。",
+        "mitigation": "强制接入只读 ERP 或自授权 SP-API Orders 补全履约与签收状态（未知项严禁模型瞎猜）；凡命中 L3 风险或承诺人工跟进，代码自动向飞书/企微群推卡片 @主管并启动 12h/18h/22h 倒计时。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-obj-2",
+        "title": "纯靠 Prompt 软约束防不住站内信禁令，且单机 Codex 账号或本机 127.0.0.1 无法合法支撑 15+ 客服并发",
+        "severity": "critical",
+        "detail": "亚马逊站内信一旦混入外链、邮箱电话、Emoji、诱导好评或无授权退款承诺即面临限制消息权限乃至封店；同时多个客服用本机草稿会互相撞车重复发信，用个人 Codex 账号跑生产更存在封号断供风险。",
+        "mitigation": "上线确定性正则 + 独立校验模型双层代码硬合规闸门，全程关闭自动外发；生产统一部署至 1 台 2C4G 云主机 Docker Compose 共享会话锁，改接商用大模型 API（3,000 封/月仅 ¥200–800）。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-obj-3",
+        "title": "扣除 FBA 与免费 SMA 后若月人工会话过低会导致客户 ROI 倒挂，且无边界改话术会重蹈恒洁亏损覆辙",
+        "severity": "high",
+        "detail": "FBA 配送退货多由亚马逊官方客服代管；情景测算表明月人工会话 <300 时买重服务很难一年回本。此外若未限定 SKU 数与每月知识更新条数，极易陷入无休止驻场改策略的泥潭。",
+        "mitigation": "前置 ¥3,000（2 人日）诊断包先扣减免费 SMA 量并量化高客单 3D 打印机防误退收益；合同锁死 1 站 1 店 ≤5 款商品、客户指定知识负责人、转正运维 ¥2,500/月封顶（月抽检 ≤20 条、更新 ≤10 条，不含代班）。",
+        "roles": [
+          "fde_lead"
+        ]
+      }
+    ],
+    "slop_cut_words": 41800,
+    "slop_cut_notes": [
+      "合并三份前期重叠的 Buyer-Message 调研长文，剔除重复 API 端点罗列，浓缩为 5 条生死技术判断与三级自动化边界（约 18,400 字）",
+      "折叠十余家国内外 ERP/工单厂商冗长功能清单，提炼为四大技术交付架构帕累托赛马矩阵与会话量 ROI 临界表（约 14,600 字）",
+      "将 7 页 Demo 截图逐页流水账与架构答疑合并为生产上线 5 大必补工程缺口与三抽屉知识库规范（约 8,800 字）"
+    ],
+    "claims": [
+      {
+        "id": "acs-c1",
+        "tier": "external_amber",
+        "statement": "亚马逊 SP-API Messaging API v1 与 2026-10 发布的 Messaging Automations API 均无读取买家入站来信接口；平台要求含周末 24 小时内实质回复（自动应答不计入），超 48 小时可触发 A-to-z 索赔；严禁 RPA 抓屏及站内信发外链、联系方式、Emoji 与索评。",
+        "anchor_id": "ACS-E1",
+        "challenge": "各站点 SMA 原生自动应答的开通细则与阿语展示效果仍须在诊断期逐店实测。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-c2",
+        "tier": "external_amber",
+        "statement": "主流现成工具定价：亚马逊原生 SMA 免费（CSBA ≤3% 联系率免费）；Nextop 沙特站约 SAR 169/月起；ChannelReply $39–$199/月；eDesk 单席含拟稿+翻译约 $115/月、加 API 至少 $414/月；领星自动开关作用于企业全部店铺。",
+        "anchor_id": "ACS-E2",
+        "challenge": "厂商原币公开价仅供参考，若复用客户现成领星/ERP 须在诊断期现场核验单店手动草稿隔离能力。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-c3",
+        "tier": "firsthand_green",
+        "statement": "业务合作方 Eureka Demo P01 已实测证实 Amazon.ae 真实买家来信（1.75mm PLA 耗材开票咨询）经邮件中继完整包含订单编号、ASIN、品名与买家正文，且发信回执链路跑通；但距生产上线仍差 HTML 解析与回执过滤、只读订单状态、工单告警联动、代码硬闸门、多人防撞车锁 5 项缺口。",
+        "anchor_id": "ACS-E3",
+        "challenge": "须防收件箱中的“您发送至买家的电子邮件”回执与退信触发自动解析死循环。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-c4",
+        "tier": "firsthand_green",
+        "statement": "三抽屉知识库按「60% JSON 参数按 ASIN 精确匹配 + 30% Markdown 策略 Skill 整篇加载 + 10% 厚维修手册按型号过滤检索」分工，可避免纯向量 RAG 将 Creality CFS 与 CFS 2 两代相反线盘尺寸兼容结论串台；且 15 客服并发仅 ~0.08 次/秒，命中缓存比 RAG 更快更省。",
+        "anchor_id": "ACS-E4",
+        "challenge": "对外复制给多家卖家时切忌做成多租户收件箱 SaaS，以规避 SP-API DPP 年度第三方渗透测试高昂合规成本。",
+        "roles": [
+          "fde_lead"
+        ]
+      },
+      {
+        "id": "acs-c5",
+        "tier": "external_amber",
+        "statement": "每会话 2 次拟稿+复核的模型 Token 成本在经济档仅约 ¥0.07、旗舰档约 ¥0.8（3,000 会话/月分层调用仅几百元），对比人工每会话 ¥6 节省 ¥3–4；情景测算显示成品工具一年回本门槛约 284 会话/月，定制相对成品约 1,600 会话/月（或高客单每月少亏 ¥600 误退即打平）。",
+        "anchor_id": "ACS-E5",
+        "challenge": "上述 ROI 基于每会话 6 分钟、时薪 ¥60 情景假设，尚未拿到业务合作方店铺近 30 天真实人工会话量与误退损失账单。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      },
+      {
+        "id": "acs-c6",
+        "tier": "assumption_red",
+        "statement": "具体目标站点（阿联酋/沙特等）、店铺数量、月人工独立会话数及是“自家店铺自用”还是“对外售卖复制”均待老板审阅 7 页 Demo PDF 后正式反馈确认；试点建议报价为诊断 ¥3,000（可抵扣）+ 3 周试点 ¥15,000 + 可选运维 ¥2,500/月。",
+        "anchor_id": "ACS-E6",
+        "challenge": "若真实常规会话样本在试点第 2–3 周不足 30 个，验收指标（草拟覆盖率 ≥80%、实质改写率 ≤20%、首响缩短 ≥30%）须诚实标注待补测。",
+        "roles": [
+          "fde_lead",
+          "seller_ops"
+        ]
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "ACS-E1",
+      "title": "SP-API 入站读取限制、24h SLA 与站内信合规红线矩阵",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_01.md",
+      "location": "第 0 节 & 第 1.1–1.4 节 L11–L70",
+      "excerpt": "SP-API 读不到买家来信。Messaging API 只能按订单发送几类规定消息……消息流只能走亚马逊匿名邮件中继或已接好中继的现成工具。所有买家消息在 24 小时内实质回复（含周末），自动回复不计入；超过 48 小时未回买家可发起 A-to-z 索赔。RPA/抓屏/模拟登录 Seller Central 违反服务商协议，不做。L3 退款、补寄、赔付、安全事故、差评或 A-to-z 永远人工。",
+      "note": "确立技术接入通道边界与三级人工审核铁律。"
+    },
+    {
+      "id": "ACS-E2",
+      "title": "主流现成客服工具原币定价与自研 vs 轻集成投入对比",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_02.md",
+      "location": "第 2.1–2.2 节 L74–L104",
+      "excerpt": "亚马逊原生 SMA 免费；领星 ERP + Shulex 自动开关作用于企业全部店铺，邮件约 20 分钟同步一次；Nextop 沙特站约 SAR 169/月起；ChannelReply $39–$199/月；eDesk 单席加拟稿加翻译约 $115/月，再加 API 至少 $414/月。自研上线需 6–10 周、投入约 ¥8–12 万且对外服务须做 SP-API 资质与 DPP 年度第三方渗透测试；轻集成仅需 2–3 周、¥1.5 万试点。",
+      "note": "帕累托竞技场方案 B 与方案 C 成本周期评分依据。"
+    },
+    {
+      "id": "ACS-E3",
+      "title": "Eureka 7 页 Demo 实测利好、5 大生产缺口与三抽屉私有化蓝图",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_03.md",
+      "location": "第二章 & 第三章 L18–L50",
+      "excerpt": "Demo 第 1 页展示了 Amazon.ae 真实买家来信（3D 打印耗材，开票咨询），邮件中完整包含订单编号、ASIN、商品名称及买家正文……距真实生产上线的 5 个核心缺口：1. 真实 HTML 解析与系统回执过滤未切通；2. 缺真实订单实时状态；3. 空头支票隐患；4. 缺中文回译与代码层硬拦截；5. 单机 127.0.0.1 无法多人协作。三抽屉：60% 精确参数 JSON 按 ASIN 匹配、30% 策略 Skill、10% 维修手册；1 台 2 核 4G 云主机 Docker Compose 部署，严禁用单机 Codex 账号驱动生产。",
+      "note": "一手工程诊断结论与三抽屉私有化部署核心依据。"
+    },
+    {
+      "id": "ACS-E4",
+      "title": "RAG vs 策略 Skill 防幻觉本质对比、六步工程要点与 CFS/CFS2 盲测题",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_04.md",
+      "location": "第二章 Q1–Q4 L24–L50 & 调研报告 3.2–3.4 节",
+      "excerpt": "15 个客服 × 20 封/小时 = 300 封/小时（仅约 0.08 次/秒），Skill + 精确查表省去向量化、检索、重排且命中 Prompt Caching。纯向量 RAG 在高客单硬件售后中易出现跨型号串台与条件逻辑被切片打碎（例如直径 200mm、厚 45mm 线盘在 Creality CFS 与 CFS 2 两代配件答案完全相反）；数据过期或未知时不让模型补状态；发送前重读会话防撞车。",
+      "note": "证明三抽屉策略 Skill 在硬件技术售后中准确度显著优于纯向量 RAG。"
+    },
+    {
+      "id": "ACS-E5",
+      "title": "Token 成本测算、恒洁卫浴关停复盘与月会话量 ROI 临界表",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_05.md",
+      "location": "第 4.1–4.3 节 L156–L198",
+      "excerpt": "每会话模型费经济档 ≈ ¥0.07、旗舰档 ≈ ¥0.8（3,000 会话/月经济档 ≈ ¥200/月），对比人工 ¥6/会话省 ¥3–4，Token 不是决定盈亏的变量。恒洁卫浴亏损原因是 RPA 席位、按 UV 计价及每月重度驻场改促销策略。成品工具一年回本门槛约 284 会话/月，定制相对成品约 1,600 会话/月；高客单若每月多避免 ¥600 误退报废净损失一年即可打平。",
+      "note": "支撑商业计价防坑原则与诊断期 ROI 诚实退出机制。"
+    },
+    {
+      "id": "ACS-E6",
+      "title": "三段式对外建议报价与 3 周试点四大硬验收目标",
+      "file": "corpus/06_ecommerce_ai_support/evidence_ref_06.md",
+      "location": "费用明细 & 双方验收目标 L12–L40（同步推进手册第四章）",
+      "excerpt": "诊断包 ¥3,000（2 人日，可抵试点款）；试点实施 ¥15,000 一次性（1 站点·1 店铺·最多 5 款商品·1 买家语言+中文回译）；第三方工具与模型 ¥300–1,000/月客户直付；转正后运维 ¥2,500/月可选（月复盘 1 次、抽检 ≤20 条、更新 ≤10 条，不含代班）。验收目标：自动草拟覆盖率 ≥80%、人工实质改写率 ≤20%、首次响应时长中位数缩短 ≥30%、差评或索赔来信 100% 在 1 小时内转交主管。",
+      "note": "客户版标准商业报价边界与可量化交付 DoD。"
+    }
+  ],
+  "audio_brief": {
+    "title": "亚马逊中东站3D打印机智能客服：四套技术路线赛马，为什么千万别上全自动和纯RAG？",
+    "target_duration_sec": 175,
+    "speakers": [
+      {
+        "id": "architect",
+        "name": "AI 落地总架构师",
+        "role": "邮件中继实证、三抽屉防串型架构与三段式报价闭环",
+        "voice": "zh-CN-YunxiNeural"
+      },
+      {
+        "id": "challenger",
+        "name": "跨境业务与合规风控官",
+        "role": "拷问封号红线、Demo上线缺口、纯RAG串台与恒洁亏损教训",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "acs-ch1",
+        "title": "通道真相与封号红线",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "acs-ch2",
+        "title": "三抽屉击败纯向量RAG",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "acs-ch3",
+        "title": "补齐Demo五大生产缺口",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "acs-ch4",
+        "title": "防恒洁坑与三段式报价",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "acs-t1",
+        "speaker": "architect",
+        "chapter_id": "acs-ch1",
+        "text": "五万两千字调研加真实工作台实测，结论一句话定死：做亚马逊中东站三维打印机智能客服，千万别从零自研多租户收件箱，也绝对不能开无人全自动秒回！最优解是走官方授权邮件中继，叠加只读查单、三抽屉策略大脑、代码硬合规闸门和人工十秒核验发送。",
+        "anchor_id": "ACS-E1"
+      },
+      {
+        "id": "acs-t2",
+        "speaker": "challenger",
+        "chapter_id": "acs-ch1",
+        "text": "先等一下！老板们最喜欢问两件事：第一，为什么不直接调亚马逊官方接口读站内信、再配个机器人全自动秒回？第二，用紫鸟浏览器挂个抓屏脚本不是更省事吗？",
+        "anchor_id": "ACS-E1"
+      },
+      {
+        "id": "acs-t3",
+        "speaker": "architect",
+        "chapter_id": "acs-ch1",
+        "text": "两条全是死胡同！首先，亚马逊官方接口根本没有读取买家来信的功能，而浏览器抓屏直接违反平台自动代理禁令，随时触发验证码和关联封店。好消息是业务合作方的阿联酋站真实演示已经跑通了官方邮件中继，订单号、商品编码和买家正文全带出来了！而且平台规定自动应答不算二十四小时有效回复，一旦全自动发错一个站外链接或乱答应退款，店铺直接禁言。",
+        "anchor_id": "ACS-E3"
+      },
+      {
+        "id": "acs-t4",
+        "speaker": "challenger",
+        "chapter_id": "acs-ch2",
+        "text": "那知识库为什么不直接全塞进开源向量库做检索生成？现在演示版接的就是可视化知识库平台，十几个客服并发的时候，你们的策略方案扛得住吗？",
+        "anchor_id": "ACS-E4"
+      },
+      {
+        "id": "acs-t5",
+        "speaker": "architect",
+        "chapter_id": "acs-ch2",
+        "text": "算笔真账就明白：十五个客服每小时三百封信，每秒还不到零点一次请求，商用模型接口轻松秒回！反而是纯向量切片检索在硬件售后里会闯大祸——比如一代和二代供料盒对两百毫米线盘的兼容答案完全相反，向量检索极易张冠李戴导致高客单整机误退。所以我们拆成三抽屉：六成机型参数按商品编码精确查表，三成售后流程整篇加载策略手册并吃满缓存，只留一成厚维修手册做按型号过滤检索。",
+        "anchor_id": "ACS-E4"
+      },
+      {
+        "id": "acs-t6",
+        "speaker": "challenger",
+        "chapter_id": "acs-ch3",
+        "text": "红队必须指出：业务合作方现在的本地演示台离真正上线还有五大缺口！模拟信连订单签收状态都没有，草稿里写了已转人工跟进，后台却根本没发通知，这上生产不得漏单爆雷？",
+        "anchor_id": "ACS-E3"
+      },
+      {
+        "id": "acs-t7",
+        "speaker": "architect",
+        "chapter_id": "acs-ch3",
+        "text": "抓得极准！接下来两周就专补这五块短板：第一，切通真实网页表格邮件解析并过滤平台发信回执防死循环；第二，接只读订单接口查清是否发货和谁履约，严禁模型瞎猜；第三，凡是退款、冒烟触电、差评或二次退货受阻，代码硬拦截并自动往飞书群发卡片艾特主管；第四，每封阿语或英语草稿强制附中文回译；第五，上两核四吉云主机容器共享会话锁，严禁用个人编程账号跑生产。",
+        "anchor_id": "ACS-E3"
+      },
+      {
+        "id": "acs-t8",
+        "speaker": "challenger",
+        "chapter_id": "acs-ch4",
+        "text": "最后算商业账：之前国内卫浴客服项目亏钱关停的教训历历在目，而且要是客户扣除亚马逊官方代管后每月人工来信不到两三百封，花钱做定制划算吗？",
+        "anchor_id": "ACS-E5"
+      },
+      {
+        "id": "acs-t9",
+        "speaker": "architect",
+        "chapter_id": "acs-ch4",
+        "text": "大模型每会话成本才七分到八毛钱，当年卫浴项目亏在桌面外挂维护、按访客拼低价和无休止驻场改促销话术。这次我们第一绝不按条计价，第二先收三千元两天诊断包——如果核出来月人工会话不足三百单，诚实建议客户只配免费原生应答，绝不硬推；满三百单或每月能少亏六百元误退损失，再开一万五千元三周试点，转正运维两千五百元封顶且客户自己在飞书表改知识。",
+        "anchor_id": "ACS-E5"
+      },
+      {
+        "id": "acs-t10",
+        "speaker": "challenger",
+        "chapter_id": "acs-ch4",
+        "text": "边界非常干净！等老板看完七页演示反馈后，立刻约四十五分钟复盘拉近三十天脱敏真实来信，按常规草拟覆盖超八成、人工实质改写低于两成、高危零漏转的硬尺子验收交卷！",
+        "anchor_id": "ACS-E6"
+      }
+    ]
+  }
+}

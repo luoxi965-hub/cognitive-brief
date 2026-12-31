@@ -1,0 +1,831 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "省物联 2.0 产业要素协同平台 · 价值链利润池与涉密双轨架构简报",
+    "subtitle": "授时×鸿蒙×安全芯片 × 三层解耦存在性脱敏 × v3.0-Pro 双步现金验收｜88,760 字一手调研与架构精算 v1.4 压缩版",
+    "kind": "decision",
+    "archetype": "landscape",
+    "schema_hook": "就像给涉密金库修玻璃调度大厅：外厅看红绿灯免买门票，内库断网锁图纸。",
+    "source_words": 88760,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "owner",
+        "label": "创始人 / 商务与回款风控视角",
+        "focus": "锁死单线报备 ¥7.8 万内部底价（对外留 ¥14.8–16.8 万空间）、一期 100% 现金（首笔 ≥50%–60% 预付）与甲方直采硬件零垫资"
+      },
+      {
+        "id": "exec",
+        "label": "技术总监 / 三层解耦涉密架构视角",
+        "focus": "拆掉飞书 Meego 跨租户席位死锁与豆包权限失控悖论，落地存在性脱敏网关、语音 5s HITL 确认与 L0 国家秘密拒收边界"
+      }
+    ],
+    "source_files": [
+      "corpus/02_industrial_iot_platform/source_doc_01.md",
+      "corpus/02_industrial_iot_platform/source_doc_02.md",
+      "corpus/02_industrial_iot_platform/source_doc_03.md",
+      "corpus/02_industrial_iot_platform/source_doc_04.md",
+      "corpus/02_industrial_iot_platform/source_doc_05.md",
+      "corpus/02_industrial_iot_platform/source_doc_06.md",
+      "corpus/02_industrial_iot_platform/source_doc_07.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "L0涉密拒收",
+      "aliases": [
+        "国家秘密拒收",
+        "第5.4节红线"
+      ],
+      "plain_explain": "严格遵照联盟发起人文档一第 5.4 节铁律：平台严禁录入或传输 L0 国家秘密，红区涉密参数严禁送往任何公有云或海外大模型 API。",
+      "why_it_matters": "一旦越界把军工/授时涉密参数传上公有云，技术承建方将面临致命保密追责，必须写进合同免责红线。"
+    },
+    {
+      "term": "飞书Meego席位死锁",
+      "aliases": [
+        "Meego死锁",
+        "跨租户席位费"
+      ],
+      "plain_explain": "飞书项目（Meego）独立于飞书普通版，跨 12+ 外部企业协同需按约 ¥80–100/人/月购买专业席位，外部专家根本不会自掏年费注册。",
+      "why_it_matters": "直接证伪了“买套现成飞书项目就能跨企协同”的幻想，改用单租户多维表格 + 免登录 H5 穿透卡立省数万席位年费。"
+    },
+    {
+      "term": "存在性脱敏网关",
+      "aliases": [
+        "只传状态不传图纸",
+        "存在性证明"
+      ],
+      "plain_explain": "内网红区与外网飞书之间只单向同步「任务编号 + 红黄绿灯状态 + 哈希指纹」，绝不向外网同步真实测试参数与芯片图纸。",
+      "why_it_matters": "既让联盟发起人在手机指挥舱一眼看清 12 企节点谁在卡壳，又让科研院所零泄密顾虑放心接入。"
+    },
+    {
+      "term": "六层可信时间架构",
+      "aliases": [
+        "可信时间底座",
+        "授时×鸿蒙×安全芯片"
+      ],
+      "plain_explain": "联盟发起人确立的核心顶层叙事：以高精度可信授时为物理锚点，贯通开源鸿蒙终端与国密安全芯片的六层 AIoT 要素协同底座。",
+      "why_it_matters": "把普通项目管理看板升维为国家级产业要素可信协同基础设施，是政企领导考察时第一眼买单的战略抓手。"
+    },
+    {
+      "term": "HITL五秒确认",
+      "aliases": [
+        "HITL",
+        "5秒人工确认"
+      ],
+      "plain_explain": "Human-in-the-Loop：高管发语音或会议纪要经 AI 提取待办后，必须由责任人在卡片点一下 5 秒人工确认，严禁 AI 直接静默改库。",
+      "why_it_matters": "在多方博弈的产业联盟里，一次 AI 幻觉错派任务就会引发跨企扯皮，5 秒确认键守住了工程确定性。"
+    },
+    {
+      "term": "甲方直采H1",
+      "aliases": [
+        "H1主机",
+        "零硬件垫资"
+      ],
+      "plain_explain": "红区本地推理工作站 H1（约 ¥2.8 万–¥3.2 万）由甲方直接向硬件商采购开票，我方仅交付 ¥7.8 万纯软件架构与离线模型部署包。",
+      "why_it_matters": "彻底剥离低毛利硬件过账税负与垫资压款风险，把我方交付毛利率锁定在 75%+ 纯软件区间。"
+    },
+    {
+      "term": "v3.0-Pro双步验收",
+      "aliases": [
+        "v3.0-Pro",
+        "双步分段验收"
+      ],
+      "plain_explain": "31 人天主力推荐包（内部底价 ¥7.8 万）：先在 10 个工作日交付高感知指挥舱与外网协同，再分段验收红区离线底座，杜绝需求无限蔓延。",
+      "why_it_matters": "相比一上来啃涉密硬骨头，双步分段让发起人两周内即可向外部政企演示成果，回款确定性翻倍。"
+    },
+    {
+      "term": "豆包权限悖论",
+      "aliases": [
+        "共享知识库悖论"
+      ],
+      "plain_explain": "个人消费版豆包共享知识库一旦给外部成员开放，即拥有全库问答穿透权，无法实现跨 12 家竞争企业间的行级保密隔离。",
+      "why_it_matters": "解释了为何严禁直接拿免费豆包群共享资料库顶替企业级三层解耦中台。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "主推v3.0-Pro三层解耦双步验收案（单线报备底价¥7.8万），一期全额现金且首笔≥50%到账才进场。",
+    "delta": "从对内协会OA跃迁为对外4800+会员「授时×鸿蒙×安全芯片」要素协同底座；砍掉Meego席位死锁，红区离线+甲方直采H1零垫资。",
+    "actions": [
+      {
+        "id": "iot-act-1",
+        "text": "严守单点报价与现金铁律：单线报备内部技术底价（v3.0-Pro ¥7.8万 / v3.0-S ¥5.2万），一期100%现金且首笔≥50%–60%到账开干，拒一期技术入股。",
+        "urgency": "high",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "iot-act-2",
+        "text": "进场前强制跑完6项前置核查并签死保密免责：写入L0国家秘密拒收（联盟发起人文档一5.4节）、零海外大模型API及H1主机（¥2.8–3.2万）甲方直采。",
+        "urgency": "high",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "iot-act-3",
+        "text": "技术架构锁定三层解耦：外层六层可信时间指挥舱+免装H5、中层飞书单租户+存在性脱敏网关+5秒HITL确认、内层本地离线开源模型。",
+        "urgency": "medium",
+        "roles": [
+          "exec"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "owner": {
+        "verdict": "单线报备¥7.8万纯软底价（对外锚点¥14.8–16.8万留足渠道空间），首笔≥50%现金预付+H1甲方直采，零垫资。",
+        "delta": "全套定稿严守「联盟发起人」统一称谓与零虚职纪律；一期只收现金快进快出，车联网与中医药平台合资股权留到二期验证后再谈。",
+        "focus_tip": "点击下方价值链利润池热力图第2、5环节，查看政企高感知溢价层与渠方渠道利差设计。"
+      },
+      "exec": {
+        "verdict": "用「政企薄壳指挥舱 + 飞书单租户脱敏中枢 + 红区离线底座」31人天闭环，彻底绕开Meego跨企席位死锁与涉密上云红线。",
+        "delta": "实测飞书Meego跨12企需¥80/人/月且豆包共享库无行级隔离；改用只传状态不传图纸的存在性脱敏网关+5秒人工确认，稳守工程边界。",
+        "focus_tip": "切换思维导图至「按涉密与死锁雷区重构」，逐条核对进场前必查的6项技术红线。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "value_chain": {
+      "title": "省物联 2.0 产业要素协同生态 · 五层价值链利润池热力图",
+      "description": "拆解从上游 4800+ 会员池到二期跨行业复制的利润厚度与返工风险：我方死守中间两层高毛利纯软卡位，剥离低毛利硬件垫资。",
+      "stages": [
+        {
+          "id": "vc-1",
+          "name": "4800+会员要素池",
+          "pool_weight": 17,
+          "margin_pct": 26,
+          "growth_label": "存量富矿·微信黑盒",
+          "concentration_label": "12+核心企院分散协同",
+          "choke_index": 62,
+          "key_players": "联盟发起人统筹生态、授时/鸿蒙/安全芯片核心院所与会员企业",
+          "bottleneck": "跨12+单位拉微信群导致进度黑盒，科研院所惧怕核心参数上云泄密而拒用常规SaaS。",
+          "winner_trait": "不碰底层涉密图纸、只做跨机构要素确权撮合与节点亮灯调度的中立连接器。",
+          "entry_wedge": "以可信时间戳为统一抓手，把散装微信群升级为可追溯却不泄密的要素协同网络。",
+          "highlight": false,
+          "anchor_id": "IOT-E1"
+        },
+        {
+          "id": "vc-2",
+          "name": "六层时间指挥舱",
+          "pool_weight": 24,
+          "margin_pct": 78,
+          "growth_label": "政企买单第1眼溢价",
+          "concentration_label": "我方定制高感知薄壳",
+          "choke_index": 88,
+          "key_players": "我方前端可视化工程组（大屏态势舱 + 微信免装H5外部穿透卡）",
+          "bottleneck": "传统定制大屏若与底层重耦合，改一个字段就要返工两周；外部专家拒装新App。",
+          "winner_trait": "前后端薄壳解耦（10工作日先亮灯验收），外部单位微信点开免装H5即可5秒回传状态。",
+          "entry_wedge": "直接呈现联盟发起人定义的「授时×鸿蒙×安全芯片」六层可信时间全景图，撑起对外¥14.8–16.8万报价锚点。",
+          "highlight": true,
+          "anchor_id": "IOT-E2"
+        },
+        {
+          "id": "vc-3",
+          "name": "飞书脱敏轻中枢",
+          "pool_weight": 23,
+          "margin_pct": 75,
+          "growth_label": "高复用核心软件层",
+          "concentration_label": "单租户+状态同步网关",
+          "choke_index": 85,
+          "key_players": "我方中台架构组（飞书单租户多维表格 + 存在性脱敏网关 + HITL卡片）",
+          "bottleneck": "飞书Meego跨租户¥80/人/月席位死锁，且豆包个人共享库一旦开放即全库穿透无保密隔离。",
+          "winner_trait": "砍掉Meego席位费，只向云端同步「节点编号+红绿灯+哈希存在性证明」，语音提取必经5秒人工确认。",
+          "entry_wedge": "用31人天紧凑工程量交付媲美百万级政企中台的跨机构分权协同体验。",
+          "highlight": true,
+          "anchor_id": "IOT-E4"
+        },
+        {
+          "id": "vc-4",
+          "name": "红区离线硬底座",
+          "pool_weight": 16,
+          "margin_pct": 22,
+          "growth_label": "重资产低毛利过账区",
+          "concentration_label": "甲方直采硬件+开源模型",
+          "choke_index": 70,
+          "key_players": "甲方直采H1本地推理主机商 + 我方本地Qwen2.5/DeepSeek离线部署包",
+          "bottleneck": "硬件过账仅15%–22%薄利且占压3万现金流；若误收L0国家秘密或误调海外API将触发合规灾难。",
+          "winner_trait": "硬件H1（¥2.8–3.2万）一律由甲方直采开票，我方零垫资只收纯软部署费，并合同焊死L0拒收条款。",
+          "entry_wedge": "物理断网环境跑本地量化开源模型，100%满足涉密院所「参数不出内网半步」硬要求。",
+          "highlight": false,
+          "anchor_id": "IOT-E5"
+        },
+        {
+          "id": "vc-5",
+          "name": "渠道利差与行业复制",
+          "pool_weight": 20,
+          "margin_pct": 84,
+          "growth_label": "二期车联网/中医药复利",
+          "concentration_label": "渠方总包缓冲+平台复制",
+          "choke_index": 90,
+          "key_players": "渠方商务集成通道（一期）→ 车联网/中医药垂直要素协同平台（二三期）",
+          "bottleneck": "若多头对外乱报底价会击穿总包商务空间；若一期就谈技术入股会陷入无现金无限驻场泥潭。",
+          "winner_trait": "一期严守单线报备¥7.8万底价并收齐现金落袋；用同一套三层解耦母版零边际成本向车联网/中医药复制。",
+          "entry_wedge": "一期靠现金单把母版打磨成熟，二期有真实政企标杆后再以高估值谈合资分润。",
+          "highlight": true,
+          "anchor_id": "IOT-E6"
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "省物联 2.0 协同平台 · 双切面空间思维导图（点击节点展开 · 严守 Cowan ≤4 分支）",
+    "lenses": [
+      {
+        "id": "lens-arch",
+        "label": "按三层解耦与利润卡位解构",
+        "focus": "看清如何用 31 人天纯软架构撬动 ¥14.8–16.8 万对外价值锚点",
+        "root": {
+          "id": "mm-iot-r1",
+          "label": "省物联2.0三层解耦卡位",
+          "children": [
+            {
+              "id": "ia-1",
+              "label": "战略升维：对内OA转对外要素底座",
+              "polarity": "+",
+              "scent": "4800+会员 · 六层架构",
+              "tier": "firsthand_green",
+              "weight_pct": 88,
+              "anchor_id": "IOT-E1",
+              "children": [
+                {
+                  "id": "ia-1-1",
+                  "label": "联盟发起人定调：授时×鸿蒙×安全芯片协同",
+                  "polarity": "+",
+                  "scent": "可信时间锚点",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E2"
+                },
+                {
+                  "id": "ia-1-2",
+                  "label": "一期树标杆收现金，二期复制车联网与中医药",
+                  "polarity": "+",
+                  "scent": "母版边际成本≈0",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E1"
+                }
+              ]
+            },
+            {
+              "id": "ia-2",
+              "label": "外层+中层：薄壳指挥舱与飞书脱敏中枢",
+              "polarity": "+",
+              "scent": "毛利75%+ · 省席位年费",
+              "tier": "firsthand_green",
+              "weight_pct": 92,
+              "anchor_id": "IOT-E4",
+              "children": [
+                {
+                  "id": "ia-2-1",
+                  "label": "政企态势指挥舱+微信免装H5卡，10天先亮灯",
+                  "polarity": "+",
+                  "scent": "外部专家零安装门槛",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E2"
+                },
+                {
+                  "id": "ia-2-2",
+                  "label": "单租户多维表格+存在性脱敏网关，砍掉Meego席位费",
+                  "polarity": "+",
+                  "scent": "省¥80/人/月跨企死锁",
+                  "tier": "external_amber",
+                  "anchor_id": "IOT-E3"
+                },
+                {
+                  "id": "ia-2-3",
+                  "label": "语音纪要转待办强制5秒人工确认（HITL）",
+                  "polarity": "+",
+                  "scent": "零AI错派扯皮",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E4"
+                }
+              ]
+            },
+            {
+              "id": "ia-3",
+              "label": "内层红区：物理离线底座与甲方直采H1",
+              "polarity": "+",
+              "scent": "H1 ¥2.8-3.2万零垫资",
+              "tier": "firsthand_green",
+              "weight_pct": 76,
+              "anchor_id": "IOT-E5",
+              "children": [
+                {
+                  "id": "ia-3-1",
+                  "label": "本地量化Qwen2.5/DeepSeek，严禁任何海外模型SDK",
+                  "polarity": "+",
+                  "scent": "参数100%不出内网",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E5"
+                },
+                {
+                  "id": "ia-3-2",
+                  "label": "严格执行联盟发起人文档一5.4节：L0国家秘密一律拒收",
+                  "polarity": "+",
+                  "scent": "合同保密免责铁律",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E5"
+                }
+              ]
+            },
+            {
+              "id": "ia-4",
+              "label": "商务铁律：单点报渠方底价与双步现金流",
+              "polarity": "+",
+              "scent": "Pro ¥7.8万 / S ¥5.2万",
+              "tier": "firsthand_green",
+              "weight_pct": 94,
+              "anchor_id": "IOT-E6",
+              "children": [
+                {
+                  "id": "ia-4-1",
+                  "label": "单线报备底价¥7.8万，对外留¥14.8–16.8万总包缓冲",
+                  "polarity": "+",
+                  "scent": "31人天真实精算",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E6"
+                },
+                {
+                  "id": "ia-4-2",
+                  "label": "一期100%现金（首笔≥50%–60%预付），拒技术抵股",
+                  "polarity": "+",
+                  "scent": "款未到账绝不进场",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E7"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "lens-risk",
+        "label": "按涉密与死锁雷区重构",
+        "focus": "进场前必须逐一拆掉的 4 颗政企协同隐形炸弹",
+        "root": {
+          "id": "mm-iot-r2",
+          "label": "省物联2.0四大爆雷死法",
+          "children": [
+            {
+              "id": "ir-1",
+              "label": "雷区1：误用飞书Meego与豆包共享库",
+              "polarity": "-",
+              "scent": "席位死锁+权限裸奔",
+              "tier": "external_amber",
+              "weight_pct": 85,
+              "anchor_id": "IOT-E3",
+              "children": [
+                {
+                  "id": "ir-1-1",
+                  "label": "12家外部企业无人愿掏¥80/人/月买Meego席位",
+                  "polarity": "-",
+                  "scent": "上线首周即停摆",
+                  "tier": "external_amber",
+                  "anchor_id": "IOT-E3"
+                },
+                {
+                  "id": "ir-1-2",
+                  "label": "豆包个人共享库无行级隔离，竞对间一问即泄密",
+                  "polarity": "-",
+                  "scent": "必须物理分库脱敏",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E3"
+                }
+              ]
+            },
+            {
+              "id": "ir-2",
+              "label": "雷区2：触碰L0国家秘密或误连海外API",
+              "polarity": "-",
+              "scent": "一票否决合规红线",
+              "tier": "firsthand_green",
+              "weight_pct": 95,
+              "anchor_id": "IOT-E5",
+              "children": [
+                {
+                  "id": "ir-2-1",
+                  "label": "军工/授时核心参数若经公网传输直接触发追责",
+                  "polarity": "-",
+                  "scent": "只传状态哈希指纹",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E5"
+                },
+                {
+                  "id": "ir-2-2",
+                  "label": "代码库彻底剔除OpenAI/Claude等任何海外接口依赖",
+                  "polarity": "+",
+                  "scent": "全栈国产离线闭环",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E5"
+                }
+              ]
+            },
+            {
+              "id": "ir-3",
+              "label": "雷区3：一期无预付进场或拿开发费换期权",
+              "polarity": "⚡",
+              "scent": "驻场泥潭最大杀手",
+              "tier": "assumption_red",
+              "weight_pct": 90,
+              "anchor_id": "IOT-E7",
+              "children": [
+                {
+                  "id": "ir-3-1",
+                  "label": "协会联盟多方意见极易发散，无分段验收必无限返工",
+                  "polarity": "-",
+                  "scent": "锁死SOW需求边界表",
+                  "tier": "assumption_red",
+                  "anchor_id": "IOT-E7"
+                },
+                {
+                  "id": "ir-3-2",
+                  "label": "代垫¥3万硬件主机将锁死流动资金且背负售后",
+                  "polarity": "-",
+                  "scent": "强制甲方直采H1",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E6"
+                }
+              ]
+            },
+            {
+              "id": "ir-4",
+              "label": "雷区4：对外称谓失范或多头乱报底价",
+              "polarity": "-",
+              "scent": "商务纪律零容忍",
+              "tier": "firsthand_green",
+              "weight_pct": 80,
+              "anchor_id": "IOT-E7",
+              "children": [
+                {
+                  "id": "ir-4-1",
+                  "label": "联盟发起人统一写「发起人」，严禁编造任何未授权虚职头衔",
+                  "polarity": "+",
+                  "scent": "定稿全文逐字核验",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E1"
+                },
+                {
+                  "id": "ir-4-2",
+                  "label": "¥7.8万/¥5.2万底价仅对渠方单点透明，严禁外泄给终端",
+                  "polarity": "+",
+                  "scent": "保护总包集成空间",
+                  "tier": "firsthand_green",
+                  "anchor_id": "IOT-E6"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "iot-obj-1",
+        "title": "联盟多头指挥导致需求无限蔓延与无预付驻场泥潭",
+        "severity": "critical",
+        "detail": "产业联盟涉及协会、渠方集成方与 12+ 核心院所企业，若未收齐 ≥50%–60% 首付款或未签死双步验收 SOW 清单就先进场搭环境，31 人天极易被无限需求拖成半年亏损泥潭。",
+        "mitigation": "焊死「款到进场 + v3.0-Pro 双步分段验收」：首笔 ≥50% 现金到账且跑完 6 项前置核查才启动；第 10 工作日先按 SOW 验收外层指挥舱拿阶段确认，超出清单需求一律归入二期增补单。",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "anchor_id": "IOT-E7"
+      },
+      {
+        "id": "iot-obj-2",
+        "title": "科研院所涉密参数误传云端引发保密合规一票否决",
+        "severity": "critical",
+        "detail": "授时与安全芯片成员单位握有高敏技术指标，若任何人通过飞书表单或语音助手顺手上传了涉密附件，平台承建方将面临严重合规连带风险。",
+        "mitigation": "技术与合同双重物理熔断：① 合同明文援引联盟发起人文档一第 5.4 节「平台严禁处理 L0 国家秘密」；② 外网网关物理禁用高敏图纸上传通道，内外网仅同步状态码与存在性哈希。",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "anchor_id": "IOT-E5"
+      },
+      {
+        "id": "iot-obj-3",
+        "title": "飞书 Meego 跨企高额席位费与豆包共享库泄密悖论",
+        "severity": "high",
+        "detail": "原构想直接用飞书项目 Meego + 豆包共享知识库串起 12 家企业，但实测 Meego 跨租户需 ¥80/人/月专业席位费，而个人版豆包共享库无法对竞争企业做行级权限隔离。",
+        "mitigation": "架构降维破局：中台改用飞书单租户标准多维表格（零额外 Meego 席位费），外部单位走微信免装 H5 独立鉴权穿透卡回传进度，知识问答下沉至红区本地分权离线库。",
+        "roles": [
+          "exec"
+        ],
+        "anchor_id": "IOT-E3"
+      }
+    ],
+    "slop_cut_words": 71200,
+    "slop_cut_notes": [
+      "剥离 3 万字清场谈话原始口语重复、寒暄及对内协会旧版考勤流程背景铺垫（约 29,500 字）",
+      "将多轮版本迭代比对、公版 SaaS 功能罗列与常规服务器装机参数表压缩为五层利润池热力图（约 24,300 字）",
+      "统一收敛对外称谓与报价口径，剔除一切未授权头衔假设与冗长宏大产业套话（约 17,400 字）"
+    ],
+    "claims": [
+      {
+        "id": "iot-c1",
+        "statement": "省物联拥有 4800+ 会员底座，2.0 平台已由联盟发起人从对内协会 OA 正式升维为对外「授时×鸿蒙×安全芯片」六层可信时间产业要素协同底座。",
+        "challenge": "对外材料必须全文统一称「联盟发起人」，严禁出现任何虚构头衔或把对外协同底座矮化为内部办公系统。",
+        "tier": "firsthand_green",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "anchor_id": "IOT-E1"
+      },
+      {
+        "id": "iot-c2",
+        "statement": "v3.0-Pro 主力软件方案真实精算为 31 人天，单线报备内部技术底价 ¥7.8 万（极速版 v3.0-S 21 人天 ¥5.2 万），对外市场报价锚点 ¥14.8–16.8 万。",
+        "challenge": "内部技术底价仅对渠方单点透明，严禁向终端或多头渠道泄露击穿总包商务集成空间。",
+        "tier": "firsthand_green",
+        "roles": [
+          "owner"
+        ],
+        "anchor_id": "IOT-E6"
+      },
+      {
+        "id": "iot-c3",
+        "statement": "红区本地推理主机 H1（约 ¥2.8 万–¥3.2 万）由甲方直接采购，软件层严守联盟发起人文档一第 5.4 节 L0 国家秘密拒收边界，彻底禁用海外大模型 API。",
+        "challenge": "必须把 L0 拒收条款与甲方直采硬件明确写入正式合同附件，杜绝口头约定。",
+        "tier": "firsthand_green",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "anchor_id": "IOT-E5"
+      },
+      {
+        "id": "iot-c4",
+        "statement": "飞书项目 Meego 跨企业协同席位费约 ¥80–100/人/月，且消费级豆包共享知识库缺乏跨企业行级 RBAC 权限隔离。",
+        "challenge": "严禁为省开发工时强推外部院所买 Meego 席位或共用个人豆包知识库，否则上线首周必停摆或触发泄密投诉。",
+        "tier": "external_amber",
+        "roles": [
+          "exec"
+        ],
+        "anchor_id": "IOT-E3"
+      },
+      {
+        "id": "iot-c5",
+        "statement": "核心风险假设：若一期未坚持 ≥50%–60% 现金预付款或接受了“一期技术入股抵开发费”，跨机构需求变更将击穿 31 人天成本红线。",
+        "challenge": "款未到账与 6 项前置核查未闭环前绝不派员驻场；合资股权留待二期车联网与中医药平台复制时再谈。",
+        "tier": "assumption_red",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "anchor_id": "IOT-E7"
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "IOT-E1",
+      "title": "清场谈话战略升维：对内 OA 转对外 4800+ 会员要素协同底座与发起人称谓规范",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_01.md",
+      "location": "核心战略定调与组织角色边界章节",
+      "excerpt": "平台目标不是给协会秘书处做内部日常考勤OA，而是面向4800+会员与核心科研院所打造对外产业要素协同平台；对外材料统一规范使用「联盟发起人」称谓，严禁虚构未授权头衔。",
+      "note": "确立了平台对外商业化定位与全文必须严守的称谓红线。"
+    },
+    {
+      "id": "IOT-E2",
+      "title": "AIoT 可信时间六层架构与授时×鸿蒙×安全芯片要素融合原文",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_02.md",
+      "location": "要素协同平台顶层架构与六层可信时间定义",
+      "excerpt": "以高精度可信授时为底层时间锚点，向上贯通国密安全芯片、开源鸿蒙终端与产业协同调度层，构建可确权、可追溯的六层AIoT可信时间架构，并支持未来向车联网、中医药等赛道复制。",
+      "note": "直接支撑价值链第 2 层高感知政企指挥舱的顶层设计语言。"
+    },
+    {
+      "id": "IOT-E3",
+      "title": "飞书 Meego 跨租户 ¥80/月席位死锁与豆包共享知识库权限悖论实测",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_03.md",
+      "location": "第一章：现有公版工具选型排雷与死锁证伪",
+      "excerpt": "飞书项目（Meego）独立计费约¥80–100/人/月，要求12家外部合作单位全员付费开席位在实操中100%死锁；同时个人版豆包共享知识库一旦授权即全库可读，存在跨竞对泄密悖论。",
+      "note": "证伪直接套壳公版工具的捷径幻想，导出单租户+免装 H5 解法。"
+    },
+    {
+      "id": "IOT-E4",
+      "title": "三层解耦架构：存在性脱敏状态同步网关与语音 5 秒 HITL 人工确认",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_04.md",
+      "location": "第二章：外层指挥舱×中层飞书轻中枢×内层离线库解耦设计",
+      "excerpt": "内外网通过存在性脱敏网关单向同步任务ID、红黄绿灯状态与文件SHA-256哈希指纹，原始工程参数绝不上云；语音纪要解析出的待办卡片必须经责任人5秒点击确认（HITL）方可写库。",
+      "note": "用极简确定性工程手段同时化解了跨企易用性与防泄密两大矛盾。"
+    },
+    {
+      "id": "IOT-E5",
+      "title": "L0 国家秘密拒收红线（文档一第 5.4 节）与红区本地开源模型隔离规范",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_05.md",
+      "location": "安全保密边界条款（对应联盟发起人文档一第 5.4 节）",
+      "excerpt": "严格遵循文档一第5.4节：本协同平台严禁存储、传输或处理L0级国家秘密信息；红区节点采用物理离线部署的国产/开源量化大模型（Qwen2.5/DeepSeek），严禁接入任何海外大模型API。",
+      "note": "我方技术承建免责与安全合规的生命线条款。"
+    },
+    {
+      "id": "IOT-E6",
+      "title": "31 人天真实成本精算、单点向渠方报底价与甲方直采 H1 硬件剥离",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_06.md",
+      "location": "阶段报价矩阵与软硬件商务剥离方案",
+      "excerpt": "主力推荐v3.0-Pro双步验收版（31人天，内部技术底价¥7.8万；极速版v3.0-S 21人天底价¥5.2万），该底价仅对渠道方单点汇报，对外建议报价¥14.8万–¥16.8万；本地推理主机H1（¥2.8–3.2万）由甲方直采。",
+      "note": "锁死纯软件 75%+ 毛利空间，彻底消除硬件垫资与多头报价风险。"
+    },
+    {
+      "id": "IOT-E7",
+      "title": "一期 100% 现金结算、首笔 50%–60% 预付款与进场前 6 项核查清单",
+      "file": "corpus/02_industrial_iot_platform/evidence_ref_07.md",
+      "location": "商务付款里程碑与进场前置核查门禁",
+      "excerpt": "一期坚持100%现金结算（首笔50%–60%预付款到账启动，第10工作日指挥舱亮灯阶段确认，终验结清尾款），不接受一期技术入股抵扣开发费；进场前须完成网络隔离、接口人、SOW边界等6项前置核查。",
+      "note": "防止政企联盟项目演变为无限期驻场泥潭的现金流铁闸。"
+    }
+  ],
+  "director_walkthrough": {
+    "title": "省物联 2.0 五层利润池与涉密双轨架构 · 4 幕分屏带讲",
+    "presenter_name": "项目总架构师",
+    "presenter_role": "联合独立风控官拆解政企纯软高毛利卡位与防泥潭铁闸",
+    "mode_hint": "默认静音零打扰：按 ← / → 键 20 秒刷完省物联 2.0 五层利润池与涉密双轨底牌；点击「🔊 语音同步带讲」听商务与架构双人攻防。",
+    "beats": [
+      {
+        "id": "iot-beat-1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "只赚纯软高毛利",
+        "slide_headline": "单线报备底价 ¥7.8 万，首笔 ≥50% 现金到账进场",
+        "focal_kpi": "¥7.8万",
+        "focal_caption": "v3.0-Pro 31人天纯软底价（对外锚点 ¥14.8–16.8万，H1硬件甲方直采）",
+        "executive_note": "这单不是协会内部考勤OA，而是联盟发起人定调的对外要素协同底座。我们只赚纯软件架构的钱，硬件H1让甲方直采，绝不垫一分钱硬件款，也绝不拿一期开发费换虚无期权。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l0-verdict-box",
+        "anchor_id": "IOT-E6",
+        "turn_ids": [
+          "iot-t1",
+          "iot-t2"
+        ]
+      },
+      {
+        "id": "iot-beat-2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "五层利润池卡位",
+        "slide_headline": "死守指挥舱与脱敏中枢两层肥肉，拆掉 Meego 死锁",
+        "focal_kpi": "78% 毛利",
+        "focal_caption": "政企六层时间指挥舱 + 免装 H5 + 存在性脱敏网关，省掉 ¥80/人/月席位费",
+        "executive_note": "看右屏利润池阶梯：最高毛利在「六层可信时间指挥舱」和「飞书单租户脱敏中枢」。外网只传红绿灯和哈希指纹、不传涉密图纸，既让领导考察一眼买单，又绕开跨企买席位的死胡同。",
+        "target_view": "spotlight",
+        "spotlight_target": "#landscape-vc-card",
+        "anchor_id": "IOT-E4",
+        "turn_ids": [
+          "iot-t3",
+          "iot-t4",
+          "iot-t5"
+        ]
+      },
+      {
+        "id": "iot-beat-3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "涉密与泥潭熔断",
+        "slide_headline": "焊死 L0 国家秘密拒收红线 + 语音 5 秒人工确认",
+        "focal_kpi": "0 海外API",
+        "focal_caption": "严守联盟发起人文档一第 5.4 节：红区物理断网跑本地开源模型，双步验收锁需求",
+        "executive_note": "政企联盟最怕两件事：一是院所顺手传了涉密图纸连累我们违规，所以合同和网关双锁死 L0 拒收与零海外 API；二是多头指挥无限改需求，所以拆成 10 天先验薄壳大屏的双步验收。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l2-objections",
+        "anchor_id": "IOT-E5",
+        "turn_ids": [
+          "iot-t6",
+          "iot-t7",
+          "iot-t8"
+        ]
+      },
+      {
+        "id": "iot-beat-4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "进场三项铁闸",
+        "slide_headline": "单点报渠方、收预付跑完 6 项核查、二期再谈跨界合资",
+        "focal_kpi": "≥50% 预付",
+        "focal_caption": "一期全现金把三层母版打磨成型，二期零边际成本复制车联网与中医药",
+        "executive_note": "右屏三条铁律勾选后即可发出商务口径：全文统一称「联盟发起人」零虚职，单线报备底价，未收预付款前绝不派人驻场。一期收现金练好母版，二期复制时我们才握有最高筹码。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l0-actions-card",
+        "anchor_id": "IOT-E7",
+        "turn_ids": [
+          "iot-t9",
+          "iot-t10"
+        ]
+      }
+    ]
+  },
+  "audio_brief": {
+    "title": "省物联 2.0 协同平台 · 利润池卡位与涉密防泥潭双人复盘（约 3 分钟）",
+    "target_duration_sec": 175,
+    "speakers": [
+      {
+        "id": "lead",
+        "name": "总架构师",
+        "role": "三层解耦与价值链卡位主讲",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      {
+        "id": "critic",
+        "name": "独立风控官",
+        "role": "政企驻场泥潭与保密合规红队",
+        "voice": "zh-CN-YunjianNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "iot-ch1",
+        "title": "战略定调：纯软 ¥7.8 万底价与零硬件垫资",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "iot-ch2",
+        "title": "利润池解剖：拆穿 Meego 席位死锁与豆包权限悖论",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "iot-ch3",
+        "title": "红队排雷：L0 国家秘密拒收与防驻场泥潭",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "iot-ch4",
+        "title": "拍板铁律：单点报渠方、首笔预付与二期复制",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "iot-t1",
+        "speaker": "lead",
+        "chapter_id": "iot-ch1",
+        "text": "先把省物联二点零近九万字的材料压成一句话底牌：这不是给秘书处做考勤软件，而是联盟发起人定调的授时、鸿蒙加安全芯片对外产业要素协同底座。我们主推三层解耦双步验收方案，只对渠方单点报七万八的纯软件内部底价，对外留出十四万八到十六万八的总包空间。",
+        "anchor_id": "IOT-E6"
+      },
+      {
+        "id": "iot-t2",
+        "speaker": "critic",
+        "chapter_id": "iot-ch1",
+        "text": "慢着，政企协会项目我见多了，最容易踩两个大坑：第一是对方让你顺手把三万块的本地服务器先垫资买了，第二是跟你说一期没预算、拿未来平台期权抵开发费。这两条口子堵死了吗？",
+        "anchor_id": "IOT-E7"
+      },
+      {
+        "id": "iot-t3",
+        "speaker": "lead",
+        "chapter_id": "iot-ch2",
+        "text": "全部焊死了！看我们的五层价值链利润池：红区那台两万八到三万二的推理主机，毛利不到二十二个点还压现金，一律由甲方直采开票，我们零硬件垫资；一期只收百分百现金，首笔五到六成预付款不到账绝不进场。我们只吃中间毛利超七成五的两块纯软肥肉。",
+        "anchor_id": "IOT-E6"
+      },
+      {
+        "id": "iot-t4",
+        "speaker": "critic",
+        "chapter_id": "iot-ch2",
+        "text": "说到中间协同层，之前有人提议直接买飞书项目加个人版豆包共享知识库把十二家核心企业串起来，为什么被你一票否决了？",
+        "anchor_id": "IOT-E3"
+      },
+      {
+        "id": "iot-t5",
+        "speaker": "lead",
+        "chapter_id": "iot-ch2",
+        "text": "因为实测是死锁！飞书项目跨企业要收每人每月八十块席位费，外部芯片厂和院所根本不可能掏钱；而个人豆包共享库一旦开放就是全库穿透，竞争企业之间毫无保密隔离。我们改成飞书单租户多维表格加微信免装穿透卡，外网只传红绿灯状态和哈希存在性证明，立省几万席位费。",
+        "anchor_id": "IOT-E4"
+      },
+      {
+        "id": "iot-t6",
+        "speaker": "critic",
+        "chapter_id": "iot-ch3",
+        "text": "那涉密红线呢？授时和安全芯片院所手里有不少敏感参数，万一有人往语音助手里传涉密材料，或者代码里调了海外大模型接口，谁来背锅？",
+        "anchor_id": "IOT-E5"
+      },
+      {
+        "id": "iot-t7",
+        "speaker": "lead",
+        "chapter_id": "iot-ch3",
+        "text": "合同和网关双重物理熔断。首先严格执行联盟发起人文档一第五点四节，合同明文写死平台拒收国家秘密信息；其次外网网关直接封禁高敏图纸上传，内网红区物理断网跑本地量化开源模型，零海外接口。而且所有语音转待办必须经责任人五秒点击确认才写库，杜绝大模型乱派单扯皮。",
+        "anchor_id": "IOT-E5"
+      },
+      {
+        "id": "iot-t8",
+        "speaker": "critic",
+        "chapter_id": "iot-ch3",
+        "text": "还有一个实战痛点：联盟里婆婆多，今天加个图表、明天改套流程，三十一人天怎么防无限返工？",
+        "anchor_id": "IOT-E7"
+      },
+      {
+        "id": "iot-t9",
+        "speaker": "lead",
+        "chapter_id": "iot-ch4",
+        "text": "靠双步分段验收锁边！进场前先跑完六项前置核查并签死需求边界表，前十个工作日先把六层可信时间薄壳指挥舱点亮拿第一笔阶段确认，领导考察有面子、底层零耦合；超出清单的新需求一律归入二期增补合同。",
+        "anchor_id": "IOT-E2"
+      },
+      {
+        "id": "iot-t10",
+        "speaker": "critic",
+        "chapter_id": "iot-ch4",
+        "text": "这套打法很清醒：全文严守联盟发起人统一称谓零虚职，只对渠方单点报底价，一期收齐现金把这套三层解耦母版锤炼出来，二期再零边际成本向车联网和中医药平台复制谈高估值合资。可以拍板执行！",
+        "anchor_id": "IOT-E7"
+      }
+    ]
+  }
+}

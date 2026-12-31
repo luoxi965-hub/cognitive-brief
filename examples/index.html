@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEO 早会跨项目认知总控舱 · Brief IR v1.6</title>
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --bg-subtle: #F2F0E8;
+      --surface: #FFFFFF;
+      --surface-elevated: #FCFBF8;
+      --border: #E6E4DD;
+      --border-strong: #CFCBC0;
+      --text: #141413;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+
+      --accent: #1D4ED8;
+      --accent-soft: #EFF4FF;
+      --accent-border: #C7D7FE;
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+
+      --stage-bg: #111318;
+      --stage-card: #181C24;
+      --stage-border: #282F3D;
+
+      --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-sm: 0 6px 18px rgba(20, 20, 19, 0.05);
+      --shadow-lg: 0 22px 54px rgba(20, 20, 19, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0C0E14;
+      --bg-subtle: #11151F;
+      --surface: #141821;
+      --surface-elevated: #191F2B;
+      --border: #242A38;
+      --border-strong: #353E52;
+      --text: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.32);
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --green-border: rgba(52, 211, 153, 0.3);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-border: rgba(248, 113, 113, 0.3);
+
+      --stage-bg: #0E1118;
+      --stage-card: #151A24;
+      --stage-border: #262E3F;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, a { font-family: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    .svg-ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tier-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .td-g { background: var(--green); }
+    .td-a { background: var(--amber); }
+    .td-r { background: var(--red); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-mark {
+      font-weight: 750;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* 全站独立可点元素严守 >= 44px 触控高度硬红线 */
+    .btn-ghost, .btn-primary, .filter-pill, .card-cta-peek, .card-cta-dark, .card-cta-light, .stance-chip, .radio-ctrl-btn, .radio-speed-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      color: inherit;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-size: 12.5px;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
+    .btn-ghost.active-radio {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-primary {
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      font-size: 12.5px;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 24px 72px;
+    }
+
+    /* 顶部紧凑早会态势总览舱 */
+    .cockpit-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+    .cockpit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .cockpit-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.26;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .cockpit-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .triage-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .tm-card {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .tm-label { font-size: 11.5px; color: var(--text-muted); }
+    .tm-val { font-size: 20px; font-weight: 800; margin-top: 1px; line-height: 1.22; }
+    .tm-note { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* 早会电台连续播客队列控制台（吸底悬浮常驻，动态 padding 避让零遮挡） */
+    body.radio-docked .shell {
+      padding-bottom: 124px;
+    }
+    .radio-bar {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: min(1192px, calc(100vw - 24px));
+      background: var(--stage-bg);
+      color: #F3F4F6;
+      border: 1px solid var(--stage-border);
+      border-radius: var(--radius-lg);
+      padding: 10px 15px;
+      z-index: 55;
+      box-shadow: var(--shadow-lg);
+    }
+    .radio-bar.open { display: block; }
+    .radio-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .radio-info {
+      min-width: 200px;
+      flex: 1 1 240px;
+    }
+    .radio-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+    .radio-track-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 420px;
+    }
+    .radio-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 2 1 380px;
+      justify-content: flex-end;
+    }
+    .radio-ctrl-btn {
+      border: 1px solid var(--stage-border);
+      background: var(--stage-card);
+      color: #E5E7EB;
+      border-radius: var(--radius-sm);
+      padding: 0 11px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .radio-ctrl-btn:hover { border-color: #60A5FA; color: #FFFFFF; }
+    .radio-ctrl-btn.primary-play {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    .radio-seek {
+      flex: 1 1 110px;
+      min-width: 80px;
+      accent-color: #60A5FA;
+      cursor: pointer;
+      height: 24px;
+    }
+    .radio-speed-btn {
+      border: 1px solid var(--stage-border);
+      background: transparent;
+      color: #9CA3AF;
+      border-radius: 6px;
+      padding: 0 7px;
+      min-width: 44px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .radio-speed-btn.active {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* 双层实时分诊筛选栏（零泥灰闪烁） */
+    .filter-panel {
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active {
+      background: #18181B;
+      border-color: #18181B;
+      color: #FAF9F5;
+    }
+    html[data-theme="dark"] .filter-pill.active {
+      background: #334155;
+      border-color: #475569;
+      color: #F8FAFC;
+    }
+    .filter-pill.arch-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .filter-pill.arch-pill.active {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    /* 简报分诊卡片网格 */
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(356px, 1fr));
+      gap: 14px;
+    }
+    .brief-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .brief-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+    .brief-card.is-reviewed {
+      border-color: var(--green-border);
+      background: color-mix(in srgb, var(--green-bg) 22%, var(--surface));
+    }
+    .brief-card.is-playing {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .bc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .badge-score {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .badge-urgent {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+    .badge-reviewed {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+    }
+
+    .bc-title {
+      margin: 8px 0 7px;
+      font-size: 17.5px;
+      line-height: 1.35;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+    .bc-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .bc-title a:hover { color: var(--accent); }
+
+    .bc-hook {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .bc-verdict {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .bc-actions-mini {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bc-act-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .bc-act-item > span, .bc-act-item > div {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bc-act-item.st-approved {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--text);
+    }
+    .bc-act-item.st-deferred {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .stance-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+    .stance-chip.st-approved {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+    .stance-chip.st-deferred {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .bc-meta-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .tier-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 卡片底部三按钮操作栏：充裕对齐零裁切 */
+    .bc-footer {
+      display: grid;
+      grid-template-columns: 1.12fr 1.05fr 0.92fr;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .card-cta-peek {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      padding: 0 8px;
+      gap: 4px;
+    }
+    .card-cta-peek:hover { border-color: var(--accent); }
+    .card-cta-dark {
+      border: 1px solid transparent;
+      background: #18181B;
+      color: #FAF9F5;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      padding: 0 8px;
+      gap: 4px;
+    }
+    html[data-theme="dark"] .card-cta-dark {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    .card-cta-dark:hover { opacity: 0.92; }
+    .card-cta-light {
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      padding: 0 8px;
+      gap: 4px;
+    }
+    .card-cta-light:hover { border-color: var(--border-strong); color: var(--text); }
+
+    /* 遮罩、30 秒免跳页速览抽屉（Quick Peek Drawer）与固定底栏导出模态框 */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 20, 0.48);
+      z-index: 60;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .peek-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(540px, 95vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: none;
+      z-index: 75;
+      transform: translateX(calc(100% + 24px));
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.22s var(--ease-out), visibility 0.22s;
+      display: flex;
+      flex-direction: column;
+    }
+    .peek-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .peek-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .peek-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .peek-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .peek-beat-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(650px, 94vw);
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal.open { display: flex; }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .batch-pre {
+      white-space: pre-wrap;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ===== v1.6 跨项目战略复利星图（Portfolio Synergy Constellation） ===== */
+    .hub-view-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .view-mode-pills {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--shadow-xs);
+    }
+    .view-mode-btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
+    }
+    .view-mode-btn:hover {
+      color: var(--text);
+    }
+    .view-mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .synergy-stage {
+      display: none;
+      margin-bottom: 24px;
+    }
+    .synergy-stage.open {
+      display: block;
+    }
+    .synergy-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .synergy-canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .synergy-svg-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 24% 35%, var(--accent-soft), transparent 48%), var(--surface-elevated);
+      padding: 8px;
+      overflow: hidden;
+    }
+    .synergy-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .syn-edge {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .syn-node-g {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .syn-detail-card {
+      position: sticky;
+      top: 66px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .synergy-mobile-clusters {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .syn-m-cluster {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      background: var(--surface-elevated);
+    }
+
+    @media (max-width: 920px) {
+      .synergy-layout { grid-template-columns: 1fr; }
+      .syn-detail-card { position: static; }
+    }
+
+    @media (max-width: 760px) {
+      .synergy-svg-box { display: none; }
+      .synergy-mobile-clusters { display: flex; }
+      .view-mode-pills { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .view-mode-btn { justify-content: center; padding: 0 8px; font-size: 12px; }
+      .topbar { padding: 0 10px; }
+      .topbar-inner { gap: 6px; }
+      .brand-mark { font-size: 13.5px; }
+      .topbar .btn-ghost { padding: 0 9px; }
+      .topbar .btn-primary { padding: 0 10px; }
+      .hub-ver-badge, .top-text-hide-m { display: none; }
+      .synergy-canvas-card { padding: 14px 13px; }
+      .syn-detail-card { padding: 15px 14px; }
+      .shell { padding: 12px 12px 56px; }
+      .cockpit-hero { padding: 13px 14px; }
+      .cockpit-title { font-size: 18.5px; }
+      .cockpit-sub { font-size: 12px; }
+      .triage-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .tm-card { padding: 8px 9px; }
+      .tm-label { font-size: 10.5px; }
+      .tm-val { font-size: 15px; }
+      .tm-note { display: none; }
+      .filter-row {
+        padding-right: 18px;
+        mask-image: linear-gradient(to right, #000 88%, transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+      }
+      .brief-grid { grid-template-columns: 1fr; }
+      .brief-card { padding: 15px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span style="white-space:nowrap;">认知压缩实验室</span>
+        <span class="badge num hub-ver-badge">Brief IR v1.6 总控舱</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <a href="./playground.html" class="btn-ghost" title="零环境浏览器实时认知负荷体检与 IR 编译工坊">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="top-text-hide-m">编译工坊</span>
+        </a>
+        <a href="./benchmark_10x.html" class="btn-ghost" title="查看七代演进实证、多轮盲测与 6 大认知科学基准">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="top-text-hide-m">15× 演进实证</span>
+        </a>
+        <button type="button" class="btn-ghost" id="toggle-radio-btn" title="开启早会电台连续播客队列">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span class="top-text-hide-m">早会连播</span>
+        </button>
+        <button type="button" class="btn-primary" id="export-batch-btn">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span><span class="top-text-hide-m">早会</span>总口信</span>
+        </button>
+        <button type="button" class="btn-ghost" id="theme-toggle">暗色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="cockpit-hero">
+      <div class="cockpit-head">
+        <div>
+          <h1 class="cockpit-title">CEO 早会跨项目认知总控舱</h1>
+          <p class="cockpit-sub">免跳页点「30秒速览」即可抽屉批阅全案 4 幕手记与拍板项，或开启早会电台连续听完双人辩论播客。</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="badge badge-score num">平均体检 96.1/100</span>
+          <a href="./playground.html" class="btn-ghost" style="border-radius:999px;font-size:12px;padding:0 12px;" title="打开零环境浏览器实时认知负荷体检与编译工坊">打开实时编译工坊 →</a>
+        </div>
+      </div>
+
+      <div class="triage-metrics">
+        <div class="tm-card">
+          <div class="tm-label">纳管旗舰项目</div>
+          <div class="tm-val num">8 份</div>
+          <div class="tm-note">横跨 9 大行业 · 100% 覆盖 8 母型</div>
+        </div>
+        <div class="tm-card">
+          <div class="tm-label">原稿压缩 → 速览批完</div>
+          <div class="tm-val num">373,681 字 → ~3 分钟</div>
+          <div class="tm-note">免跳页 Quick Peek 极速过筛</div>
+        </div>
+        <div class="tm-card">
+          <div class="tm-label">早会拍板批阅进度</div>
+          <div class="tm-val num" id="hub-progress-val" style="color:var(--accent);">0 / 16 已批</div>
+          <div class="tm-note" id="hub-progress-note">已审阅 0 / 8 篇（自动记忆）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 早会电台连续播客队列栏 -->
+    <section class="radio-bar" id="radio-bar" aria-label="早会电台连续播客队列">
+      <audio id="hub-radio-audio" preload="metadata"></audio>
+      <div class="radio-grid">
+        <div class="radio-info">
+          <div class="radio-kicker" id="radio-kicker">MORNING BRIEFING QUEUE · 1 / 8</div>
+          <div class="radio-track-title" id="radio-track-title">点击播放开启跨项目早会双人播客连播</div>
+        </div>
+        <div class="radio-ctrls">
+          <button type="button" class="radio-ctrl-btn" id="radio-prev-btn" aria-label="上一篇">← 上篇</button>
+          <button type="button" class="radio-ctrl-btn primary-play" id="radio-play-btn">▶ 连播</button>
+          <button type="button" class="radio-ctrl-btn" id="radio-next-btn" aria-label="下一篇">下篇 →</button>
+          <span class="num" style="font-family:var(--font-mono);font-size:11px;color:#9CA3AF;" id="radio-clock">00:00 / 00:00</span>
+          <input type="range" class="radio-seek" id="radio-seek" min="0" max="180" step="0.5" value="0" aria-label="连播进度条" />
+          <div style="display:inline-flex;gap:2px;">
+            <button type="button" class="radio-speed-btn active" data-radio-rate="1">1x</button>
+            <button type="button" class="radio-speed-btn" data-radio-rate="1.25">1.25x</button>
+            <button type="button" class="radio-speed-btn" data-radio-rate="1.5">1.5x</button>
+            <button type="button" class="radio-speed-btn" data-radio-rate="2">2x</button>
+          </div>
+          <button type="button" class="radio-ctrl-btn" id="close-radio-btn" aria-label="收起电台栏">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="hub-view-bar">
+      <div class="view-mode-pills" role="tablist" aria-label="总控舱视图模式">
+        <button type="button" class="view-mode-btn active" data-hub-view="cards">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>简报卡片矩阵 (8)</span>
+        </button>
+        <button type="button" class="view-mode-btn" data-hub-view="synergy">
+          <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><line x1="8.7" y1="7.4" x2="15.3" y2="10.6"/><line x1="8.7" y1="16.6" x2="15.3" y2="13.4"/></svg>
+          <span>跨项目战略复利星图</span>
+        </button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-secondary);" id="hub-view-hint">按优先级排布 · 点击「30秒速览」免跳页批阅</div>
+    </div>
+
+    <section class="synergy-stage" id="synergy-stage" aria-label="跨项目战略复利星图"></section>
+
+    <section class="filter-panel" id="cards-filter-panel" aria-label="战略分诊与母型筛选">
+      <div class="filter-row" id="lane-filters">
+        <button type="button" class="filter-pill active" data-lane="all">全部简报 (8)</button>
+        <button type="button" class="filter-pill" data-lane="urgent_decision"><span class="tier-dot td-r"></span>需立即拍板</button>
+        <button type="button" class="filter-pill" data-lane="compliance_defense"><span class="tier-dot td-a"></span>合规与证伪防线</button>
+        <button type="button" class="filter-pill" data-lane="domain_competitive"><span class="tier-dot td-g"></span>行业与竞品认知</button>
+      </div>
+      <div class="filter-row" id="arch-filters"></div>
+    </section>
+
+    <main class="brief-grid" id="brief-grid"></main>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- 免跳页 30 秒速览与批阅抽屉（Quick Peek Drawer） -->
+  <aside class="peek-drawer" id="peek-drawer" role="dialog" aria-label="30秒免跳页速览与批阅抽屉">
+    <div class="peek-head">
+      <div style="min-width:0;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px;" id="peek-badges"></div>
+        <strong style="font-size:15.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="peek-title">项目速览</strong>
+      </div>
+      <button type="button" class="btn-ghost" id="close-peek-btn">关闭</button>
+    </div>
+    <div class="peek-body" id="peek-body"></div>
+    <div class="peek-foot" id="peek-foot"></div>
+  </aside>
+
+  <!-- 固定底栏早会总口信模态框（复制按钮永不滚出视口） -->
+  <div class="modal" id="batch-modal" role="dialog" aria-label="跨项目早会拍板总口信">
+    <div class="modal-head">
+      <strong>今日早会跨项目拍板总口信</strong>
+      <button type="button" class="btn-ghost" id="close-modal-btn">关闭</button>
+    </div>
+    <div class="modal-body">
+      <pre class="batch-pre" id="batch-text"></pre>
+    </div>
+    <div class="modal-foot">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="copy-batch-btn">一键复制早会总指令</button>
+        <button type="button" class="btn-ghost" id="approve-all-batch-btn">一键全批全部高优项</button>
+      </div>
+      <span id="copy-fb" style="font-size:12.5px;color:var(--green);font-weight:600;"></span>
+    </div>
+  </div>
+
+  <script id="hub-payload" type="application/json">{"entries":[{"id":"07_fde_portfolio_pulse","href":"./07_fde_portfolio_pulse.html","mp3_href":"","audio_duration_sec":0.0,"title":"跨项目 CEO 早会异常差分看板 · 四大业务板块周度脉搏与红线批复","subtitle":"省物联 2.0 × 国潮桌宠舱 AI 潮玩 × 跨境美元微 SaaS × 区块链合规储备｜125,812 字四大主案一手事实 v1.5 统合版","kind":"decision","archetype":"progress_pulse","archetype_label":"阶段进展异常汇报","schema_hook":"就像早班机长看异常告警屏：绿灯巡航全静音，只亮三处航向跃迁与两道红线。","verdict":"四线一盘棋：省物联收预付赚现金压舱，潮玩与跨境微SaaS严守首关≤2万轻验尺，区块链红区封存。","delta":"本周完成省物联¥7.8万双步案、潮玩架构B2(¥121)与跨境83分防骗样插件三大收敛；拦截无预付进场与提前开模注册两处抢跑隐患。","presenter_name":"幕僚长","beats":[{"order":1,"label":"四线组合底牌","headline":"B端收预付造血，双创新线首月总敞口死锁 ≤2 万","focal_kpi":"≤¥2.0万","executive_note":"早上好！近 28 万字的全仓周报已经替您滤掉了所有常规绿灯废话：区块链红区封存零消耗，省物联负责赚确定性纯软现金，潮玩和跨境微 SaaS 全部锁在两万块以内的极轻首关里验证。"},{"order":2,"label":"本周三大Delta","headline":"省物联 ¥7.8万双步案、潮玩架构 B2 与跨境 83 分主刀定型","focal_kpi":"3 项跃迁","executive_note":"看右屏本周三项实质突破：省物联用存在性脱敏网关拆了跨企买席位的死结；国潮桌宠硬件定型架构 B2 并备好 300 套硅胶复模退路；跨境淘汰铺货，锁定 83 分达人寄样防骗样美元插件。"},{"order":3,"label":"两道抢跑熔断","headline":"严禁无预付驻场垫硬件，严禁未过验证尺提前开模设公司","focal_kpi":"2 道红线","executive_note":"越是方案顺畅越要防团队抢跑：第一，省物联没见到五成以上预付款绝不派人驻场、绝不代买三万块主机；第二，潮玩没跑通自然流不开模，跨境没收到三家海外店主真钱绝不花一万二注册公司。"},{"order":4,"label":"早会60秒批复","headline":"签发两道现金锁仓令 + 按触发顺序集中调度 FDE 算力","focal_kpi":"60秒拍板","executive_note":"今天早会只需您在右屏确认这三条纪律并一键发出老板口信：工程研发拒绝撒胡椒面，优先保省物联预付到账后的十天亮灯交付，同时复用现成达人搜寻代码二十天搭出防骗样最小原型。"}],"generated_at":"2026-12-31","source_words":125812,"compression_ratio":99.75,"score":97,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":3,"external_amber":1,"assumption_red":1},"high_actions":[{"id":"fp-act-1","text":"批复省物联 2.0 进场铁闸：单线报备 ¥7.8 万底价，未收齐 ≥50%–60% 现金预付款及未跑完 6 项核查前严禁驻场，H1 主机一律甲方直采。","urgency":"high"},{"id":"fp-act-2","text":"批复双创新线零重资产禁令：潮玩 Gate 1（≤¥1.2 万）仅放行 4 集短视频+5 厂零成本 RFQ+商标盲查；跨境池 1（≤¥8,000）未满 3 付费店禁注册海外公司。","urgency":"high"}],"actions":[{"id":"fp-act-1","text":"批复省物联 2.0 进场铁闸：单线报备 ¥7.8 万底价，未收齐 ≥50%–60% 现金预付款及未跑完 6 项核查前严禁驻场，H1 主机一律甲方直采。","urgency":"high"},{"id":"fp-act-2","text":"批复双创新线零重资产禁令：潮玩 Gate 1（≤¥1.2 万）仅放行 4 集短视频+5 厂零成本 RFQ+商标盲查；跨境池 1（≤¥8,000）未满 3 付费店禁注册海外公司。","urgency":"high"},{"id":"fp-act-3","text":"锁定 FDE 研发排期优先级：优先保障省物联预付到账后的 10 天指挥舱亮灯，并行复用既有达人搜寻器底座在 20 天内搭出防骗样 MVP。","urgency":"medium"}],"top_objection":"四线并行下的 FDE 核心研发注意力稀释与排期撞车风险","lanes":["urgent_decision"]},{"id":"02_iiot_alliance_landscape","href":"./02_iiot_alliance_landscape.html","mp3_href":"","audio_duration_sec":0.0,"title":"省物联 2.0 产业要素协同平台 · 价值链利润池与涉密双轨架构简报","subtitle":"授时×鸿蒙×安全芯片 × 三层解耦存在性脱敏 × v3.0-Pro 双步现金验收｜88,760 字一手调研与架构精算 v1.4 压缩版","kind":"decision","archetype":"landscape","archetype_label":"行业利润池调研","schema_hook":"就像给涉密金库修玻璃调度大厅：外厅看红绿灯免买门票，内库断网锁图纸。","verdict":"主推v3.0-Pro三层解耦双步验收案（单线报备底价¥7.8万），一期全额现金且首笔≥50%到账才进场。","delta":"从对内协会OA跃迁为对外4800+会员「授时×鸿蒙×安全芯片」要素协同底座；砍掉Meego席位死锁，红区离线+甲方直采H1零垫资。","presenter_name":"项目总架构师","beats":[{"order":1,"label":"只赚纯软高毛利","headline":"单线报备底价 ¥7.8 万，首笔 ≥50% 现金到账进场","focal_kpi":"¥7.8万","executive_note":"这单不是协会内部考勤OA，而是联盟发起人定调的对外要素协同底座。我们只赚纯软件架构的钱，硬件H1让甲方直采，绝不垫一分钱硬件款，也绝不拿一期开发费换虚无期权。"},{"order":2,"label":"五层利润池卡位","headline":"死守指挥舱与脱敏中枢两层肥肉，拆掉 Meego 死锁","focal_kpi":"78% 毛利","executive_note":"看右屏利润池阶梯：最高毛利在「六层可信时间指挥舱」和「飞书单租户脱敏中枢」。外网只传红绿灯和哈希指纹、不传涉密图纸，既让领导考察一眼买单，又绕开跨企买席位的死胡同。"},{"order":3,"label":"涉密与泥潭熔断","headline":"焊死 L0 国家秘密拒收红线 + 语音 5 秒人工确认","focal_kpi":"0 海外API","executive_note":"政企联盟最怕两件事：一是院所顺手传了涉密图纸连累我们违规，所以合同和网关双锁死 L0 拒收与零海外 API；二是多头指挥无限改需求，所以拆成 10 天先验薄壳大屏的双步验收。"},{"order":4,"label":"进场三项铁闸","headline":"单点报渠方、收预付跑完 6 项核查、二期再谈跨界合资","focal_kpi":"≥50% 预付","executive_note":"右屏三条铁律勾选后即可发出商务口径：全文统一称「联盟发起人」零虚职，单线报备底价，未收预付款前绝不派人驻场。一期收现金练好母版，二期复制时我们才握有最高筹码。"}],"generated_at":"2026-12-31","source_words":88760,"compression_ratio":99.62,"score":97,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":3,"external_amber":1,"assumption_red":1},"high_actions":[{"id":"iot-act-1","text":"严守单点报价与现金铁律：单线报备内部技术底价（v3.0-Pro ¥7.8万 / v3.0-S ¥5.2万），一期100%现金且首笔≥50%–60%到账开干，拒一期技术入股。","urgency":"high"},{"id":"iot-act-2","text":"进场前强制跑完6项前置核查并签死保密免责：写入L0国家秘密拒收（联盟发起人文档一5.4节）、零海外大模型API及H1主机（¥2.8–3.2万）甲方直采。","urgency":"high"}],"actions":[{"id":"iot-act-1","text":"严守单点报价与现金铁律：单线报备内部技术底价（v3.0-Pro ¥7.8万 / v3.0-S ¥5.2万），一期100%现金且首笔≥50%–60%到账开干，拒一期技术入股。","urgency":"high"},{"id":"iot-act-2","text":"进场前强制跑完6项前置核查并签死保密免责：写入L0国家秘密拒收（联盟发起人文档一5.4节）、零海外大模型API及H1主机（¥2.8–3.2万）甲方直采。","urgency":"high"},{"id":"iot-act-3","text":"技术架构锁定三层解耦：外层六层可信时间指挥舱+免装H5、中层飞书单租户+存在性脱敏网关+5秒HITL确认、内层本地离线开源模型。","urgency":"medium"}],"top_objection":"联盟多头指挥导致需求无限蔓延与无预付驻场泥潭","lanes":["urgent_decision","domain_competitive"]},{"id":"06_ecommerce_cs_tradeoff","href":"./06_ecommerce_cs_tradeoff.html","mp3_href":"","audio_duration_sec":0.0,"title":"亚马逊中东站智能客服技术架构选型与 FDE 商业化决策简报","subtitle":"Amazon.ae/.sa 3D 打印机售后 × 四大架构动态权重赛马 × 三抽屉零串型与三段式试点报价｜52,535 字源稿 v1.4 压缩版","kind":"decision","archetype":"tradeoff_decision","archetype_label":"多方案权衡赛马","schema_hook":"就像给跨国急诊室配熟背机型手册的副手：先查清病历拟双语处方，医生签字才发药。","verdict":"拍板「授权邮件中继+只读查单+三抽屉Skill+代码硬闸门+人工审核」架构，走¥3千诊断+¥1.5万试点。","delta":"SP-API无收信接口且Amazon.ae邮件中继带全正文已实测跑通；禁碰RPA抓屏与全自动直发，用精确查表消灭3D打印机跨代串型号。","presenter_name":"AI 落地总架构师","beats":[{"order":1,"label":"通道真相与定调","headline":"SP-API无收信接口，Amazon.ae邮件中继带全正文已跑通","focal_kpi":"0 封号红线","executive_note":"先破除两个技术迷思：亚马逊官方 SP-API 根本读不到买家来信，但中东站邮件中继已实测完整带出订单号、ASIN 与正文；而且自动回复不算有效 SLA，AI 拟稿配人工点发送才是零封号最优解。"},{"order":2,"label":"四架构权重赛马","headline":"三抽屉Skill+代码闸门完胜纯向量RAG与浏览器RPA","focal_kpi":"60/30/10 查表","executive_note":"看右屏四方案赛马：RPA 抓屏有封店死穴；纯向量 RAG 会把两代 3D 打印机线盘参数搞混并带来 8–12 万重研发。60% JSON 查表加 30% 策略 Skill 既 100% 不串型号，又能在 3 周内轻装上线。"},{"order":3,"label":"补齐Demo五大缺口","headline":"补齐只读订单与硬合规拦截，吸取恒洁教训拒按条计价","focal_kpi":"¥0.07–0.8/单","executive_note":"业务合作方的本地 Demo 起步很棒，但上生产前必须补齐真实 HTML 解析、只读订单状态、转人工飞书告警、代码硬拦外链索评词和 Docker 多人防撞车锁；商务上严禁按条数计价，锁死封顶运维。"},{"order":4,"label":"三周试点报价拍板","headline":"先签3千诊断核清会话基线，再推1.5万三周闭环试点","focal_kpi":"¥15,000 试点","executive_note":"等老板反馈后第一步先约 45 分钟复盘并走 3 千元 2 天诊断（可抵试点款）：若扣除 FBA 后月会话不足 300 就只做轻配置；300 单以上或高客单防误退直接进 1.5 万三周试点，按硬指标交卷。"}],"generated_at":"2026-12-31","source_words":52535,"compression_ratio":99.31,"score":96,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":2,"external_amber":3,"assumption_red":1},"high_actions":[{"id":"acs-act-1","text":"收到老板反馈后先开 45 分钟业务复盘并签 2 天诊断包（¥3,000 可抵试点）：拉近 30 天脱敏会话量基线、老板最不满的 3 条案例与只读订单接口权限。","urgency":"high"},{"id":"acs-act-2","text":"用 2 周补齐 Eureka Demo 上线 5 大缺口：切通真实 HTML 邮件解析与回执过滤、接只读订单状态、建三抽屉知识库、加中文回译与代码硬拦截、上 2C4G Docker 多人防撞车锁。","urgency":"high"}],"actions":[{"id":"acs-act-1","text":"收到老板反馈后先开 45 分钟业务复盘并签 2 天诊断包（¥3,000 可抵试点）：拉近 30 天脱敏会话量基线、老板最不满的 3 条案例与只读订单接口权限。","urgency":"high"},{"id":"acs-act-2","text":"用 2 周补齐 Eureka Demo 上线 5 大缺口：切通真实 HTML 邮件解析与回执过滤、接只读订单状态、建三抽屉知识库、加中文回译与代码硬拦截、上 2C4G Docker 多人防撞车锁。","urgency":"high"},{"id":"acs-act-3","text":"锁死三段式商业与风控铁律：3 周试点 ¥15,000（1 站 1 店 ≤5 款 SKU，全程人工审核不自动直发）+ 运维 ¥2,500/月封顶（月更 ≤10 条，客户直付 ¥300–1,000 API 费）。","urgency":"medium"}],"top_objection":"Demo 缺乏真实订单履约状态与飞书升级联动，直接上线会开出“空头支票”或答错开票/退货资格","lanes":["urgent_decision"]},{"id":"04_web3_compliance_feasibility","href":"./04_web3_compliance_feasibility.html","mp3_href":"","audio_duration_sec":0.0,"title":"「借道香港赴币安发币」可行性证伪与合规隔离决策简报","subtitle":"五道生死一票否决漏斗 × 3 问话术防坑反测 × 法规行话原位解码｜42,108 字四份原稿 v1.4 压缩版","kind":"knowledge","archetype":"feasibility","archetype_label":"可行性与合规证伪","schema_hook":"就像中介忽悠把亏损副业挂香港壳去海外印筹码卖散户，但四地监管与刑法已焊死铁门。","verdict":"本质是借香港壳赴币安发币的估值套利，四地法规已堵死且五连刑事雷，必须坚决物理隔离。","delta":"不是赴港交所IPO！2026央行42号文+证监会1号公告已确立穿透禁令，且币安Tokenized IPO仍待批，绝非3个月免审。","presenter_name":"风控战略总监 · 林锐","beats":[{"order":1,"label":"翻底牌与预警","headline":"非港股上市，五连刑雷必须隔离","focal_kpi":"02:12:50","executive_note":"先拉响最高风控警报：对方谈的根本不是正规港交所上市，而是借香港壳去阿布扎比发币。散场时对方已点名想拉我方接手运营板块，必须立刻立规矩物理隔离。"},{"order":2,"label":"戳破海外神话","headline":"体脂数据非测癌，本质三重套利","focal_kpi":"$50–100万","executive_note":"家用体脂秤数据运到迪拜也变不成百亿美元临床基因测癌。本质是陪跑方先收 50–100 万美元旱涝保收，把 A 股亏损死资产包装成代币卖给海外二级散户接盘。"},{"order":3,"label":"五堵法规死墙","headline":"42号文穿透锁死，回流直通刑责","focal_kpi":"4/4 红灯阻断","executive_note":"右屏前四道闸门全亮红灯：2026 央行 42号文确立穿透禁令、香港壳转业绩涉上市公司背信罪、币安 Tokenized IPO 仍待批、USDT 拆笔回流直通非法经营罪与冻卡。"},{"order":4,"label":"吃白肉切毒瘤","headline":"红区零接触，只做工厂AI单客试点","focal_kpi":"三区硬隔离","executive_note":"拍板六个字「吃白肉、切毒瘤」：坚决拒接发币运营、不拿顾问币、不向协会转介；合作严限于前半场工厂 ToB 新媒体 AI 获客智能体的境内人民币单客试点。"}],"generated_at":"2026-12-31","source_words":42108,"compression_ratio":99.36,"score":95,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":3,"external_amber":3,"assumption_red":3},"high_actions":[{"id":"bc-act-1","text":"红区物理隔离：拒绝受访合规顾问点名的「上市公司健康数据出海运营」，不碰发币/顾问币/OTC，不向协会转介。","urgency":"high"},{"id":"bc-act-2","text":"绿区吃白肉：与海外顾问合作严限于「工厂ToB新媒体AI获客智能体」单客试点与纯渠道分账，不绑香港孵化器。","urgency":"high"}],"actions":[{"id":"bc-act-1","text":"红区物理隔离：拒绝受访合规顾问点名的「上市公司健康数据出海运营」，不碰发币/顾问币/OTC，不向协会转介。","urgency":"high"},{"id":"bc-act-2","text":"绿区吃白肉：与海外顾问合作严限于「工厂ToB新媒体AI获客智能体」单客试点与纯渠道分账，不绑香港孵化器。","urgency":"high"},{"id":"bc-act-3","text":"黄区冷静储备：跟踪海外AI Agent稳定币支付（GENIUS Act后合规演进）与证监会1号公告首批备案，只看盘不下场。","urgency":"low"}],"top_objection":"2026「42号文 + 证监会 1号公告」已明文封死借壳出海免审路径","lanes":["compliance_defense"]},{"id":"08_medtech_clinical_debrief","href":"./08_medtech_clinical_debrief.html","mp3_href":"","audio_duration_sec":0.0,"title":"骨科创伤手术 AI 跟台提效 · 高噪饭局妙记潜台词解码与重启球权案","subtitle":"穿透飞书 ASR「配台→黑产」致命误听 × 盲配 20 套减配与 00 后护面子双切口 × 元旦后唤醒球权舱｜25,236 字一手语料 v1.6 压缩版","kind":"decision","archetype":"meeting_debrief","archetype_label":"会谈潜台词解码","schema_hook":"像老护士长给实习生塞口袋小抄并检查器械车：少背十几箱废铁上台，还不挨主刀冷脸。","verdict":"锁死骨科创伤「00后护面子双件套+20套减配4套」轻量试点；当前封存等元旦后渠道伙伴拿公司名再唤醒Demo。","delta":"妙记勘误揭破飞书ASR将「配台」误听为「黑产」；客户痛在集采后盲配20套工具失血与00后挨冷脸秒辞，且直言豆包不懂工业深水区。","presenter_name":"医疗 FDE 方案总监","beats":[{"order":1,"label":"勘误亮底牌","headline":"纠偏ASR「黑产→配台」：锁死减配与00后护面子双切口","focal_kpi":"20套 → 4套","executive_note":"飞书自带纪要把「配台」听成「黑产」全盘跑偏；精读原音后真相极清晰：集采薄利下盲配 20 套工具纯失血，00 后新人挨冷脸秒辞职，这正是 FDE 的黄金切口。"},{"order":2,"label":"破译潜台词","headline":"击穿“豆包不懂工业深水区”质疑，温柔纠偏3变量算板幻觉","focal_kpi":"4 大原话破译","executive_note":"客户认可飞书底座但直言通用 AI 进深水区两眼一摸黑；现场用虚构「创伤骨科示范」演示说明书精确页码问答与防漏红牌，同时挡回“只靠身高算唯一钢板”的越界陷阱。"},{"order":3,"label":"合规与灰区","headline":"焊死医疗四不碰红线，摸清公司底数与分账前绝不重度定制","focal_kpi":"4 红线 · 0 越界","executive_note":"右屏左绿右黄清晰划线：绝不碰 739 号令临床决策与九项准则统方红线，绝不接成重造老 ERP；见面前必须先拿回客户公司全称并与渠道切清实施费归属。"},{"order":4,"label":"球权与唤醒","headline":"当前首球在渠道方：元旦后定档 T-2 天再花 1 天搭 Demo","focal_kpi":"T-2 天唤醒","executive_note":"会后最怕球权不清或瞎忙空转。现在项目干净封存，等元旦后渠道拿回客户公司名与新排期，提前两天即可满血搭好演示环境，直奔 2–4 周付费试点！"}],"generated_at":"2026-12-31","source_words":25236,"compression_ratio":98.87,"score":96,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":2,"external_amber":2,"assumption_red":1},"high_actions":[{"id":"act-1","text":"封存停表守住球权：在渠道方（渠道伙伴）确认 2027 元旦后新拜访排期并拿回客户公司全称前，零算力抢跑开发。","urgency":"high"},{"id":"act-2","text":"拜访前 T-2 天拍板「创伤骨科示范」双保险 Demo（飞书真底座 + 离线 HTML），并与渠道白纸黑字锁死实施费分账边界。","urgency":"high"}],"actions":[{"id":"act-1","text":"封存停表守住球权：在渠道方（渠道伙伴）确认 2027 元旦后新拜访排期并拿回客户公司全称前，零算力抢跑开发。","urgency":"high"},{"id":"act-2","text":"拜访前 T-2 天拍板「创伤骨科示范」双保险 Demo（飞书真底座 + 离线 HTML），并与渠道白纸黑字锁死实施费分账边界。","urgency":"high"},{"id":"act-3","text":"现场严守医疗四不碰红线（不替医生选型/不录患者隐私/不做医生统方/不动老 ERP），首期仅推 1 条创伤线 2–4 周付费试点。","urgency":"medium"}],"top_objection":"顺着客户“输年龄性别身高算钢板”接单，必触发术中缺钉挨骂与医疗器械软件违规双爆雷","lanes":["urgent_decision","domain_competitive"]},{"id":"03_desktop_ai_competitive","href":"./03_desktop_ai_competitive.html","mp3_href":"","audio_duration_sec":0.0,"title":"AI 潮玩竞品生态位与「国潮桌宠 IP」突围决策简报","subtitle":"2×2 可切轴生态位象限 × Diff-Only 决胜表 × 四把行业杀猪刀排雷｜15,699 字评估原稿 v1.4 压缩版","kind":"decision","archetype":"competitive","archetype_label":"竞品生态位分析","schema_hook":"就像咖啡机红海里卖胶囊机：主机只求交个朋友，真正暴利靠99元国潮桌宠换壳复购。","verdict":"有条件立项：342亿赛道70%毛利却80%团队亏钱，靠货架自然流+无锂电换壳+≤8千先验突围。","delta":"Eiliko海外众筹434万靠无舵机+88%毛利换壳，但抖音单链仅1,029件；国内切车载必砍锂电并防云算力聊穿。","presenter_name":"商业战略总监 · 林锐","beats":[{"order":1,"label":"红海残酷真相","headline":"七成毛利八成亏，先验流量再开模","focal_kpi":"35% 退货","executive_note":"别被 342 亿大盘和 70% 纸面毛利骗了：纯对话 AI 玩具电商退货率高达 35%，一旦靠付费投流获客，卖一台 399 主机实亏 40 元，必须先用零投流自然流验真。"},{"order":2,"label":"吃透标杆楔子","headline":"抄换壳暴利架构，打车载算力死穴","focal_kpi":"88% 换壳毛利","executive_note":"看右屏象限右上角：我们抄走 Eiliko「砍舵机 + 88% 暴利换壳」的印钞结构，同时用中式财神送礼与端侧离线盾打穿它国内水土不服、不能上车与怕聊穿算力的死穴。"},{"order":3,"label":"安全合规排雷","headline":"无锂电耐85°C，14+避儿童红线","focal_kpi":"0 锂电隐患","executive_note":"夏天车内暴晒 85°C 放锂电池就是定时炸弹，主力版必须改用直插供电加车规超级电容；同时剔除观音、严禁算命，写死 14+ 成人摆件绕开儿童 3C 强检。"},{"order":4,"label":"30天拍板铁尺","headline":"八千元30天赛马，550套众筹保本","focal_kpi":"≤¥8,000","executive_note":"立项铁尺只有一条：先批 8 千元做 30 天内容赛马，零投流跑出 2 条 10 万+ 播放、500 预约群粉并拿到 2 家深圳厂书面底价才上摩点众筹，差一项立刻停损。"}],"generated_at":"2026-12-31","source_words":15699,"compression_ratio":98.29,"score":96,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":2,"external_amber":3,"assumption_red":2},"high_actions":[{"id":"sx-cmp-1","text":"严守 Gate 1 30天 ≤¥8,000 止损铁尺：必须自然流跑出≥2条10万+、求购≥10%、群粉≥500人才解锁众筹。","urgency":"high"},{"id":"sx-cmp-2","text":"锁死差异化楔子：14+成人无锂电超级电容+共享素体模换壳+端侧离线盾（封顶¥18云成本），严禁观音与算命。","urgency":"high"}],"actions":[{"id":"sx-cmp-1","text":"严守 Gate 1 30天 ≤¥8,000 止损铁尺：必须自然流跑出≥2条10万+、求购≥10%、群粉≥500人才解锁众筹。","urgency":"high"},{"id":"sx-cmp-2","text":"锁死差异化楔子：14+成人无锂电超级电容+共享素体模换壳+端侧离线盾（封顶¥18云成本），严禁观音与算命。","urgency":"high"},{"id":"sx-cmp-3","text":"首发绕开抖店15天预售陷阱，走摩点众筹承接60–90天开模交期（550套保本、1,000套净赚约10.9万）。","urgency":"medium"}],"top_objection":"行业 35% 高退货率 × 付费买量会瞬间把 70% 纸面毛利打成亏损","lanes":["urgent_decision","domain_competitive"]},{"id":"01_crossborder_onboarding","href":"./01_crossborder_onboarding.html","mp3_href":"","audio_duration_sec":0.0,"title":"跨境电商 0→1 全景认知与实操避坑决策简报","subtitle":"国内锚跨洋四道高墙 × $100 订单剥皮瀑布与三流泳道 × 六大门派基因罗盘｜13,001 字实战手册 v1.4 压缩版","kind":"knowledge","archetype":"domain_onboarding","archetype_label":"行业全景入门","schema_hook":"就像把淘宝店搬去纽约摆摊：拿货价翻5倍卖才够交跨洋运费、关税和退货销毁费。","verdict":"跨境电商=国内电商+四道跨国高墙；免税直邮已死，新手须先用0元7天沙盘算透单品净利再选门派。","delta":"2026美废T86、欧征€3固定税终结小包红利；国内2倍定价出海必亏，售价须达采购价4–6倍且严防TRO冻款。","presenter_name":"出海实战总教练 · 林锐","beats":[{"order":1,"label":"跨洋四道高墙","headline":"底层六成同构，真正生死在四道跨国墙","focal_kpi":"4–6倍定价","executive_note":"做过国内电商就已懂跨境 60% 逻辑，但出海多出了跨洋物流、各国关税安规、外汇结汇和 TRO 侵权四道高墙。拿货 30 卖 69 在国内能赚，出海连运费和退货销毁都不够付。"},{"order":2,"label":"$100订单剥皮账","headline":"百元美金层层剥皮，广告一抖净利归零","focal_kpi":"$16 / $100","executive_note":"看右屏彩色瀑布条：老外刷 100 美元，货本只占 16 刀，大头全被跨洋头尾程 24 刀、平台佣金 15 刀和广告 20 刀抽走；最后剩十来刀净利还常压在下一批海上货柜里。"},{"order":3,"label":"五大割韭菜死穴","headline":"拒买资料店与无货源课，防TRO与拒付冻款","focal_kpi":"5 大禁区","executive_note":"新手最惨的不是没出单，而是出单后钱货两空：买本土资料店二审 100% 封号吞款，抄公版图撞上美国 TRO 律所全店资金秒冻，独立站慢物流触发超 1% 拒付直接冻款半年。"},{"order":4,"label":"门派匹配与7天沙盘","headline":"按5万与AI禀赋选门派，先跑0元7天沙盘","focal_kpi":"¥0 试水7天","executive_note":"5 万以内轻本金叠加 AI 软件能力，千万别去亚马逊 FBA 或全托管给巨头当炮灰，最优解是做海外商家微 SaaS 卖水人或本地 POD；本周先花 0 元跑完 7 天体感沙盘。"}],"generated_at":"2026-12-31","source_words":13001,"compression_ratio":97.88,"score":96,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":3,"external_amber":2,"assumption_red":1},"high_actions":[{"id":"cb-on-1","text":"先跑 0 元 7 天体感沙盘：切美国邮编 10001 拆 3 款商品净利、问 2 家美森 DDP 货代报价、开免费 Shopify Partner 测试店。","urgency":"high"},{"id":"cb-on-2","text":"严守新手选品五不碰：避开带电带磁、液体粉末、儿童玩具、食品接触与超重件，只看采购价 ≤ 售价 1/5 且 <500g 细分类目。","urgency":"high"}],"actions":[{"id":"cb-on-1","text":"先跑 0 元 7 天体感沙盘：切美国邮编 10001 拆 3 款商品净利、问 2 家美森 DDP 货代报价、开免费 Shopify Partner 测试店。","urgency":"high"},{"id":"cb-on-2","text":"严守新手选品五不碰：避开带电带磁、液体粉末、儿童玩具、食品接触与超重件，只看采购价 ≤ 售价 1/5 且 <500g 细分类目。","urgency":"high"},{"id":"cb-on-3","text":"锁死合规底线：上架前必查美欧商标与外观专利防 TRO，拒买本土资料店与跑水单，回款只走万里汇等持牌通道结汇。","urgency":"medium"}],"top_objection":"照搬国内“2倍倍率薄利多销”与“直邮免税铺货”在 2026 必死无疑","lanes":["compliance_defense","domain_competitive"]},{"id":"05_sheetmetal_cad_pitch","href":"./05_sheetmetal_cad_pitch.html","mp3_href":"","audio_duration_sec":0.0,"title":"五金厂参数化 2D→3D 与 STEP 工作台商业化立项案","subtitle":"戳破前端预烘焙 Demo 假象 · 放弃纯 SaaS 订阅幻想，锁死垂直品类「小额打样钩子 + 首年买断落地」","kind":"decision","archetype":"pitch_budget","archetype_label":"预算与分期注资案","schema_hook":"像卖全屋定制橱柜拆单软件：通用画图外挂只值百元，锁死单一品类报价连下料才能收两万买断。","verdict":"泛五金 2D→3D 纯 SaaS 必死；锁死单一同质品类推「打样钩子 + ¥6,800–29,800 首年买断 + 按款增购」。","delta":"认知纠偏：样本 HTML 无实时 CAD 内核（4 份 STEP 系离线预烘焙），且钣金激光机吃带 K 因子的展开 DXF 而非裸 STEP。","presenter_name":"工业软件商业化总监","beats":[{"order":1,"label":"戳破Demo幻觉","headline":"纯SaaS必死：锁死单品类买断连报价下料","focal_kpi":"¥6.8k–2.98万","executive_note":"样本网页里的 STEP 是离线预烘焙写死的；真正能收上两万块买断费的，不是画图外挂，而是帮销售 10 秒微信报价并直出激光机展开 DXF。"},{"order":2,"label":"基准盈利模型","headline":"单品类年签 22 家买断厂，首年净利超 33 万","focal_kpi":"+¥33.36万","executive_note":"底层采用 LGPL 协议的 OpenCASCADE 无头引擎，省掉数十万 SolidWorks 授权费；只要锁死铝型材架或不锈钢厨具等单一品类，第 5 家即回本。"},{"order":3,"label":"外包泥潭压测","headline":"一旦跨杂品类低价接定制，净利瞬间倒亏 6.2 万","focal_kpi":"-¥6.20万","executive_note":"看右侧沙盘红灯跳变：鹅颈管与固定板代码 0% 复用！若按 9,800 元标品价乱接不同品类非标件，单厂啃图纸调 K 因子成本飙到 8,000 元，做 10 家倒亏 6.2 万。"},{"order":4,"label":"打样止损拍板","headline":"先收 5–8 千试切 2 件验真，严守三阶放款闸门","focal_kpi":"¥5,000 钩子","executive_note":"立刻拿 5 问清单核实客户固定款占比是否超 60%；坚持先收小额打样费实切 2 件，跑通后再推进同品类批量买断复制。"}],"generated_at":"2026-12-31","source_words":10530,"compression_ratio":97.26,"score":96,"grade":"S · 10x 标杆级","tier_counts":{"firsthand_green":2,"external_amber":2,"assumption_red":1},"high_actions":[{"id":"act-1","text":"用 5 问清单核验首家客户固定款改尺寸占比（≥60% 才接），先收 ¥5,000–8,000 打样费实切 2 件验真。","urgency":"high"},{"id":"act-2","text":"收敛至单一千厂级同质品类（铝型材机架/304商用厨具/配电箱），按 ¥12,800–29,800 首年买断（入门年费 ¥6,800）批量复制。","urgency":"high"}],"actions":[{"id":"act-1","text":"用 5 问清单核验首家客户固定款改尺寸占比（≥60% 才接），先收 ¥5,000–8,000 打样费实切 2 件验真。","urgency":"high"},{"id":"act-2","text":"收敛至单一千厂级同质品类（铝型材机架/304商用厨具/配电箱），按 ¥12,800–29,800 首年买断（入门年费 ¥6,800）批量复制。","urgency":"high"},{"id":"act-3","text":"严守契约边界：非同品类散单律按 FDE 工程自动化（¥3万–8万/厂 + ¥2,000–5,000/族增购）独立报价。","urgency":"medium"}],"top_objection":"「千厂千品」伪 SaaS 陷阱：用两万块标品买断价接了零复用的苦力定制外包","lanes":["urgent_decision"]}],"archetypes":[{"id":"domain_onboarding","label":"行业全景入门"},{"id":"landscape","label":"行业利润池调研"},{"id":"competitive","label":"竞品生态位分析"},{"id":"feasibility","label":"可行性与合规证伪"},{"id":"pitch_budget","label":"预算与分期注资案"},{"id":"tradeoff_decision","label":"多方案权衡赛马"},{"id":"progress_pulse","label":"阶段进展异常汇报"},{"id":"meeting_debrief","label":"会谈潜台词解码"}],"summary":{"total_projects":8,"total_source_words":373681,"total_skim_minutes":3,"total_high_actions":16,"avg_score":96.1,"avg_score_str":"96.1","total_audio_min":0.0}}</script>
+  <script>
+    (function () {
+      "use strict";
+      const DATA = JSON.parse(document.getElementById("hub-payload").textContent);
+      const ENTRIES = DATA.entries || [];
+      const ARCHETYPES = DATA.archetypes || [];
+      const STORAGE_KEY = "brief_ir_v13_hub_decisions";
+
+      const PLAYABLE = ENTRIES.filter((e) => Boolean(e.mp3_href));
+
+      const state = {
+        viewMode: "cards",
+        lane: "all",
+        arch: "all",
+        synergyFocusCluster: "all",
+        synergySelectedId: "cluster_fde",
+        // actionStances: key = entryId::actId -> "pending" | "approved" | "deferred"（默认诚实待批态，消除默认全勾歧义）
+        actionStances: {},
+        reviewedEntries: {},
+        peekEntryId: null,
+        radioOpen: false,
+        radioIdx: 0,
+        radioPlaying: false,
+        radioRate: 1.0,
+      };
+
+      function loadPersistedState() {
+        try {
+          const raw = window.localStorage && window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.actionStances) state.actionStances = parsed.actionStances;
+            if (parsed.reviewedEntries) state.reviewedEntries = parsed.reviewedEntries;
+          }
+        } catch (_e) {}
+      }
+
+      function savePersistedState() {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                actionStances: state.actionStances,
+                reviewedEntries: state.reviewedEntries,
+              })
+            );
+          }
+        } catch (_e) {}
+      }
+
+      loadPersistedState();
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtClock(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      }
+
+      function getStance(entryId, actId) {
+        return state.actionStances[entryId + "::" + actId] || "pending";
+      }
+
+      function cycleStance(entryId, actId) {
+        const cur = getStance(entryId, actId);
+        const next = cur === "pending" ? "approved" : cur === "approved" ? "deferred" : "pending";
+        state.actionStances[entryId + "::" + actId] = next;
+
+        const ent = ENTRIES.find((x) => x.id === entryId);
+        if (ent && ent.high_actions && ent.high_actions.length) {
+          const allDecided = ent.high_actions.every((a) => getStance(entryId, a.id) !== "pending");
+          if (allDecided) state.reviewedEntries[entryId] = true;
+        }
+        savePersistedState();
+        updateProgressHeader();
+      }
+
+      function approveEntryAll(entryId) {
+        const ent = ENTRIES.find((x) => x.id === entryId);
+        if (!ent) return;
+        (ent.high_actions || []).forEach((a) => {
+          state.actionStances[entryId + "::" + a.id] = "approved";
+        });
+        state.reviewedEntries[entryId] = true;
+        savePersistedState();
+        updateProgressHeader();
+      }
+
+      function updateProgressHeader() {
+        let totalHi = 0;
+        let decidedHi = 0;
+        let reviewedCnt = 0;
+        ENTRIES.forEach((e) => {
+          if (state.reviewedEntries[e.id]) reviewedCnt++;
+          (e.high_actions || []).forEach((a) => {
+            totalHi++;
+            if (getStance(e.id, a.id) !== "pending") decidedHi++;
+          });
+        });
+        const valEl = document.getElementById("hub-progress-val");
+        const noteEl = document.getElementById("hub-progress-note");
+        if (valEl) {
+          valEl.textContent = `${decidedHi} / ${totalHi} 已表态`;
+          valEl.style.color = decidedHi === totalHi && totalHi > 0 ? "var(--green)" : "var(--accent)";
+        }
+        if (noteEl) {
+          noteEl.textContent = `已审阅 ${reviewedCnt} / ${ENTRIES.length} 篇（自动记忆）`;
+        }
+      }
+
+      function renderArchFilters() {
+        const counts = {};
+        ENTRIES.forEach((e) => { counts[e.archetype] = (counts[e.archetype] || 0) + 1; });
+        const btns = [`<button type="button" class="filter-pill arch-pill ${state.arch === "all" ? "active" : ""}" data-arch="all">7大母型：全部</button>`];
+        ARCHETYPES.forEach((a) => {
+          const cnt = counts[a.id] || 0;
+          btns.push(`<button type="button" class="filter-pill arch-pill ${state.arch === a.id ? "active" : ""}" data-arch="${esc(a.id)}">${esc(a.label)} (${cnt})</button>`);
+        });
+        document.getElementById("arch-filters").innerHTML = btns.join("");
+      }
+
+      function stanceButtonLabel(st) {
+        return st === "approved" ? "✓ 已批准" : st === "deferred" ? "⏸ 暂缓" : "待拍板";
+      }
+
+      function renderCards() {
+        const filtered = ENTRIES.filter((e) => {
+          const laneOk = state.lane === "all" || (e.lanes || []).includes(state.lane);
+          const archOk = state.arch === "all" || e.archetype === state.arch;
+          return laneOk && archOk;
+        });
+
+        const grid = document.getElementById("brief-grid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-muted);">当前筛选条件下暂无简报（可在上方切回「全部简报」）。</div>`;
+          return;
+        }
+
+        const playingEntry = state.radioPlaying && PLAYABLE[state.radioIdx] ? PLAYABLE[state.radioIdx].id : null;
+
+        grid.innerHTML = filtered
+          .map((e) => {
+            const isRev = Boolean(state.reviewedEntries[e.id]);
+            const isPlay = playingEntry === e.id;
+            const compStr = e.compression_ratio >= 99.5
+              ? Math.min(99.9, e.compression_ratio).toFixed(1)
+              : String(Math.round(e.compression_ratio));
+
+            const hiActs = (e.high_actions || [])
+              .map((a) => {
+                const st = getStance(e.id, a.id);
+                return `
+                  <div class="bc-act-item st-${st}">
+                    <span style="line-height:1.45;">${esc(a.text)}</span>
+                    <button type="button" class="stance-chip st-${st}" data-cycle-entry="${esc(e.id)}" data-cycle-act="${esc(a.id)}" title="点击切换：批准 / 暂缓 / 待拍板">${stanceButtonLabel(st)}</button>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <article class="brief-card ${isRev ? "is-reviewed" : ""} ${isPlay ? "is-playing" : ""}" data-card-id="${esc(e.id)}">
+                <div>
+                  <div class="bc-top">
+                    <span class="badge">${esc(e.archetype_label)}</span>
+                    <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                      ${isPlay ? `<span class="badge" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);">播报中</span>` : ""}
+                      ${isRev
+                        ? `<span class="badge badge-reviewed">✓ 已审阅</span>`
+                        : (e.high_actions.length ? `<span class="badge badge-urgent num"><span class="tier-dot td-r"></span>${e.high_actions.length} 项待批</span>` : "")}
+                      <span class="badge badge-score num">体检 ${e.score}</span>
+                    </div>
+                  </div>
+                  <h2 class="bc-title"><a href="${esc(e.href)}">${esc(e.title)}</a></h2>
+                  <div class="bc-hook"><strong>生活锚点：</strong>${esc(e.schema_hook)}</div>
+                  <div class="bc-verdict">
+                    <div style="font-size:11px;font-weight:750;color:var(--accent);margin-bottom:2px;letter-spacing:0.04em;">核心裁决 · VERDICT</div>
+                    ${esc(e.verdict)}
+                  </div>
+                  ${hiActs ? `<div class="bc-actions-mini">${hiActs}</div>` : ""}
+                </div>
+
+                <div>
+                  <div class="bc-meta-line num">
+                    <span>原稿 ${e.source_words.toLocaleString("zh-CN")} 字 · 省 ${compStr}%</span>
+                    <span class="tier-group" aria-label="三色实证统计">
+                      <span class="tier-unit"><span class="tier-dot td-g"></span>${e.tier_counts.firsthand_green||0}</span>
+                      <span class="tier-unit"><span class="tier-dot td-a"></span>${e.tier_counts.external_amber||0}</span>
+                      <span class="tier-unit"><span class="tier-dot td-r"></span>${e.tier_counts.assumption_red||0}</span>
+                    </span>
+                  </div>
+                  <div class="bc-footer">
+                    <button type="button" class="card-cta-peek" data-open-peek="${esc(e.id)}">
+                      <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                      <span>30秒速览</span>
+                    </button>
+                    <a class="card-cta-dark" href="${esc(e.href)}#director">
+                      <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span>20秒带讲</span>
+                    </a>
+                    <a class="card-cta-light" href="${esc(e.href)}#canvas">
+                      <span>探索画布</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      /* 免跳页 30 秒速览与批阅抽屉 */
+      function renderPeekDrawer(entryId) {
+        const e = ENTRIES.find((x) => x.id === entryId);
+        if (!e) return;
+        state.peekEntryId = e.id;
+        const isRev = Boolean(state.reviewedEntries[e.id]);
+
+        document.getElementById("peek-badges").innerHTML = `
+          <span class="badge">${esc(e.archetype_label)}</span>
+          <span class="badge badge-score num">体检 ${e.score}/100</span>
+          ${isRev ? `<span class="badge badge-reviewed">✓ 已审阅</span>` : ""}
+        `;
+        document.getElementById("peek-title").textContent = e.title;
+
+        const beatsHtml = (e.beats || [])
+          .map((b) => `
+            <div class="peek-beat-card">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
+                <strong style="font-size:13px;">幕 ${b.order} · ${esc(b.label)}</strong>
+                <span class="badge num" style="color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft);">${esc(b.focal_kpi)}</span>
+              </div>
+              <div style="font-size:13px;font-weight:650;margin-bottom:3px;">${esc(b.headline)}</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">${esc(b.executive_note)}</div>
+            </div>
+          `)
+          .join("");
+
+        const actsHtml = (e.actions || [])
+          .map((a) => {
+            const st = getStance(e.id, a.id);
+            const uTag = a.urgency === "high" ? "高优必批" : "常规跟踪";
+            return `
+              <div class="bc-act-item st-${st}" style="margin-bottom:6px;">
+                <div>
+                  <span class="badge ${a.urgency === "high" ? "badge-urgent" : ""}" style="margin-right:5px;">${uTag}</span>
+                  <span style="font-size:12.5px;color:var(--text);">${esc(a.text)}</span>
+                </div>
+                <button type="button" class="stance-chip st-${st}" data-cycle-entry="${esc(e.id)}" data-cycle-act="${esc(a.id)}">${stanceButtonLabel(st)}</button>
+              </div>
+            `;
+          })
+          .join("");
+
+        document.getElementById("peek-body").innerHTML = `
+          <div class="bc-hook" style="margin-bottom:10px;"><strong>生活锚点：</strong>${esc(e.schema_hook)}</div>
+          <div class="bc-verdict" style="margin-bottom:10px;">
+            <div style="font-size:11px;font-weight:750;color:var(--accent);margin-bottom:3px;">定海神针结论 · VERDICT</div>
+            ${esc(e.verdict)}
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;font-weight:500;color:var(--text-secondary);">
+              <strong style="color:var(--amber);">关键变化：</strong>${esc(e.delta)}
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+            <strong style="font-size:13.5px;">待拍板事项快速表态</strong>
+            <button type="button" class="btn-ghost" data-approve-entry-all="${esc(e.id)}" style="min-height:44px;font-size:12px;">✓ 一键全批并标为已审</button>
+          </div>
+          <div>${actsHtml}</div>
+
+          <div style="margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13.5px;">4 幕总监静音手记速览（${esc(e.presenter_name)}）</strong>
+            ${e.mp3_href ? `<button type="button" class="btn-ghost" data-play-entry-radio="${esc(e.id)}" style="font-size:12px;">▶ 播客试听</button>` : ""}
+          </div>
+          <div>${beatsHtml}</div>
+          ${e.top_objection ? `<div style="margin-top:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--red-bg);border:1px solid var(--red-border);font-size:12.5px;"><strong style="color:var(--red);">头号红队防线：</strong>${esc(e.top_objection)}</div>` : ""}
+        `;
+
+        // 查找下一篇尚未审阅的项目，支持连续免关抽屉批阅
+        const curIdx = ENTRIES.findIndex((x) => x.id === e.id);
+        let nextUnrev = null;
+        for (let step = 1; step < ENTRIES.length; step++) {
+          const cand = ENTRIES[(curIdx + step) % ENTRIES.length];
+          if (!state.reviewedEntries[cand.id]) { nextUnrev = cand; break; }
+        }
+
+        document.getElementById("peek-foot").innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:nowrap;align-items:center;">
+            <a class="btn-primary" href="${esc(e.href)}#director" style="padding:0 11px;font-size:12px;white-space:nowrap;">20秒带讲</a>
+            <a class="btn-ghost" href="${esc(e.href)}#canvas" style="padding:0 10px;font-size:12px;white-space:nowrap;">完整画布 →</a>
+          </div>
+          ${nextUnrev
+            ? `<button type="button" class="btn-ghost" data-open-peek="${esc(nextUnrev.id)}" style="padding:0 10px;font-size:12px;white-space:nowrap;">下一篇 →</button>`
+            : `<button type="button" class="btn-ghost" data-toggle-reviewed="${esc(e.id)}" style="padding:0 10px;font-size:12px;white-space:nowrap;">${isRev ? "取消已审" : "✓ 标已审"}</button>`}
+        `;
+
+        document.getElementById("backdrop").classList.add("open");
+        document.getElementById("peek-drawer").classList.add("open");
+      }
+
+      /* 早会电台连续播客队列引擎（preload=metadata 即时显示真实曲目总时长 + 吸底零遮挡） */
+      const radioAudio = document.getElementById("hub-radio-audio");
+      function primeRadioTrackMetadata(idx) {
+        if (!radioAudio || !PLAYABLE.length) return;
+        const track = PLAYABLE[(idx + PLAYABLE.length) % PLAYABLE.length] || PLAYABLE[0];
+        if (radioAudio.getAttribute("data-track-id") !== track.id) {
+          radioAudio.src = track.mp3_href;
+          radioAudio.setAttribute("data-track-id", track.id);
+          radioAudio.playbackRate = state.radioRate;
+          const fallbackDur = Number(track.audio_duration_sec) || 180;
+          document.getElementById("radio-seek").max = String(Math.max(1, fallbackDur));
+          document.getElementById("radio-clock").textContent = `00:00 / ${fmtClock(fallbackDur)}`;
+          radioAudio.load();
+        }
+      }
+
+      function syncRadioUi() {
+        const bar = document.getElementById("radio-bar");
+        const toggleBtn = document.getElementById("toggle-radio-btn");
+        bar.classList.toggle("open", state.radioOpen);
+        document.body.classList.toggle("radio-docked", state.radioOpen);
+        toggleBtn.classList.toggle("active-radio", state.radioOpen || state.radioPlaying);
+
+        if (!PLAYABLE.length) return;
+        if (state.radioOpen && !radioAudio.getAttribute("data-track-id")) {
+          primeRadioTrackMetadata(state.radioIdx);
+        }
+        const track = PLAYABLE[state.radioIdx] || PLAYABLE[0];
+        document.getElementById("radio-kicker").textContent =
+          `MORNING BRIEFING QUEUE · ${state.radioIdx + 1} / ${PLAYABLE.length} · ${track.archetype_label}`;
+        document.getElementById("radio-track-title").textContent = track.title;
+        document.getElementById("radio-play-btn").textContent = state.radioPlaying ? "⏸ 暂停" : "▶ 连播";
+        renderCards();
+      }
+
+      function loadAndPlayRadioTrack(idx, autoPlay) {
+        if (!PLAYABLE.length) return;
+        state.radioIdx = (idx + PLAYABLE.length) % PLAYABLE.length;
+        state.radioOpen = true;
+        primeRadioTrackMetadata(state.radioIdx);
+        if (autoPlay) {
+          const p = radioAudio.play();
+          if (p && p.catch) p.catch(() => { state.radioPlaying = false; syncRadioUi(); });
+        }
+        syncRadioUi();
+      }
+
+      if (radioAudio) {
+        radioAudio.addEventListener("play", () => { state.radioPlaying = true; syncRadioUi(); });
+        radioAudio.addEventListener("pause", () => { state.radioPlaying = false; syncRadioUi(); });
+        radioAudio.addEventListener("loadedmetadata", () => {
+          const dur = Number.isFinite(radioAudio.duration) ? radioAudio.duration : 180;
+          document.getElementById("radio-seek").max = String(Math.max(1, dur));
+          document.getElementById("radio-clock").textContent = `${fmtClock(radioAudio.currentTime)} / ${fmtClock(dur)}`;
+        });
+        radioAudio.addEventListener("timeupdate", () => {
+          const dur = Number.isFinite(radioAudio.duration) ? radioAudio.duration : (PLAYABLE[state.radioIdx]?.audio_duration_sec || 180);
+          document.getElementById("radio-seek").value = String(radioAudio.currentTime);
+          document.getElementById("radio-clock").textContent = `${fmtClock(radioAudio.currentTime)} / ${fmtClock(dur)}`;
+        });
+        radioAudio.addEventListener("ended", () => {
+          if (state.radioIdx + 1 < PLAYABLE.length) {
+            loadAndPlayRadioTrack(state.radioIdx + 1, true);
+          } else {
+            state.radioPlaying = false;
+            syncRadioUi();
+          }
+        });
+        document.getElementById("radio-seek").addEventListener("input", (ev) => {
+          const t = Number(ev.target.value);
+          radioAudio.currentTime = t;
+        });
+      }
+
+      function buildBatchMessage() {
+        const lines = [`【早会跨项目拍板总指令】共纳管 ${ENTRIES.length} 个项目：`];
+        ENTRIES.forEach((e, idx) => {
+          const revTag = state.reviewedEntries[e.id] ? " [已审阅]" : "";
+          lines.push(`\n${idx + 1}. 《${e.title}》${revTag}`);
+          lines.push(`   结论：${e.verdict}`);
+          (e.high_actions || []).forEach((a) => {
+            const st = getStance(e.id, a.id);
+            const prefix = st === "approved" ? "✓ [批准执行]" : st === "deferred" ? "⏸ [暂缓观察]" : "• [待确认]";
+            lines.push(`   ${prefix} ${a.text}`);
+          });
+          if (e.top_objection) {
+            lines.push(`   红线提醒：${e.top_objection}`);
+          }
+        });
+        return lines.join("\n");
+      }
+
+      /* ===== v1.6 跨项目战略复利星图（Portfolio Synergy Constellation）渲染引擎 ===== */
+      const SYNERGY_ENGINES = [
+        {
+          id: "cluster_fde",
+          name: "合规硬闸门与私有化 FDE 引擎",
+          shortName: "合规硬闸门 & FDE",
+          color: "#2563EB",
+          badgeCls: "badge-reviewed",
+          knownIds: [
+            "02_iiot_alliance_landscape",
+            "06_ecommerce_cs_tradeoff",
+            "05_sheetmetal_cad_pitch",
+            "08_medtech_clinical_debrief",
+            "04_web3_compliance_feasibility",
+          ],
+          fallbackArchs: ["landscape", "meeting_debrief"],
+          formula: "精确查表 / 开源几何内核 + 代码硬拦截（严禁裸 LLM 直出高危指令） + ≥50% 现金预付/小额打样费",
+          reusableAssets: [
+            "三层解耦存在性脱敏与只读查表架构：省物联红区隔离、亚马逊 ASIN 参数硬匹配与骨科说明书页码溯源共享同一套防幻觉底座；",
+            "合规拒答硬闸门：亚马逊 L3 退货人工锁、医疗 739 号令临床选型强制拒答、区块链 42 号文红区封存一套规则跨行业复用；",
+            "反白干商务铁律：五金厂 ¥5k–8k 试切打样钩子、亚马逊 ¥3k 诊断包、省物联 ≥50% 首付款与医疗渠道分账边界同源护航。",
+          ],
+        },
+        {
+          id: "cluster_content",
+          name: "极低摩擦真采批剪与内容获客引擎",
+          shortName: "真采批剪 & GEO 获客",
+          color: "#059669",
+          badgeCls: "badge-score",
+          knownIds: [
+            "local_hospitality_micro_saas",
+            "industrial_tob_geo_studio",
+            "03_desktop_ai_competitive",
+          ],
+          fallbackArchs: ["competitive"],
+          formula: "反 AI 虚假垃圾混剪 + 一线 10–15 分钟零门槛原子实拍 + 80% 标准化批剪工作台 + 搜索/GEO 同源长尾资产",
+          reusableAssets: [
+            "70%–80% 视频流水线直接共享：墨尔本炸鱼薯条 10 个原子素镜批剪与传统工厂 4 槽位车间实拍采编共用同一套 FFmpeg/模板底座；",
+            "反平台限流护城河：坚决切割会销 AI 假数字人/假菜图混剪，靠真实烟火气与总工实测吃满算法搜索长尾与豆包/DeepSeek GEO 引用；",
+            "零试错微剧场冷启：国潮桌宠舱自然流完播赛马法则可直接迁移验证 B 端与海外餐饮高转化钩子。",
+          ],
+        },
+        {
+          id: "cluster_gate",
+          name: "¥8,000 极轻验证与高复利选型引擎",
+          shortName: "¥8k 极轻验证 & 止损选型",
+          color: "#D97706",
+          badgeCls: "badge-urgent",
+          knownIds: [
+            "01_crossborder_onboarding",
+            "crossborder_micro_saas_arena",
+            "partner_stage_gate_budget",
+            "hardware_odm_supply_audit",
+            "07_fde_portfolio_pulse",
+          ],
+          fallbackArchs: ["domain_onboarding", "pitch_budget", "tradeoff_decision", "feasibility", "progress_pulse"],
+          formula: "Stage-Gate 现金硬锁仓（首关敞口 ≤¥8,000–¥12,000） + Arena 量化盲评砍伪风口 + 先见真钱/自然流再投重资产",
+          reusableAssets: [
+            "跨行业 Stage-Gate 止损尺：国潮桌宠 30 天 ≤¥8,000 测流尺、跨境美元微 SaaS 礼宾 MVP 尺与五金打样尺统一由早会脉冲总控锁仓；",
+            "供应链/渠道重资产退路设计：300 套硅胶复模免硬模压款、2S 超容免锂电安规死锁与零囤货卖水人选型互为镜像防线；",
+            "多项目注意力分配：稳态绿灯自动静音折叠，把创始人带宽 100% 集中在跨项目高杠杆拐点。",
+          ],
+        },
+      ];
+
+      const PROJECT_SYNERGY_NOTE = {
+        "02_iiot_alliance_landscape": "向亚马逊客服与骨科跟台输出「飞书前端协同 + 存在性脱敏 + 首笔 ≥50% 现金预付」政企交付母版。",
+        "06_ecommerce_cs_tradeoff": "向骨科跟台与工厂获客输出「60% JSON 参数精确查表 + 30% Markdown 策略 Skill + 代码硬拦截」防幻觉范式。",
+        "05_sheetmetal_cad_pitch": "向全线 To B 项目验证「小额付费打样钩子 + 垂直单品类首年买断（¥6.8k–2.98万）反苦力外包」定价模型。",
+        "08_medtech_clinical_debrief": "复用亚马逊客服「说明书页码溯源 + 高危问题强制拒答」底座，同时落地高噪语音妙记潜台词与球权封存纪律。",
+        "04_web3_compliance_feasibility": "向医疗与跨境业务提供「穿透式法规原文核查 + 红黄绿物理隔离区 + 3 问话术防忽悠反测」风控模板。",
+        "local_hospitality_micro_saas": "与工厂 To B 采编共享 70%+ 固定模板批剪底座，验证海外华人社群 AUD $149/月高留存微 SaaS 账本。",
+        "industrial_tob_geo_studio": "复用餐饮原子镜头槽位思想，升级为「15 分钟总工提词 + 短视频精搜与豆包/DeepSeek GEO 同源双吃」工业引擎。",
+        "03_desktop_ai_competitive": "为所有内容增长线提供「零买量自然流完播率与求购评论率硬标尺」，守住退货×投流死亡交叉红线。",
+        "01_crossborder_onboarding": "沉淀跨界新行业「旧经验破冰桥 + $100 单笔剥皮瀑布 + 3×2 门派罗盘」0→1 团队极速对齐脚手架。",
+        "crossborder_micro_saas_arena": "确立「零囤货、高软件复利、抗 AI 自建替代（跨店防骗样网络效应）」的 83 分出海选型最高标尺。",
+        "partner_stage_gate_budget": "定义合伙人出资「内容先行半步放行 + 四阶现金硬上限锁仓 + 摩点众筹现金池安全垫」标准契约。",
+        "hardware_odm_supply_audit": "提供实体制造「车规超容替锂电避安规坑 + 300 套硅胶复模替十万钢模」的极轻供应链排雷样板。",
+        "07_fde_portfolio_pulse": "跨三大复利集群的资金与注意力总阀门：统管总风险敞口 ≤10 万，拦截一切无预付驻场与未验先开模抢跑。",
+      };
+
+      function shortProjectNodeTitle(entry) {
+        const map = {
+          "02_iiot_alliance_landscape": "省物联 2.0 涉密协同平台",
+          "06_ecommerce_cs_tradeoff": "亚马逊中东站智能客服",
+          "05_sheetmetal_cad_pitch": "五金 2D→3D STEP 工作台",
+          "08_medtech_clinical_debrief": "骨科创伤 AI 跟台会谈",
+          "04_web3_compliance_feasibility": "区块链出海穿透风控",
+          "local_hospitality_micro_saas": "墨尔本餐饮 10素镜 SaaS",
+          "industrial_tob_geo_studio": "工厂 To B 真采 + GEO",
+          "03_desktop_ai_competitive": "AI 潮玩与桌宠微剧场",
+          "01_crossborder_onboarding": "跨境电商 0→1 全景入门",
+          "crossborder_micro_saas_arena": "跨境六路径微 SaaS 赛马",
+          "partner_stage_gate_budget": "国潮桌宠 ≤5万合伙人预算",
+          "hardware_odm_supply_audit": "国潮桌宠硬件 BOM 与 ODM",
+          "07_fde_portfolio_pulse": "CEO 早会跨项目总脉冲",
+        };
+        if (map[entry.id]) return map[entry.id];
+        const raw = String(entry.title || entry.id).split(/[·｜|：:—]/)[0].trim();
+        return raw.length > 12 ? raw.slice(0, 11) + "…" : raw;
+      }
+
+      function buildSynergyClusters() {
+        const assigned = new Set();
+        const clusters = SYNERGY_ENGINES.map((eng) => ({ ...eng, items: [] }));
+        // 1) 先按精确旗舰 ID 归入对应战略复利引擎
+        clusters.forEach((cl) => {
+          cl.knownIds.forEach((kid) => {
+            const hit = ENTRIES.find((e) => e.id === kid);
+            if (hit && !assigned.has(hit.id)) {
+              cl.items.push(hit);
+              assigned.add(hit.id);
+            }
+          });
+        });
+        // 2) 对任意动态新增简报按母型智能归入对应复利引擎
+        ENTRIES.forEach((e) => {
+          if (assigned.has(e.id)) return;
+          const target = clusters.find((cl) => cl.fallbackArchs.includes(e.archetype)) || clusters[0];
+          target.items.push(e);
+          assigned.add(e.id);
+        });
+        return clusters;
+      }
+
+      function setHubViewMode(mode) {
+        state.viewMode = mode === "synergy" ? "synergy" : "cards";
+        document.querySelectorAll("[data-hub-view]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.hubView === state.viewMode)
+        );
+        const synEl = document.getElementById("synergy-stage");
+        const fltEl = document.getElementById("cards-filter-panel");
+        const grdEl = document.getElementById("brief-grid");
+        const hintEl = document.getElementById("hub-view-hint");
+        if (state.viewMode === "synergy") {
+          if (synEl) synEl.classList.add("open");
+          if (fltEl) fltEl.style.display = "none";
+          if (grdEl) grdEl.style.display = "none";
+          if (hintEl) hintEl.textContent = "点击星图任一复利引擎或项目节点，查看跨项目技术/防坑复用链路并支持 30 秒速览";
+          renderSynergyStage();
+        } else {
+          if (synEl) synEl.classList.remove("open");
+          if (fltEl) fltEl.style.display = "";
+          if (grdEl) grdEl.style.display = "";
+          if (hintEl) hintEl.textContent = "按优先级排布 · 点击「30秒速览」免跳页批阅";
+          renderCards();
+        }
+      }
+
+      function renderSynergyStage() {
+        const host = document.getElementById("synergy-stage");
+        if (!host) return;
+        const clusters = buildSynergyClusters();
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+        // 动态计算双错列无碰撞星位坐标：保证任意两个节点外包框间距 >= 18px
+        let curY = 50;
+        const hubNodes = [];
+        const projNodes = [];
+        const edges = [];
+
+        clusters.forEach((cl) => {
+          const items = cl.items;
+          const rowsCount = Math.max(1, Math.ceil(items.length / 2));
+          const rowStep = 56;
+          const blockHeight = (rowsCount - 1) * rowStep;
+          const hubY = curY + blockHeight / 2;
+          const hubX = 122;
+          hubNodes.push({ ...cl, x: hubX, y: hubY });
+
+          items.forEach((ent, idx) => {
+            const row = Math.floor(idx / 2);
+            const isSingleLastRow = (idx === items.length - 1) && (items.length % 2 === 1);
+            const colX = isSingleLastRow ? 560 : (idx % 2 === 0 ? 436 : 684);
+            const py = curY + row * rowStep;
+            const pNode = {
+              id: ent.id,
+              entry: ent,
+              clusterId: cl.id,
+              clusterColor: cl.color,
+              clusterName: cl.shortName,
+              label: shortProjectNodeTitle(ent),
+              x: colX,
+              y: py,
+            };
+            projNodes.push(pNode);
+            edges.push({
+              fromHub: cl.id,
+              toProj: ent.id,
+              x1: hubX + 104,
+              y1: hubY,
+              x2: colX - 102,
+              y2: py,
+              color: cl.color,
+            });
+          });
+
+          curY += blockHeight + 82;
+        });
+
+        const svgH = Math.max(520, Math.round(curY - 16));
+        const svgW = 810;
+
+        const selId = state.synergySelectedId || "cluster_fde";
+        const selClusterByHub = clusters.find((c) => c.id === selId);
+        const selProjNode = projNodes.find((p) => p.id === selId);
+        const activeClusterId = state.synergyFocusCluster !== "all"
+          ? state.synergyFocusCluster
+          : (selClusterByHub ? selClusterByHub.id : (selProjNode ? selProjNode.clusterId : "all"));
+
+        // 三大引擎核心之间的战略协同脊柱虚线 + CEO 早会脉冲跨簇总控连线
+        let spineSvg = "";
+        for (let i = 0; i < hubNodes.length - 1; i++) {
+          spineSvg += `<line x1="${hubNodes[i].x}" y1="${hubNodes[i].y + 32}" x2="${hubNodes[i + 1].x}" y2="${hubNodes[i + 1].y - 32}" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="4 4" />`;
+        }
+        const pulseProj = projNodes.find((p) => p.id === "07_fde_portfolio_pulse");
+        if (pulseProj && hubNodes.length >= 2) {
+          [hubNodes[0], hubNodes[1]].forEach((hn) => {
+            const hi = selId === "07_fde_portfolio_pulse" || activeClusterId === "all";
+            spineSvg += `<path d="M ${hn.x + 60} ${hn.y + 30} C ${hn.x + 155} ${(hn.y + pulseProj.y) / 2}, ${pulseProj.x - 160} ${pulseProj.y}, ${pulseProj.x - 102} ${pulseProj.y}" class="syn-edge" stroke="${hn.color}" stroke-width="1.3" stroke-dasharray="3 4" opacity="${hi ? "0.38" : "0.12"}" />`;
+          });
+        }
+
+        const edgesSvg = edges
+          .map((ed) => {
+            const isFocus = (selProjNode && ed.toProj === selProjNode.id)
+              || (selClusterByHub && ed.fromHub === selClusterByHub.id)
+              || (state.synergyFocusCluster !== "all" && ed.fromHub === state.synergyFocusCluster);
+            const isDim = (activeClusterId !== "all" && ed.fromHub !== activeClusterId) && !(selProjNode && ed.toProj === selProjNode.id);
+            const c1x = Math.round(ed.x1 + (ed.x2 - ed.x1) * 0.45);
+            const c2x = Math.round(ed.x1 + (ed.x2 - ed.x1) * 0.62);
+            const op = isDim ? 0.14 : (isFocus ? 0.92 : 0.48);
+            const sw = isFocus ? 2.6 : 1.65;
+            return `<path class="syn-edge" d="M ${ed.x1} ${ed.y1} C ${c1x} ${ed.y1}, ${c2x} ${ed.y2}, ${ed.x2} ${ed.y2}" stroke="${ed.color}" stroke-width="${sw}" opacity="${op}" />`;
+          })
+          .join("");
+
+        const hubsSvg = hubNodes
+          .map((hn) => {
+            const isSel = selId === hn.id || activeClusterId === hn.id;
+            const isDim = activeClusterId !== "all" && activeClusterId !== hn.id;
+            const fillBg = isDark ? "#192130" : "#FFFFFF";
+            return `
+              <g class="syn-node-g" data-syn-select="${esc(hn.id)}" opacity="${isDim ? "0.38" : "1"}">
+                ${isSel ? `<rect x="${hn.x - 108}" y="${hn.y - 36}" width="216" height="72" rx="16" fill="none" stroke="${hn.color}" stroke-width="2" opacity="0.32" />` : ""}
+                <rect x="${hn.x - 104}" y="${hn.y - 32}" width="208" height="64" rx="13" fill="${fillBg}" stroke="${hn.color}" stroke-width="${isSel ? "2.4" : "1.6"}" />
+                <circle cx="${hn.x - 86}" cy="${hn.y - 10}" r="5" fill="${hn.color}" />
+                <text x="${hn.x - 74}" y="${hn.y - 6}" font-size="12.5" font-weight="800" fill="var(--text)">${esc(hn.shortName)}</text>
+                <text x="${hn.x - 86}" y="${hn.y + 15}" font-size="11" font-weight="600" fill="var(--text-secondary)">复利枢纽 · 辐射 ${hn.items.length} 个项目</text>
+              </g>
+            `;
+          })
+          .join("");
+
+        const projsSvg = projNodes
+          .map((pn) => {
+            const isSel = selId === pn.id;
+            const isRev = Boolean(state.reviewedEntries[pn.id]);
+            const isDim = activeClusterId !== "all" && pn.clusterId !== activeClusterId && !isSel;
+            const boxBg = isSel
+              ? (isDark ? "#1E293B" : "#EFF6FF")
+              : (isDark ? "#141821" : "#FCFBF8");
+            const strokeCol = isSel ? pn.clusterColor : "var(--border-strong)";
+            return `
+              <g class="syn-node-g" data-syn-select="${esc(pn.id)}" opacity="${isDim ? "0.3" : "1"}">
+                <rect x="${pn.x - 102}" y="${pn.y - 20}" width="204" height="40" rx="10" fill="${boxBg}" stroke="${strokeCol}" stroke-width="${isSel ? "2.2" : "1.2"}" />
+                <circle cx="${pn.x - 87}" cy="${pn.y}" r="4" fill="${isRev ? "var(--green)" : pn.clusterColor}" />
+                <text x="${pn.x - 76}" y="${pn.y + 4.5}" font-size="12" font-weight="${isSel ? "750" : "650"}" fill="var(--text)">${esc(pn.label)}</text>
+              </g>
+            `;
+          })
+          .join("");
+
+        // 右侧选中详情面板
+        let detailHtml = "";
+        if (selProjNode) {
+          const ent = selProjNode.entry;
+          const synTip = PROJECT_SYNERGY_NOTE[ent.id] || "与同集群项目共享标准化认知底座、证据核验门禁与 Stage-Gate 止损纪律。";
+          detailHtml = `
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="badge" style="border-color:${selProjNode.clusterColor};color:${selProjNode.clusterColor};">所属引擎：${esc(selProjNode.clusterName)}</span>
+              <span class="badge">${esc(ent.archetype_label)}</span>
+              <span class="badge badge-score num">体检 ${ent.score}</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:16.5px;line-height:1.35;">${esc(ent.title)}</h3>
+            <div class="bc-hook" style="margin-bottom:10px;"><strong>生活锚点：</strong>${esc(ent.schema_hook)}</div>
+            <div class="bc-verdict" style="margin-bottom:12px;">
+              <div style="font-size:11px;font-weight:750;color:var(--accent);margin-bottom:3px;">定海神针裁决</div>
+              ${esc(ent.verdict)}
+            </div>
+            <div style="padding:11px 13px;border-radius:var(--radius-sm);background:var(--surface-elevated);border:1px solid var(--border);font-size:12.5px;margin-bottom:14px;">
+              <div style="font-weight:750;color:var(--green);margin-bottom:4px;">跨项目战略复利与防坑迁移价值</div>
+              <div style="color:var(--text-secondary);line-height:1.58;">${esc(synTip)}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn-primary" data-open-peek="${esc(ent.id)}">30秒免跳页速览</button>
+              <a class="btn-ghost" href="${esc(ent.href)}" style="justify-content:center;">打开完整简报 →</a>
+            </div>
+          `;
+        } else {
+          const curCl = selClusterByHub || clusters[0];
+          const projPills = curCl.items
+            .map((ent) => `<button type="button" class="filter-pill" data-syn-select="${esc(ent.id)}" style="min-height:44px;font-size:12px;">${esc(shortProjectNodeTitle(ent))} →</button>`)
+            .join("");
+          detailHtml = `
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+              <span class="badge" style="border-color:${curCl.color};color:${curCl.color};">战略复利核心引擎</span>
+              <span class="badge num">串联 ${curCl.items.length} 个项目</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:17px;line-height:1.35;">${esc(curCl.name)}</h3>
+            <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12.5px;font-weight:650;margin-bottom:12px;">
+              复利公式：${esc(curCl.formula)}
+            </div>
+            <div style="font-size:12.5px;font-weight:750;margin-bottom:6px;">可直接跨项目复用的底层资产与纪律：</div>
+            <ul style="margin:0 0 14px;padding-left:18px;font-size:12.5px;color:var(--text-secondary);line-height:1.62;">
+              ${curCl.reusableAssets.map((a) => `<li style="margin-bottom:5px;">${esc(a)}</li>`).join("")}
+            </ul>
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">点击下钻集群内项目：</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${projPills}</div>
+          `;
+        }
+
+        // 手机窄屏三大复利集群折叠卡片流（390px 零溢出）
+        const mobileClustersHtml = clusters
+          .map((cl) => `
+            <div class="syn-m-cluster" style="border-left:3.5px solid ${cl.color};">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <strong style="font-size:14.5px;">${esc(cl.name)}</strong>
+                <span class="badge num">${cl.items.length} 篇</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;"><strong>共享公式：</strong>${esc(cl.formula)}</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${cl.items.map((ent) => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);">
+                    <div style="min-width:0;">
+                      <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(shortProjectNodeTitle(ent))}</div>
+                      <div style="font-size:11px;color:var(--text-muted);">${esc(ent.archetype_label)} · ${ent.source_words.toLocaleString("zh-CN")} 字</div>
+                    </div>
+                    <button type="button" class="btn-ghost" data-open-peek="${esc(ent.id)}" style="flex-shrink:0;padding:0 10px;font-size:12px;">速览</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `)
+          .join("");
+
+        const clusterFilterBtns = [
+          `<button type="button" class="filter-pill ${state.synergyFocusCluster === "all" ? "active" : ""}" data-syn-cluster="all">全部 3 大复利集群 (${ENTRIES.length})</button>`,
+          ...clusters.map((cl) => `<button type="button" class="filter-pill ${state.synergyFocusCluster === cl.id ? "active" : ""}" data-syn-cluster="${esc(cl.id)}">${esc(cl.shortName)} (${cl.items.length})</button>`),
+        ].join("");
+
+        host.innerHTML = `
+          <div class="synergy-layout">
+            <div class="synergy-canvas-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <h2 style="margin:0;font-size:16.5px;">跨项目战略复利星图（Portfolio Synergy Graph）</h2>
+                  <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-secondary);">将 ${ENTRIES.length} 个并行项目按底层防幻觉底座、真采获客流水线与 ¥8k 止损纪律连成三大复利飞轮。</p>
+                </div>
+              </div>
+              <div class="filter-row" style="margin-bottom:12px;">${clusterFilterBtns}</div>
+              <div class="synergy-svg-box">
+                <svg class="synergy-svg" id="synergy-constellation-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="跨项目战略复利星图 SVG 拓扑">
+                  ${spineSvg}
+                  ${edgesSvg}
+                  ${hubsSvg}
+                  ${projsSvg}
+                </svg>
+              </div>
+              <div class="synergy-mobile-clusters">${mobileClustersHtml}</div>
+            </div>
+            <aside class="syn-detail-card" id="synergy-detail-card">
+              ${detailHtml}
+            </aside>
+          </div>
+        `;
+      }
+
+      function closeAllOverlays() {
+        document.getElementById("backdrop").classList.remove("open");
+        document.getElementById("batch-modal").classList.remove("open");
+        document.getElementById("peek-drawer").classList.remove("open");
+        state.peekEntryId = null;
+      }
+
+      document.addEventListener("click", (e) => {
+        const hubViewBtn = e.target.closest("[data-hub-view]");
+        if (hubViewBtn) {
+          setHubViewMode(hubViewBtn.dataset.hubView);
+          return;
+        }
+        const synClusterBtn = e.target.closest("[data-syn-cluster]");
+        if (synClusterBtn) {
+          const cid = synClusterBtn.dataset.synCluster;
+          state.synergyFocusCluster = cid;
+          if (cid !== "all") state.synergySelectedId = cid;
+          renderSynergyStage();
+          return;
+        }
+        const synNodeEl = e.target.closest("[data-syn-select]");
+        if (synNodeEl) {
+          state.synergySelectedId = synNodeEl.dataset.synSelect;
+          renderSynergyStage();
+          return;
+        }
+
+        const laneBtn = e.target.closest("[data-lane]");
+        if (laneBtn) {
+          state.lane = laneBtn.dataset.lane;
+          document.querySelectorAll("[data-lane]").forEach((b) => b.classList.toggle("active", b.dataset.lane === state.lane));
+          renderCards();
+          return;
+        }
+        const archBtn = e.target.closest("[data-arch]");
+        if (archBtn) {
+          state.arch = archBtn.dataset.arch;
+          renderArchFilters();
+          renderCards();
+          return;
+        }
+
+        const cycBtn = e.target.closest("[data-cycle-entry]");
+        if (cycBtn) {
+          const eid = cycBtn.dataset.cycleEntry;
+          const aid = cycBtn.dataset.cycleAct;
+          cycleStance(eid, aid);
+          renderCards();
+          if (state.peekEntryId === eid) renderPeekDrawer(eid);
+          return;
+        }
+
+        const peekBtn = e.target.closest("[data-open-peek]");
+        if (peekBtn) {
+          renderPeekDrawer(peekBtn.dataset.openPeek);
+          return;
+        }
+
+        const appEntryBtn = e.target.closest("[data-approve-entry-all]");
+        if (appEntryBtn) {
+          const eid = appEntryBtn.dataset.approveEntryAll;
+          approveEntryAll(eid);
+          renderCards();
+          if (state.peekEntryId === eid) renderPeekDrawer(eid);
+          return;
+        }
+
+        const togRevBtn = e.target.closest("[data-toggle-reviewed]");
+        if (togRevBtn) {
+          const eid = togRevBtn.dataset.toggleReviewed;
+          state.reviewedEntries[eid] = !state.reviewedEntries[eid];
+          savePersistedState();
+          updateProgressHeader();
+          renderCards();
+          if (state.peekEntryId === eid) renderPeekDrawer(eid);
+          return;
+        }
+
+        const playEntryBtn = e.target.closest("[data-play-entry-radio]");
+        if (playEntryBtn) {
+          const pIdx = PLAYABLE.findIndex((x) => x.id === playEntryBtn.dataset.playEntryRadio);
+          if (pIdx >= 0) loadAndPlayRadioTrack(pIdx, true);
+          return;
+        }
+
+        if (e.target.closest("#close-radio-btn")) {
+          if (radioAudio && !radioAudio.paused) radioAudio.pause();
+          state.radioOpen = false;
+          syncRadioUi();
+          return;
+        }
+
+        if (e.target.closest("#toggle-radio-btn")) {
+          state.radioOpen = !state.radioOpen;
+          if (state.radioOpen && PLAYABLE.length && !radioAudio.getAttribute("data-track-id")) {
+            loadAndPlayRadioTrack(0, false);
+          } else {
+            syncRadioUi();
+          }
+          return;
+        }
+
+        if (e.target.closest("#radio-play-btn")) {
+          if (!PLAYABLE.length) return;
+          if (!radioAudio.getAttribute("data-track-id")) {
+            loadAndPlayRadioTrack(state.radioIdx, true);
+          } else if (radioAudio.paused) {
+            const p = radioAudio.play();
+            if (p && p.catch) p.catch(() => {});
+          } else {
+            radioAudio.pause();
+          }
+          return;
+        }
+        if (e.target.closest("#radio-prev-btn")) {
+          loadAndPlayRadioTrack(state.radioIdx - 1, state.radioPlaying);
+          return;
+        }
+        if (e.target.closest("#radio-next-btn")) {
+          loadAndPlayRadioTrack(state.radioIdx + 1, state.radioPlaying);
+          return;
+        }
+
+        const rRateBtn = e.target.closest("[data-radio-rate]");
+        if (rRateBtn) {
+          state.radioRate = Number(rRateBtn.dataset.radioRate) || 1.0;
+          if (radioAudio) radioAudio.playbackRate = state.radioRate;
+          document.querySelectorAll("[data-radio-rate]").forEach((b) =>
+            b.classList.toggle("active", Number(b.dataset.radioRate) === state.radioRate)
+          );
+          return;
+        }
+
+        if (e.target.closest("#theme-toggle")) {
+          const root = document.documentElement;
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          document.getElementById("theme-toggle").textContent = next === "dark" ? "浅色" : "暗色";
+          if (state.viewMode === "synergy") renderSynergyStage();
+          return;
+        }
+
+        if (e.target.closest("#export-batch-btn")) {
+          document.getElementById("peek-drawer").classList.remove("open");
+          document.getElementById("batch-text").textContent = buildBatchMessage();
+          document.getElementById("copy-fb").textContent = "";
+          document.getElementById("backdrop").classList.add("open");
+          document.getElementById("batch-modal").classList.add("open");
+          return;
+        }
+
+        if (e.target.closest("#approve-all-batch-btn")) {
+          ENTRIES.forEach((ent) => approveEntryAll(ent.id));
+          renderCards();
+          document.getElementById("batch-text").textContent = buildBatchMessage();
+          document.getElementById("copy-fb").textContent = "✓ 已全部标记为批准执行";
+          return;
+        }
+
+        if (e.target.closest("#close-modal-btn") || e.target.closest("#close-peek-btn") || e.target.id === "backdrop") {
+          closeAllOverlays();
+          return;
+        }
+
+        if (e.target.closest("#copy-batch-btn")) {
+          const txt = document.getElementById("batch-text").textContent;
+          const done = () => { document.getElementById("copy-fb").textContent = "✓ 已复制到剪贴板"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done);
+          else done();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAllOverlays();
+        }
+      });
+
+      updateProgressHeader();
+      renderArchFilters();
+      renderCards();
+      if (window.location.hash === "#synergy") {
+        setHubViewMode("synergy");
+      }
+    })();
+  </script>
+</body>
+</html>

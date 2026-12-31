@@ -1,0 +1,951 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "「借道香港赴币安发币」可行性证伪与合规隔离决策简报",
+    "subtitle": "五道生死一票否决漏斗 × 3 问话术防坑反测 × 法规行话原位解码｜42,108 字四份原稿 v1.4 压缩版",
+    "kind": "knowledge",
+    "archetype": "feasibility",
+    "schema_hook": "就像中介忽悠把亏损副业挂香港壳去海外印筹码卖散户，但四地监管与刑法已焊死铁门。",
+    "source_words": 42108,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "owner",
+        "label": "决策与风控视角",
+        "focus": "看清五重刑事/监管死结、执行红/黄/绿三区隔离，守住不沾币、不接运营、不转介底线"
+      },
+      {
+        "id": "novice",
+        "label": "零基础速通视角",
+        "focus": "零门槛看懂币圈/监管行话，用 3 问盲区反测识破「3分真+7分假」偷换概念话术"
+      }
+    ],
+    "source_files": [
+      "corpus/04_crossborder_data_compliance/source_doc_01.md",
+      "corpus/04_crossborder_data_compliance/source_doc_02.md",
+      "corpus/04_crossborder_data_compliance/source_doc_03.md",
+      "corpus/04_crossborder_data_compliance/source_doc_04.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "42号文",
+      "aliases": [
+        "银发42号文",
+        "1号公告",
+        "证监会1号公告",
+        "穿透禁令"
+      ],
+      "plain_explain": "2026年2月6日中国央行等八部门联合新规及证监会1号公告：只要底层资产在境内或受境内控制，绕道海外发币也必须先过中国事前备案。",
+      "why_it_matters": "直接一票否决了对方「转到香港或阿布扎比就脱离国内监管」的核心前提。"
+    },
+    {
+      "term": "Tokenized IPO",
+      "aliases": [
+        "代币化IPO",
+        "ADGM"
+      ],
+      "plain_explain": "币安在阿布扎比（ADGM）筹备的「区块链版证券上市」，本质是对齐华尔街投行标准的正规股票发行。",
+      "why_it_matters": "截至2026年底仍待监管审批，绝非中介吹嘘的「3个月免审速通、币安包销20%」。"
+    },
+    {
+      "term": "背信损害上市公司利益罪",
+      "aliases": [
+        "背信罪",
+        "关联交易非关联化"
+      ],
+      "plain_explain": "私下把 A 股上市公司子公司的赚钱业务、用户和算法转移到外部香港壳公司且不公告，属掏空公众公司的刑事重罪。",
+      "why_it_matters": "年报审计关根本过不去，任何接手该「香港供应商运营」的人都面临连坐风险。"
+    },
+    {
+      "term": "SOF审查",
+      "aliases": [
+        "资金来源审查"
+      ],
+      "plain_explain": "香港持牌银行（汇丰/渣打）对大额入账资金追查最初合法商业来源的反洗钱合规核查。",
+      "why_it_matters": "没有境内完税与合规备案证明的卖币款一进香港银行就极易触发风控冻户。"
+    },
+    {
+      "term": "PI认证",
+      "aliases": [
+        "800万港元",
+        "HashKey",
+        "OSL"
+      ],
+      "plain_explain": "香港证券法规定的「专业投资者」门槛（需拥有至少 800 万港元流动金融资产），且 HashKey/OSL 严禁纯内地常住居民开户。",
+      "why_it_matters": "直接戳破「拿内地身份证去香港交易所随便换港币」的虚假承诺。"
+    },
+    {
+      "term": "Smurfing",
+      "aliases": [
+        "化整为零洗钱"
+      ],
+      "plain_explain": "故意把一大笔资金拆成几十笔小额转账来躲避银行大额监测，是全球反洗钱系统最优先报警锁定的洗钱特征。",
+      "why_it_matters": "发言人鼓吹的「分多笔转回国内银行管不了」恰恰是触发银行风控封卡的头号雷区。"
+    },
+    {
+      "term": "OTC",
+      "aliases": [
+        "对敲换汇",
+        "场外换汇"
+      ],
+      "plain_explain": "不走正规银行结售汇，私下在场外找币商把海外加密币换成境内人民币打入个人银行卡。",
+      "why_it_matters": "司法实务中大额对敲换汇直接构成非法经营罪，且极易收到电信诈骗黑钱导致冻卡。"
+    },
+    {
+      "term": "RWA",
+      "aliases": [
+        "现实资产代币化"
+      ],
+      "plain_explain": "把现实世界里的债券、房产或企业收益权映射到区块链上发行代币。",
+      "why_it_matters": "发言人拿正规金融界的 RWA 概念当包装外衣，掩盖无备案发币向散户转移风险的旧套路。"
+    },
+    {
+      "term": "USDT",
+      "aliases": [
+        "顾问币",
+        "空气币",
+        "野鸡所"
+      ],
+      "plain_explain": "USDT 是锚定 1 美元的加密稳定币；空气币/野鸡所指无真实合规监管支撑的劣质代币与离岸小交易所。",
+      "why_it_matters": "合规发股走不通后草台班子极易滑向野鸡所发空气币，收顾问币等于绑定刑事连坐炸弹。"
+    },
+    {
+      "term": "蒸馏模型",
+      "aliases": [
+        "数据蒸馏",
+        "蒸馏算法"
+      ],
+      "plain_explain": "不直接拷走原始用户明细表，而是用成千上万人的健康数据训练浓缩出一套 AI 预测模型参数带出境。",
+      "why_it_matters": "从超百万公民敏感健康数据提炼模型出境，同样踩中网信办数据出境强制安全评估红线。"
+    },
+    {
+      "term": "帮信罪",
+      "aliases": [
+        "非法经营罪"
+      ],
+      "plain_explain": "帮助信息网络犯罪活动罪与非法经营罪：账户卷入涉诈黑钱流转或非法跨境买卖外汇所触犯的《刑法》罪名。",
+      "why_it_matters": "资金回流环节最直接落到个人头上的刑事红线，绝不能替任何币圈项目经手资金。"
+    },
+    {
+      "term": "GENIUS Act",
+      "aliases": [
+        "mBridge"
+      ],
+      "plain_explain": "美国 2025 年稳定币法案，要求 1:1 现金或 93 天内美债储备；mBridge 是央行与特许银行间的跨境批发通道，不面向民间钱包。",
+      "why_it_matters": "帮外行分清真实国际金融趋势与中介故意混搭用来背书的假捷径。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "本质是借香港壳赴币安发币的估值套利，四地法规已堵死且五连刑事雷，必须坚决物理隔离。",
+    "delta": "不是赴港交所IPO！2026央行42号文+证监会1号公告已确立穿透禁令，且币安Tokenized IPO仍待批，绝非3个月免审。",
+    "actions": [
+      {
+        "id": "bc-act-1",
+        "text": "红区物理隔离：拒绝受访合规顾问点名的「上市公司健康数据出海运营」，不碰发币/顾问币/OTC，不向协会转介。",
+        "urgency": "high",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-act-2",
+        "text": "绿区吃白肉：与海外顾问合作严限于「工厂ToB新媒体AI获客智能体」单客试点与纯渠道分账，不绑香港孵化器。",
+        "urgency": "high",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "bc-act-3",
+        "text": "黄区冷静储备：跟踪海外AI Agent稳定币支付（GENIUS Act后合规演进）与证监会1号公告首批备案，只看盘不下场。",
+        "urgency": "low",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "owner": {
+        "verdict": "五重法律死结已封死该链路，务必「吃白肉、切毒瘤」，物理隔离发币运营与灰色换汇。",
+        "delta": "受访合规顾问在 02:12:50 已当面说「这家上市公司运营板块就需要你」，须提前立边界，只留工业 AI 获客试点。",
+        "focus_tip": "点开一票否决漏斗，逐一核验 4 道阻断红灯与唯一可落地的第 5 道绿区白肉边界。"
+      },
+      "novice": {
+        "verdict": "对方在用「3分真风口+7分偷换概念」把老派发币包装成币安IPO，本质是卖筹码给散户。",
+        "delta": "7,000万体重秤数据到了迪拜不会变身基因测癌，轻点正文虚线词可随时原位看懂全部行话。",
+        "focus_tip": "先花 60 秒做完 3 问盲区反测卡，当场测试自己会不会掉进会议话术坑。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "kill_funnel": {
+      "title": "「借道香港赴币安发币」五道生死闸门一票否决漏斗",
+      "description": "按致死率从严到宽排列：前 4 道闸门全部处于「一票否决红灯阻断」状态，仅第 5 道前半场工业 AI 业务为绿灯可做区。",
+      "gates": [
+        {
+          "id": "kf-1",
+          "order": 1,
+          "name": "境内穿透监管闸门（央行 42号文 + 证监会 1号公告）",
+          "status": "blocked",
+          "fatality": "fatal",
+          "reality": "2026-02-06 生效的 42号文与 1号公告明文确立「实质重于形式」长臂管辖：只要底层资产在境内或受境内控制，未经中国证监会事前备案严禁境外发币，香港或 ADGM 牌照绝不能替代境内备案。",
+          "workaround": "无任何灰色绕道空间！凡未拿到中国证监会书面事前备案的境内资产发币/RWA 项目，一律红区零接触。",
+          "anchor_id": "BC-E5"
+        },
+        {
+          "id": "kf-2",
+          "order": 2,
+          "name": "上市公司信披与公民健康数据出境闸门",
+          "status": "blocked",
+          "fatality": "fatal",
+          "reality": "某芯片企业（SH688XXX.SH）控股某慢病健康平台 80%，不动股权借香港壳「供应商」转移营收、用户和蒸馏模型，构成背信损害上市公司利益罪且必死于年报审计；3,000万+体征数据出境更触发网信办强制安全评估。",
+          "workaround": "严拒受访合规顾问 02:12:50 提及的「上市公司运营板块」邀请，绝不承接任何香港壳导流或数据蒸馏出境技术外包。",
+          "anchor_id": "BC-E3"
+        },
+        {
+          "id": "kf-3",
+          "order": 3,
+          "name": "阿布扎比币安真实上市门槛闸门",
+          "status": "blocked",
+          "fatality": "fatal",
+          "reality": "币安 2026-11 宣布筹备的 Tokenized IPO 是对齐投行标准的证券发行且仍待监管审批，并无「3个月免审、币安包销20%」规则；收了前端 50–100 万美元上不去后极易滑向野鸡所割韭菜连坐。",
+          "workaround": "彻底切割所谓「香港币安上市孵化器」，绝不向任何实体老板或行业协会转介此类包装项目。",
+          "anchor_id": "BC-E6"
+        },
+        {
+          "id": "kf-4",
+          "order": 4,
+          "name": "USDT 资金变现与回流刑事闸门",
+          "status": "blocked",
+          "fatality": "fatal",
+          "reality": "香港 HashKey/OSL 严禁纯内地常住居民开户（OSL 交易 USDT 须 800万港元 PI 门槛），大额进汇丰/渣打难过 SOF审查；国内把 USDT 拆多笔走 OTC 换人民币属非法经营罪与 Smurfing 洗钱特征，撞黑钱即冻卡涉帮信罪。",
+          "workaround": "不收顾问币、不碰任何 OTC/C2C 换汇，所有正规软件业务只走境内合法人民币公对公结算。",
+          "anchor_id": "BC-E7"
+        },
+        {
+          "id": "kf-5",
+          "order": 5,
+          "name": "唯一绿区白肉：工业 ToB 新媒体 AI 获客智能体",
+          "status": "pass",
+          "fatality": "medium",
+          "reality": "会议前半场与 海外顾问 探讨的工厂 ToB 新媒体 AI 获客智能体属纯实业软件服务，完全不涉及发币、数据出境或境外壳。",
+          "workaround": "坚持「吃白肉、切毒瘤」：只做单客户付费试点与纯渠道分账，不绑股权、不混入后半场任何币圈概念。",
+          "anchor_id": "BC-E9"
+        }
+      ]
+    },
+    "quiz_gate": {
+      "title": "3 问防坑盲区反测卡（检验能否识破「3分真+7分假」话术）",
+      "description": "针对会议桌上最具迷惑性的 3 个话术现场盲测：答对自动收起节省认知带宽，答错立即展开纠偏与法规铁证。",
+      "questions": [
+        {
+          "id": "bc-q1",
+          "q": "把国内子公司的业务和数据先转给香港新设公司，再去阿布扎比发币，就能彻底摆脱中国证监会管辖？",
+          "options": [
+            "可以，只要发币主体在海外且拿到阿布扎比牌照，国内管不着",
+            "绝对不能：2026年2月央行42号文+证监会1号公告确立穿透管辖，海外牌照绝不能替代境内事前备案",
+            "只要不在国内公开募资，仅向海外散户发行就完全免备案"
+          ],
+          "answer_index": 1,
+          "explanation_if_wrong": "2026-02-06 央行等八部门 42号文与证监会 1号公告明文确立「实质重于形式」穿透监管：底层资产在境内或受境内控制，未经中国事前备案严禁境外发币。",
+          "explanation_if_right": "精准避坑！2026 新规已彻底封死「借壳出海免审」幻想。",
+          "anchor_id": "BC-E5",
+          "roles": [
+            "owner",
+            "novice"
+          ]
+        },
+        {
+          "id": "bc-q2",
+          "q": "为什么发言人声称「国内不值钱的 7,000 万体重秤数据到了海外就值钱」？其真实商业本质是？",
+          "options": [
+            "体脂秤数据运到迪拜蒸馏后，即可对标美国百亿美元临床基因测癌公司",
+            "本质是流动性套利（给死资产造交易盘）+ 叙事稀缺套利 + 风险转移给二级市场散户",
+            "阿布扎比政府会为家用体脂数据提供 20% 财政保底收购"
+          ],
+          "answer_index": 1,
+          "explanation_if_wrong": "体脂秤电阻抗数据与 Grail/Tempus 的临床基因组测序完全不在同一维度。所谓“海外值钱”只是换上 AI+RWA 马甲的跨市场流动性与风险转移套利，陪跑方靠前端 50–100 万美元旱涝保收。",
+          "explanation_if_right": "一针见血！瞬间剥开了 AI+RWA 包装外衣。",
+          "anchor_id": "BC-E2",
+          "roles": [
+            "owner",
+            "novice"
+          ]
+        },
+        {
+          "id": "bc-q3",
+          "q": "关于资金变现，发言人说「内地人可在香港持牌所换港币进汇丰，或把 USDT 分多笔回国内换人民币银行管不了」，真相是？",
+          "options": [
+            "香港持牌所对内地身份证完全开放，拆笔 OTC 只要没黑钱就合法",
+            "HashKey/OSL 严禁纯内地常住居民开户且港银严查 SOF；国内拆笔 OTC 属非法经营罪与 Smurfing，撞黑钱即冻卡涉帮信罪",
+            "通过 mBridge 民间钱包就能合法把 USDT 直接点对点换回境内人民币"
+          ],
+          "answer_index": 1,
+          "explanation_if_wrong": "纯内地居民禁开 HashKey/OSL（OSL 交易 USDT 还需 800万港元 PI），港银严查 SOF审查；国内拆笔 OTC 对敲换汇属非法经营罪与 Smurfing 洗钱重点打击对象；mBridge 仅限央行与特许银行。",
+          "explanation_if_right": "完全排雷！资金闭环断裂正是整条链路最直接的个人刑责暗雷。",
+          "anchor_id": "BC-E7",
+          "roles": [
+            "owner",
+            "novice"
+          ]
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "「借道香港发币」证伪与三区隔离 · 4-组块多维思维导图",
+    "lenses": [
+      {
+        "id": "chain",
+        "label": "按五步套利链路与死结解构",
+        "focus": "逐段看清对方怎么讲故事，以及每一段死在什么法规上",
+        "root": {
+          "id": "bc-m-root",
+          "label": "3分真风口 + 7分偷换概念的五步死局",
+          "children": [
+            {
+              "id": "bc-m1",
+              "label": "选标与叙事偷换",
+              "scent": "净亏1.06亿",
+              "tier": "firsthand_green",
+              "polarity": "⚡",
+              "detail": "拿亏损 A 股子公司的体脂秤数据强行对标百亿美元基因测癌。",
+              "children": [
+                {
+                  "id": "bc-m1-1",
+                  "label": "某芯片企业 2025 亏 1.06亿 / 26Q1-3 亏 7,503万",
+                  "scent": "财报实证",
+                  "tier": "firsthand_green",
+                  "polarity": "·",
+                  "anchor_id": "BC-E1"
+                },
+                {
+                  "id": "bc-m1-2",
+                  "label": "7,000万会员系单方口述非活跃付费",
+                  "scent": "三重套利",
+                  "tier": "assumption_red",
+                  "polarity": "⚡",
+                  "anchor_id": "BC-E2"
+                }
+              ]
+            },
+            {
+              "id": "bc-m2",
+              "label": "香港壳过桥导流",
+              "scent": "一票否决",
+              "tier": "external_amber",
+              "polarity": "-",
+              "detail": "企图不动股权靠香港「供应商」把业绩和数据导出去。",
+              "children": [
+                {
+                  "id": "bc-m2-1",
+                  "label": "构成背信损害上市公司利益罪",
+                  "scent": "审计必毙",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "BC-E3"
+                },
+                {
+                  "id": "bc-m2-2",
+                  "label": "3,000万+健康数据触网信办安全评估",
+                  "scent": "强制红线",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "BC-E4"
+                }
+              ]
+            },
+            {
+              "id": "bc-m3",
+              "label": "阿布扎比发币谎言",
+              "scent": "政策堵死",
+              "tier": "external_amber",
+              "polarity": "-",
+              "detail": "拿币安 2026-11 新闻私自加戏成 3 个月免审包销。",
+              "children": [
+                {
+                  "id": "bc-m3-1",
+                  "label": "央行 42号文 + 证监会 1号公告穿透禁令",
+                  "scent": "海外牌照无效",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "BC-E5"
+                },
+                {
+                  "id": "bc-m3-2",
+                  "label": "币安 Tokenized IPO 仍待批非免审",
+                  "scent": "易滑向野鸡所",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "BC-E6"
+                }
+              ]
+            },
+            {
+              "id": "bc-m4",
+              "label": "USDT 变现与回流刑责",
+              "scent": "冻卡/刑责",
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "合法出口堵死，发言人原话已直言拆笔换汇与黑钱封卡。",
+              "children": [
+                {
+                  "id": "bc-m4-1",
+                  "label": "HashKey/OSL 禁纯内地 + 港银 SOF审查",
+                  "scent": "PI 800万港币",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "BC-E7"
+                },
+                {
+                  "id": "bc-m4-2",
+                  "label": "国内拆笔 OTC 涉非法经营罪与 Smurfing",
+                  "scent": "逐字稿实录",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "BC-E8"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "boundary",
+        "label": "按红/黄/绿三区实操边界解构",
+        "focus": "老板该拒绝什么、该抓什么、该静观什么",
+        "root": {
+          "id": "bc-b-root",
+          "label": "「吃白肉、切毒瘤」三区行动边界",
+          "children": [
+            {
+              "id": "bc-b1",
+              "label": "🔴 红区：绝对物理隔离",
+              "scent": "零接触",
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "children": [
+                {
+                  "id": "bc-b1-1",
+                  "label": "拒接受访合规顾问 02:12:50 点名的上市公司运营",
+                  "scent": "提前立边界",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "BC-E9"
+                },
+                {
+                  "id": "bc-b1-2",
+                  "label": "不拿顾问币、不碰 OTC、不向协会转介",
+                  "scent": "防滑坡连坐",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "BC-E8"
+                }
+              ]
+            },
+            {
+              "id": "bc-b2",
+              "label": "🟢 绿区：全力吃白肉",
+              "scent": "纯实业现金",
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "children": [
+                {
+                  "id": "bc-b2-1",
+                  "label": "仅限 海外顾问 工厂 ToB AI 获客智能体单客试点",
+                  "scent": "人民币公对公",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "BC-E9"
+                },
+                {
+                  "id": "bc-b2-2",
+                  "label": "采用纯渠道分账，不绑香港孵化器股权",
+                  "scent": "干净切割",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "BC-E9"
+                }
+              ]
+            },
+            {
+              "id": "bc-b3",
+              "label": "🟡 黄区：纯认知储备不下场",
+              "scent": "跟踪趋势",
+              "tier": "external_amber",
+              "polarity": "·",
+              "children": [
+                {
+                  "id": "bc-b3-1",
+                  "label": "观察 GENIUS Act 后 AI Agent 稳定币微支付",
+                  "scent": "BPI 53.2%首选",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "BC-E10"
+                },
+                {
+                  "id": "bc-b3-2",
+                  "label": "跟踪证监会 1号公告首批官方合规 RWA 案例",
+                  "scent": "只看不碰灰产",
+                  "tier": "external_amber",
+                  "polarity": "·",
+                  "anchor_id": "BC-E5"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "director_walkthrough": {
+    "title": "「借道发币」合规排雷 · 4 幕音画聚光灯",
+    "presenter_name": "风控战略总监 · 林锐",
+    "presenter_role": "联合红队合规风控官硬核拆局",
+    "beats": [
+      {
+        "id": "bc-bt1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "翻底牌与预警",
+        "slide_headline": "非港股上市，五连刑雷必须隔离",
+        "focal_kpi": "02:12:50",
+        "focal_caption": "受访合规顾问已当面点名拉入运营板块",
+        "executive_note": "先拉响最高风控警报：对方谈的根本不是正规港交所上市，而是借香港壳去阿布扎比发币。散场时对方已点名想拉我方接手运营板块，必须立刻立规矩物理隔离。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-verdict-box",
+        "turn_ids": [
+          "bc-t1",
+          "bc-t2"
+        ],
+        "anchor_id": "BC-E9"
+      },
+      {
+        "id": "bc-bt2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "戳破海外神话",
+        "slide_headline": "体脂数据非测癌，本质三重套利",
+        "focal_kpi": "$50–100万",
+        "focal_caption": "陪跑方前端保底+后端拿币旱涝保收",
+        "executive_note": "家用体脂秤数据运到迪拜也变不成百亿美元临床基因测癌。本质是陪跑方先收 50–100 万美元旱涝保收，把 A 股亏损死资产包装成代币卖给海外二级散户接盘。",
+        "target_view": "canvas",
+        "spotlight_target": "#feas-quiz-card",
+        "quiz_question_id": "bc-q2",
+        "turn_ids": [
+          "bc-t3",
+          "bc-t4"
+        ],
+        "anchor_id": "BC-E2"
+      },
+      {
+        "id": "bc-bt3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "五堵法规死墙",
+        "slide_headline": "42号文穿透锁死，回流直通刑责",
+        "focal_kpi": "4/4 红灯阻断",
+        "focal_caption": "穿透禁令 / 背信罪 / 待批IPO / OTC冻卡",
+        "executive_note": "右屏前四道闸门全亮红灯：2026 央行 42号文确立穿透禁令、香港壳转业绩涉上市公司背信罪、币安 Tokenized IPO 仍待批、USDT 拆笔回流直通非法经营罪与冻卡。",
+        "target_view": "canvas",
+        "spotlight_target": "#gate-kf-1",
+        "turn_spotlights": [
+          {
+            "turn_id": "bc-t5",
+            "selector": "#gate-kf-1",
+            "label": "穿透禁令闸门"
+          },
+          {
+            "turn_id": "bc-t6",
+            "selector": "#gate-kf-2",
+            "label": "背信与数据出境闸门"
+          },
+          {
+            "turn_id": "bc-t7",
+            "selector": "#gate-kf-3",
+            "label": "币安真实门槛闸门"
+          },
+          {
+            "turn_id": "bc-t8",
+            "selector": "#gate-kf-4",
+            "label": "资金回流刑责闸门"
+          }
+        ],
+        "turn_ids": [
+          "bc-t5",
+          "bc-t6",
+          "bc-t7",
+          "bc-t8"
+        ],
+        "anchor_id": "BC-E5"
+      },
+      {
+        "id": "bc-bt4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "吃白肉切毒瘤",
+        "slide_headline": "红区零接触，只做工厂AI单客试点",
+        "focal_kpi": "三区硬隔离",
+        "focal_caption": "拒接运营不沾币 · 聚焦纯实业分账",
+        "executive_note": "拍板六个字「吃白肉、切毒瘤」：坚决拒接发币运营、不拿顾问币、不向协会转介；合作严限于前半场工厂 ToB 新媒体 AI 获客智能体的境内人民币单客试点。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-actions-card",
+        "turn_ids": [
+          "bc-t9",
+          "bc-t10"
+        ],
+        "anchor_id": "BC-E9"
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "bc-obj-1",
+        "title": "2026「42号文 + 证监会 1号公告」已明文封死借壳出海免审路径",
+        "severity": "critical",
+        "detail": "发言人核心前提“转到香港公司就脱离中国证监会管辖”与 2026-02-06 穿透式长臂管辖新规正面相撞；未经事前备案的境内资产境外发币一律属非法金融活动。",
+        "mitigation": "凡未取得中国证监会书面事前备案的境内资产境外发币/RWA 项目，一律红区零接触。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-obj-2",
+        "title": "借香港「供应商」转移 A 股子公司业绩涉嫌背信损害上市公司利益罪且必死于审计",
+        "severity": "critical",
+        "detail": "某芯片企业系科创板公众公司，不动股权转移控股 80% 子公司营收、用户与蒸馏模型，同时触犯关联交易非关联化、信披违规、背信罪与网信办数据出境强制评估。",
+        "mitigation": "绝不参与任何香港壳运营/流量导入/数据出境技术外包；对受访合规顾问散场邀请礼貌坚决拒绝。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "bc-obj-3",
+        "title": "币安 Tokenized IPO 仍待监管审批，草台孵化器极大概率滑坡向野鸡所割韭菜",
+        "severity": "critical",
+        "detail": "币安 2026-11 筹备的 Tokenized IPO 对齐专业投行标准，绝不给草台香港壳 3 个月免审放行；收了前端 50 万美元骑虎难下后极易滑向野鸡所发空气币导致顾问团连坐。",
+        "mitigation": "彻底切割香港币安孵化器，与 海外顾问 仅做前半场纯实业工厂 ToB AI 获客智能体单客试点。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-obj-4",
+        "title": "资金回流闭环断裂：香港 SOF审查高门槛 + 国内 OTC 拆笔直通刑责",
+        "severity": "high",
+        "detail": "纯内地常住居民禁开 HashKey/OSL，大额入港银难过 SOF审查；走国内 USDT 拆多笔 OTC 换人民币直接构成非法经营罪与 Smurfing 洗钱特征，撞黑钱即冻卡涉帮信罪。",
+        "mitigation": "严禁接受顾问币或经手任何 OTC 换汇，正规软件业务只走境内人民币公对公结算。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      }
+    ],
+    "slop_cut_words": 31800,
+    "slop_cut_notes": [
+      "剔除 12-29 后半段逐字稿中约 22,500 字口语重复、插话打断、ASR 杂音与散场聚餐寒暄",
+      "将科普报告中长段基础概念转化为 7 个原位 Inline X-Ray 悬停/轻点解码胶囊（约 6,800 字）",
+      "折叠与本次隔离决策无关的远期宏观畅想，归入 L0 黄区低优先级观察项（约 2,500 字）"
+    ],
+    "claims": [
+      {
+        "id": "bc-c1",
+        "tier": "firsthand_green",
+        "statement": "12-29 散场直接预警：受访合规顾问在 02:12:50 明确对 Lead Architect 说「包括这家上市公司的这块运营板块就需要你」，Lead Architect 婉拒聚餐并追问为何国内不值钱的数据到海外值钱。",
+        "anchor_id": "BC-E9",
+        "challenge": "已存在被拉入运营板块的现实接触点，必须提前备好坚决隔离话术。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "bc-c2",
+        "tier": "firsthand_green",
+        "statement": "逐字稿原话明确提及「买香港壳/设供应商导流水」「前端收 50–100 万美元 + 后端拿币」「USDT 转回国内分多笔换人民币、各种方案洗钱、打有黑钱账户就被封」。",
+        "anchor_id": "BC-E8",
+        "challenge": "一手原话已坐实业务边界的刑事风险，切勿被金融创新包装迷惑。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c3",
+        "tier": "firsthand_green",
+        "statement": "科创板某芯片企业（SH688XXX.SH，董事长卢国建）持股某慢病健康平台约 80%（OKOK App）；2025 营收 8.49 亿、净亏 1.06 亿，2026 前三季营收 6.64 亿、净亏 7,502.94 万。",
+        "anchor_id": "BC-E1",
+        "challenge": "财报亏损属实解释了为何在 A 股难变现，但绝不等于其获准境外发币。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c4",
+        "tier": "external_amber",
+        "statement": "2026-02-06 央行等八部门 42号文（废止 237号文）+ 证监会 1号公告正式施行：未经事前备案，境内主体及其控制的境外主体严禁境外发币，境外牌照不可替代境内备案。",
+        "anchor_id": "BC-E5",
+        "challenge": "后续若跟踪合规 RWA 正门，须以官方首批落地备案案例为准。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c5",
+        "tier": "external_amber",
+        "statement": "币安 2025-12 获阿布扎比 ADGM 牌照（2026.1.5 三实体生效）、2026-06 推 bStocks、2026-11 何一宣布筹备 Tokenized IPO，明确为证券发行且仍待监管审批。",
+        "anchor_id": "BC-E6",
+        "challenge": "警惕中介拿真实行业新闻私自加戏编造「3个月免审包销20%」。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c6",
+        "tier": "external_amber",
+        "statement": "美国 2025-07-18 GENIUS Act 强制 1:1 现金或 ≤93 天美债储备（Tether 另推 USA₮）；2026-03 BPI 实验显示 AI 日常支付首选稳定币（53.2%）；mBridge 仅限央行与特许商业银行。",
+        "anchor_id": "BC-E10",
+        "challenge": "可作黄区观察坐标，切勿混同为民间跨境换汇合法通道。",
+        "roles": [
+          "novice",
+          "owner"
+        ]
+      },
+      {
+        "id": "bc-c7",
+        "tier": "assumption_red",
+        "statement": "“某慢病健康平台拥有 7,000 万会员”系单方口述，且强行对标美国百亿美元基因测癌公司，未区分硬件累计激活与付费活跃，更混淆了体脂秤与临床基因数据。",
+        "anchor_id": "BC-E2",
+        "challenge": "典型叙事稀缺性包装话术，绝不能按百亿美元医疗估值采信。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c8",
+        "tier": "assumption_red",
+        "statement": "宣称“香港供应商导业绩和蒸馏算法不用发公告、3个月速通币安 IPO、包销20%”，经核查均无任何法规或交易所规则依据。",
+        "anchor_id": "BC-E3",
+        "challenge": "上市公司咨询合规董秘 10 分钟内即会叫停，落地性近乎为零。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      },
+      {
+        "id": "bc-c9",
+        "tier": "assumption_red",
+        "statement": "宣称“内地人可直接用香港持牌所换法币进汇丰，或 USDT 分多笔 OTC 换人民币银行管不了”，故意隐去禁开户、PI 800万港元门槛、SOF审查与非法经营罪红线。",
+        "anchor_id": "BC-E7",
+        "challenge": "对个人参与者风险最直接的致命陷阱，绝不可轻信。",
+        "roles": [
+          "owner",
+          "novice"
+        ]
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "BC-E1",
+      "title": "某芯片企业（SH688XXX.SH）与某慢病健康平台公开股权及财报核查",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_01.md",
+      "location": "第二节 第 1 项 L41-L43",
+      "excerpt": "董事长确为卢国建；企查查股权穿透显示某芯片企业持有深圳某慢病健康平台约 80% 股权，后者运营配合蓝牙体脂秤/体重秤使用的 OKOK 健康 App。2025 全年营收约 8.49 亿元（+20.82%），归母净利润亏损约 1.06 亿元；2026 年前三季度营收约 6.64 亿元（+7.97%），归母净利润亏损约 7,502.94 万元。",
+      "note": "证实标的公司与亏损状态属实，也揭示其在 A 股缺乏估值流动性的真实背景。"
+    },
+    {
+      "id": "BC-E2",
+      "title": "「为何国内不值钱的数据海外值钱」三重套利拆解",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_02.md",
+      "location": "第三节 第 2 项 L99-L106",
+      "excerpt": "全球估值百亿美元的癌症检测/医疗数据公司（如 Grail、Tempus）靠的是临床基因组测序、病理影像和医院随访数据，体脂秤电阻抗测算数据完全不在同一个科学维度。真正让这套叙事看起来「值钱」的，是流动性套利、叙事稀缺性套利与风险转移套利。",
+      "note": "直接回应 Lead Architect 在 02:12:59 的核心拷问，击穿百亿美元对标话术。"
+    },
+    {
+      "id": "BC-E3",
+      "title": "香港「供应商」转移 A 股子公司业绩的违法定性",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_03.md",
+      "location": "第四节 Fact-Check 第 4 项 L125 & 原话逐字稿 L108-L110",
+      "excerpt": "在 A 股证券法下，把上市公司控股 80% 子公司的核心营收、客户和业务往外部香港壳转移且不披露，构成关联交易非关联化、违规信息披露、掏空上市公司（利益输送）……情节严重直接触发《刑法》背信损害上市公司利益罪。",
+      "note": "证明不动股权借香港供应商导流在 A 股体系下 100% 不可行且涉刑责。"
+    },
+    {
+      "id": "BC-E4",
+      "title": "百万级以上公民健康数据及蒸馏模型出境红线",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_04.md",
+      "location": "第四节 Fact-Check 第 5 项 L126 & 核查库第一节 L16",
+      "excerpt": "3,000 万中国公民的体脂、体征、健康档案属于敏感个人信息，且规模远超 100 万人阈值，依据《数据安全法》《个人信息保护法》《数据出境安全评估办法》必须向国家网信办申报强制安全评估。",
+      "note": "封堵“私下搭技术通道或蒸馏成疾病模型出海就合法”的侥幸说法。"
+    },
+    {
+      "id": "BC-E5",
+      "title": "2026-02-06 央行「42 号文」+ 证监会〔2026〕1 号公告穿透禁令",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_05.md",
+      "location": "第一节 第 1 项 中国内地 L9-L17",
+      "excerpt": "2026 年 2 月 6 日，中国人民银行等八部门联合发布「42 号文」（废止 2021 年 237 号文）；同日中国证监会发布〔2026〕1 号公告。未经相关部门依法依规同意，境内主体及其控制的境外主体不得在境外发币……境外持牌（香港 SFC / 迪拜 VARA / 阿布扎比 ADGM）绝不能替代中国证监会境内事前备案。",
+      "note": "一票否决“借道香港/阿布扎比即可脱离中国证监会管辖”的错误前提。"
+    },
+    {
+      "id": "BC-E6",
+      "title": "币安阿布扎比 ADGM 牌照与 Tokenized IPO 真实审批状态",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_06.md",
+      "location": "第一节 第 3 项 阿布扎比与币安 L25-L31",
+      "excerpt": "2025 年 12 月 ADGM FSRA 向币安发放全面监管牌照（2026.1.5 切入三实体分离架构）；2026 年 6 月上线 bStocks；2026 年 11 月何一宣布计划推出 Tokenized IPO，明确说明这是专业级证券发行流程且截至 2026 年底仍处于等待监管正式审批（Pending Regulatory Approval）状态，尚无「3 个月免审、包销 20%」落地规则。",
+      "note": "揭穿发言人将最新真实新闻夸大为“3 个月免审速通”的混搭手法。"
+    },
+    {
+      "id": "BC-E7",
+      "title": "香港持牌所 HashKey/OSL 开户边界与银行 SOF 审查",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_07.md",
+      "location": "第一节 第 2 项 中国香港 L18-L24",
+      "excerpt": "严禁向纯中国内地常住居民提供开户服务（不接受中国内地身份证、不接受内地居住地址证明）；OSL 普通零售投资者交易 USDT 须通过 800 万港元资产认证的专业投资者（PI）门槛；大额变现资金进入香港持牌银行须通过严格 SOF（资金来源证明）反洗钱审查。",
+      "note": "拆穿“内地人可随时在香港持牌所把 USDT 换港币进汇丰/渣打”的话术。"
+    },
+    {
+      "id": "BC-E8",
+      "title": "会议原话与 USDT 国内 OTC 对敲换汇刑事红线",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_08.md",
+      "location": "02:07:14-02:08:23 (L390-L412) & 深度分析第 4 节第 7 项",
+      "excerpt": "发言人3：我币可以直接转到国内来，我跟任何一个再兑换也行，我可以有各种方案洗钱……我分多笔你也搞不了……打有黑钱，你账户就被封了。（核查定性：利用虚拟货币对敲换汇属非法经营罪，拆笔逃避监测系反洗钱重点打击的 Smurfing，撞涉诈黑钱即冻卡甚至涉帮信罪。）",
+      "note": "一手逐字稿原话直接坐实资金回流环节的刑事风险。"
+    },
+    {
+      "id": "BC-E9",
+      "title": "前端 50–100 万美元陪跑模式与散场拉拢预警（02:12:50）",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_09.md",
+      "location": "01:48:36-01:49:09 (L165-L173) & 02:12:17-02:13:04 (L470-L485)",
+      "excerpt": "发言人4：你说我就收 50 万美金，但是后端我就收点那个币，前端后端嘛……[02:12:17] 发言人1：我就不跟你们去吃了……[02:12:50] 发言人3：包括这家上市公司的这块运营板块就需要你？[02:12:59] 发言人1：7000万数据是这样，我没太理解为什么国内不值钱的数据到外面能值钱？",
+      "note": "明确陪跑方旱涝保收结构，并锁定 Lead Architect 需要设防的具体接触点。"
+    },
+    {
+      "id": "BC-E10",
+      "title": "美国《GENIUS Act》、BPI 大模型支付实验与 mBridge 真实边界",
+      "file": "corpus/04_crossborder_data_compliance/evidence_ref_10.md",
+      "location": "第一节第 4 项 & 第二节第 2-4 项 L33-L54",
+      "excerpt": "2025-07-18 美国《GENIUS Act》要求 1:1 现金或 93 天以内短债储备，离岸 USDT 面临 2027-01-18/2028-07-18 大限，Tether 另推 USA₮；2026-03 BPI 36 模型实验总体 48.3% 选 BTC（储值 79.1%），日常支付稳定币 53.2% 居首；mBridge 属央行与特许商业银行批发型 CBDC。",
+      "note": "将真实宏观趋势与会议夸大佐证精准切分，服务于黄区冷静观察。"
+    }
+  ],
+  "audio_brief": {
+    "title": "借道香港赴币安发币：3分钟拆穿估值套利与五重死结",
+    "target_duration_sec": 180,
+    "speakers": [
+      {
+        "id": "advisor",
+        "name": "风控战略总监",
+        "role": "链路穿透拆解与三区隔离策略",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      {
+        "id": "red_team",
+        "name": "红队合规风控官",
+        "role": "法规硬核证伪与刑事红线预警",
+        "voice": "zh-CN-YunjianNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "bc-ch1",
+        "title": "15秒定调与纠偏",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "bc-ch2",
+        "title": "为何海外看似值钱",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "bc-ch3",
+        "title": "五重法规死结",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "bc-ch4",
+        "title": "吃白肉切毒瘤",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "bc-t1",
+        "speaker": "advisor",
+        "chapter_id": "bc-ch1",
+        "text": "先把十二月二十九日会议后半段翻底牌：他们聊的根本不是赴港交所上市，而是借香港普通壳过桥，赴阿布扎比走所谓币安发币换美元稳定币。定性就八个字：政策堵死，物理隔离。",
+        "anchor_id": "BC-E5"
+      },
+      {
+        "id": "bc-t2",
+        "speaker": "red_team",
+        "chapter_id": "bc-ch1",
+        "text": "先把最高危预警置顶！散场两小时十二分五十秒，受访合规顾问顺口说：这家上市公司的运营板块就需要你。必须提前筑墙，绝不能被这套三分真风口加七分偷换概念的话术拉下水。",
+        "anchor_id": "BC-E9"
+      },
+      {
+        "id": "bc-t3",
+        "speaker": "advisor",
+        "chapter_id": "bc-ch2",
+        "text": "先答你的核心追问：为何国内不值钱的数据到了海外看似值钱？标的某芯片企业去年净亏一点零六亿，旗下某慢病健康平台口述七千万体脂秤会员。体脂秤数据到了迪拜治不了癌症，对标百亿美元基因测癌纯属偷换概念。",
+        "anchor_id": "BC-E1"
+      },
+      {
+        "id": "bc-t4",
+        "speaker": "red_team",
+        "chapter_id": "bc-ch2",
+        "text": "本质就三重套利：给A股卖不掉的死资产在币圈强造流动性，拿真实上市公司故事碾压空气币，再把筹码卖给二级市场接盘散户。陪跑方前收五十到一百万美元保底，后端低价拿币，旱涝保收。",
+        "anchor_id": "BC-E2"
+      },
+      {
+        "id": "bc-t5",
+        "speaker": "advisor",
+        "chapter_id": "bc-ch3",
+        "text": "更现实的是，二零二六年四地法规已筑起五堵死墙。第一堵墙是二月六日央行等八部门四十二号文加证监会一号公告，明文确立穿透式长臂管辖，境外牌照绝不能替代中国证监会事前备案。",
+        "anchor_id": "BC-E5"
+      },
+      {
+        "id": "bc-t6",
+        "speaker": "red_team",
+        "chapter_id": "bc-ch3",
+        "text": "第二堵墙更要命：想不动股权、新设香港供应商把A股子公司业绩和用户导出去还不公告，涉嫌背信损害上市公司利益罪，审计关根本过不去；数千万公民健康数据及蒸馏模型出境更踩中网信办强制安全评估红线。",
+        "anchor_id": "BC-E3"
+      },
+      {
+        "id": "bc-t7",
+        "speaker": "advisor",
+        "chapter_id": "bc-ch3",
+        "text": "第三堵墙在阿布扎比。币安确实拿了阿布扎比牌照，十一月何一宣布筹备代币化首次公开募股，但明确对齐投行标准且仍待监管审批，绝不存在三个月免审速通、币安包销两成这回事。",
+        "anchor_id": "BC-E6"
+      },
+      {
+        "id": "bc-t8",
+        "speaker": "red_team",
+        "chapter_id": "bc-ch3",
+        "text": "最后两堵墙直接通向刑责：香港持牌所严禁纯内地常住居民开户，大额进港银查资金来源极易冻户；发言人原话里把稳定币转回国内分多笔换人民币、甚至提及洗钱和黑钱封卡，实务中就是非法经营罪与涉诈冻卡。上不了合规发股后，极易滑坡向野鸡所割韭菜导致顾问团一锅端。",
+        "anchor_id": "BC-E8"
+      },
+      {
+        "id": "bc-t9",
+        "speaker": "advisor",
+        "chapter_id": "bc-ch4",
+        "text": "行动准则就六个字：吃白肉、切毒瘤。红区彻底隔离：拒接发币运营、不拿顾问币、不碰场外换汇、不向物联网协会转介；黄区只静观智能体稳定币微支付与官方首批合规备案案例。",
+        "anchor_id": "BC-E10"
+      },
+      {
+        "id": "bc-t10",
+        "speaker": "red_team",
+        "chapter_id": "bc-ch4",
+        "text": "绿区重兵投入前半场干净生意：和海外架构顾问严限于工厂企业级新媒体人工智能获客智能体的单客户试点与纯渠道分账，不绑股权、不沾香港孵化器。",
+        "anchor_id": "BC-E9"
+      }
+    ]
+  }
+}

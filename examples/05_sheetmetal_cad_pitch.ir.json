@@ -1,0 +1,883 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "五金厂参数化 2D→3D 与 STEP 工作台商业化立项案",
+    "subtitle": "戳破前端预烘焙 Demo 假象 · 放弃纯 SaaS 订阅幻想，锁死垂直品类「小额打样钩子 + 首年买断落地」",
+    "kind": "decision",
+    "archetype": "pitch_budget",
+    "schema_hook": "像卖全屋定制橱柜拆单软件：通用画图外挂只值百元，锁死单一品类报价连下料才能收两万买断。",
+    "source_words": 10530,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "owner",
+        "label": "一号位合伙人 / 投资决策视角",
+        "focus": "真伪商机甄别、首年买断定价带、盈亏平衡厂数与反外包止损边界"
+      },
+      {
+        "id": "exec",
+        "label": "工业 CAD 架构与 FDE 交付负责人",
+        "focus": "OpenCASCADE 后端建模、柏楚 CypCut 折弯 K 因子展开 DXF 闭环与 80% 底座复用"
+      }
+    ],
+    "source_files": [
+      "corpus/05_sheetmetal_parametric_cad/source_doc_01.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "STEP",
+      "aliases": [
+        "STEP 文件",
+        "AP214 STEP"
+      ],
+      "plain_explain": "工业三维实体模型的国际通用交换格式（水密 B-Rep 几何体），但并非机床可直接开机的 G 代码或激光切割展开图。",
+      "why_it_matters": "外行误以为导出 STEP 就能直接进机器，实则钣金激光机吃 2D 展开 DXF，CNC 还需人工 CAM 编刀路。"
+    },
+    {
+      "term": "OpenCASCADE",
+      "aliases": [
+        "Open CASCADE 7.8",
+        "CadQuery",
+        "build123d"
+      ],
+      "plain_explain": "遵循 LGPL 协议的开源工业级三维几何建模内核（配合 Python build123d/CadQuery 调用），服务端商用无需向达索交数十万 SolidWorks 授权费。",
+      "why_it_matters": "这是轻资产团队合法实现零正版 CAD 授权成本、构建 80% 标准参数化底座的核心技术杠杆。"
+    },
+    {
+      "term": "K 因子",
+      "aliases": [
+        "折弯扣除",
+        "折弯补偿"
+      ],
+      "plain_explain": "金属板材在折弯机 V 槽挤压变形时的中性层偏移系数，决定平板激光下料展开尺寸差几毫米。",
+      "why_it_matters": "不接工厂实测折弯表算准 K 因子，导出的展开图一下料就会切废整张昂贵不锈钢板，工厂绝不敢投产。"
+    },
+    {
+      "term": "柏楚 CypCut",
+      "aliases": [
+        "展开 DXF",
+        "DXF"
+      ],
+      "plain_explain": "中国 80% 以上中小钣金厂激光切割机标配的控制系统，核心输入是带上下折弯线图层的 2D 平板展开 DXF 文件。",
+      "why_it_matters": "证明钣金参数化工作台必须直出生产级展开 DXF + 报价 BOM，只出 3D STEP 无法形成车间闭环。"
+    },
+    {
+      "term": "B-Rep",
+      "aliases": [
+        "水密实体",
+        "布尔运算"
+      ],
+      "plain_explain": "用精确数学曲面与拓扑边界描述三维实体的工业标准；目前通用 AI 看 2D 图转 3D 极易破面或漏公差，仅能出 60%–80% 草稿。",
+      "why_it_matters": "直接证伪“全自动任意 2D 图 AI 转 3D 直进机床”幻想，避免团队跳进高赔付废品率的研发深坑。"
+    },
+    {
+      "term": "DriveWorks",
+      "aliases": [
+        "Paperless Parts"
+      ],
+      "plain_explain": "海外成熟参数化与报价标杆：DriveWorks 绑 SolidWorks 卖 $3,600–$10,000+，Paperless Parts 绕开自动建 3D 专做 AI 读图秒级核价（$300–$750+/月）。",
+      "why_it_matters": "印证全球头部均聚焦“帮销售快报价抢单”而非替工厂画全品类任意三维图。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "泛五金 2D→3D 纯 SaaS 必死；锁死单一同质品类推「打样钩子 + ¥6,800–29,800 首年买断 + 按款增购」。",
+    "delta": "认知纠偏：样本 HTML 无实时 CAD 内核（4 份 STEP 系离线预烘焙），且钣金激光机吃带 K 因子的展开 DXF 而非裸 STEP。",
+    "actions": [
+      {
+        "id": "act-1",
+        "text": "用 5 问清单核验首家客户固定款改尺寸占比（≥60% 才接），先收 ¥5,000–8,000 打样费实切 2 件验真。",
+        "role_texts": {
+          "owner": "向合作方亮出 5 问清单：确认客户固定款占比 ≥60% 且肯付 ¥5,000–8,000 试切打样费再立项，拒绝免费做 Demo。",
+          "exec": "采集首家样板厂 2 个高频钣金/型材件图纸与本厂折弯 V 槽扣除表，跑通车间柏楚 CypCut 实切试折验收。"
+        },
+        "urgency": "high",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "act-2",
+        "text": "收敛至单一千厂级同质品类（铝型材机架/304商用厨具/配电箱），按 ¥12,800–29,800 首年买断（入门年费 ¥6,800）批量复制。",
+        "role_texts": {
+          "owner": "锁死「销售 10 秒微信 3D 报价 + 车间展开 DXF」买断定价带（主力 ¥12,800–29,800，入门 ¥6,800），杜绝千厂千品沦为苦力外包。",
+          "exec": "基于 Python + build123d/CadQuery + OpenCASCADE 搭建 80% 无头几何底座，实现零 SolidWorks 授权费合规交付。"
+        },
+        "urgency": "high",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "act-3",
+        "text": "严守契约边界：非同品类散单律按 FDE 工程自动化（¥3万–8万/厂 + ¥2,000–5,000/族增购）独立报价。",
+        "urgency": "medium",
+        "roles": [
+          "owner"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "owner": {
+        "verdict": "泛五金纯 SaaS 必死！锁千厂同质品类走「打样钩子 + ¥6.8k–2.98万首年买断」，22 厂净利超 33 万。",
+        "delta": "中小五金老板不为“省 6000 元画图员”买月度 SaaS，只为“销售 10 秒报准价抢单 + 不切废不锈钢板”一次性拍板买断。",
+        "focus_tip": "千万别为幻想中的“以后能批量卖”给首家非标厂打骨折价；不同品类几何代码复用率为 0%。"
+      },
+      "exec": {
+        "verdict": "前端拉伸只是售前演示；必须用后端 OpenCASCADE + 实测 K 因子直出柏楚 CypCut 展开 DXF 与 BOM。",
+        "delta": "样本里鹅颈管（精密铸钢+车铣）与 316L 固定板（循环孔钣金）代码 0% 可复用，工程重心 90% 在防破面与折弯避让校验。",
+        "focus_tip": "严禁挂盗版 SolidWorks 跑宏命令交付，统一采用 LGPL 协议的 OpenCASCADE 无头服务端动态生成。"
+      }
+    }
+  },
+  "socratic_reflexes": [
+    {
+      "id": "sr-1",
+      "q": "为什么面向中国中小五金厂做纯 SaaS 月度订阅必死？",
+      "a": "淘宝插件已卷至百元买断且钣金内卷缺现金；老板拒付持续月费，只肯为“10秒报价抢单+防切废板”付首年买断落地费。",
+      "anchor_id": "ev-4"
+    },
+    {
+      "id": "sr-2",
+      "q": "这套工作台真能把工厂设计师全部替代炒掉吗？",
+      "a": "可替代 70%–90% 初级改图员（4人厂年省20–30万），但资深工艺师校 K 因子、审焊缝与编 CAM 刀路不可替代。",
+      "anchor_id": "ev-3"
+    },
+    {
+      "id": "sr-3",
+      "q": "朋友那份鹅颈管 HTML 原型离直接卖给车间还差多少内部工作量？",
+      "a": "网页无实时内核（仅4份预烘焙Base64 STEP，拖滑块禁导）；补OpenCASCADE与K因子需20倍工程。",
+      "anchor_id": "ev-1",
+      "internal_only": true
+    }
+  ],
+  "primary_canvas": {
+    "dupont_sandbox": {
+      "title": "垂直五金品类「打样钩子 + 首年买断落地 + 按款增购」杜邦单位经济沙盘",
+      "description": "拉动首年签约厂数、买断落地均价（覆盖 ¥6,800 入门至 ¥29,800 主力买断带）与单厂 K 因子调校成本，实时验证反外包盈利边界。",
+      "primary_metric_id": "net_cash_profit",
+      "scenario_presets": [
+        {
+          "id": "sc_cons",
+          "label": "保守抗压极限",
+          "values": {
+            "buyout_factories": 8,
+            "first_year_price": 0.98,
+            "addon_rev_per_client": 0.2,
+            "delivery_cost_per_client": 0.45,
+            "base_rd_cost": 8.0
+          },
+          "note": "仅签 8 家低配买断且交付工时上浮，检验最坏亏损封顶敞口（-2.16万）"
+        },
+        {
+          "id": "sc_base",
+          "label": "基准推荐剧本",
+          "values": {
+            "buyout_factories": 22,
+            "first_year_price": 1.68,
+            "addon_rev_per_client": 0.5,
+            "delivery_cost_per_client": 0.3,
+            "base_rd_cost": 8.0
+          },
+          "note": "锁死单一品类（如商用厨具/铝型材架）年签 22 家主力买断包，首年净利 +33.36万"
+        },
+        {
+          "id": "sc_opt",
+          "label": "乐观放量剧本",
+          "values": {
+            "buyout_factories": 45,
+            "first_year_price": 2.28,
+            "addon_rev_per_client": 0.8,
+            "delivery_cost_per_client": 0.25,
+            "base_rd_cost": 8.0
+          },
+          "note": "打穿佛山/苏州产业带 45 家同类厂，80% 代码直复，首年净利跃升至 +119.35万"
+        }
+      ],
+      "driver_tree": {
+        "root_label": "首年净现金利润",
+        "formula_display": "净利 = 签约厂数 × (首年买断价 + 打样/增购均收 − 单厂调校成本) − OpenCASCADE底座研发",
+        "branches": [
+          {
+            "label": "首年买断与增购总营收",
+            "metric_id": "total_revenue",
+            "op": "−",
+            "desc": "签约厂数 × (首年买断落地费 + 打样钩子/按族增购)"
+          },
+          {
+            "label": "交付调校与底座总成本",
+            "metric_id": "total_cost",
+            "op": "⇒",
+            "desc": "单厂 K 因子调校实施成本 + 8万标准底座研发封顶"
+          },
+          {
+            "label": "首年净现金利润",
+            "metric_id": "net_cash_profit",
+            "op": "=",
+            "desc": "零 CAD 授权费下的真实落袋净现金流"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "id": "buyout_factories",
+          "label": "首年同品类买断签约厂数",
+          "unit": "家",
+          "min": 4,
+          "max": 60,
+          "step": 1,
+          "default": 22,
+          "hint": "锁定全国 ≥1,000 家同类厂的产业带（佛山厨具/铝型材、乐清配电箱、苏州货架）"
+        },
+        {
+          "id": "first_year_price",
+          "label": "首年买断落地费均价",
+          "unit": "万元",
+          "min": 0.68,
+          "max": 2.98,
+          "step": 0.1,
+          "default": 1.68,
+          "hint": "调研主力成交带：¥6,800 入门年费版 ～ ¥12,800–¥29,800 首年买断包"
+        },
+        {
+          "id": "addon_rev_per_client",
+          "label": "打样钩子与按款增购均收",
+          "unit": "万元",
+          "min": 0.0,
+          "max": 1.5,
+          "step": 0.1,
+          "default": 0.5,
+          "hint": "前期打样费冲抵后，每新增 1 个非标零件族按 ¥2,000–¥5,000 增购"
+        },
+        {
+          "id": "delivery_cost_per_client",
+          "label": "单厂 K 因子调校交付成本",
+          "unit": "万元",
+          "min": 0.15,
+          "max": 1.2,
+          "step": 0.05,
+          "default": 0.3,
+          "hint": "同品类复用仅需配置本厂折弯表（约 0.3万）；若跨杂品类定制会飙升至 1.0万+"
+        },
+        {
+          "id": "base_rd_cost",
+          "label": "OpenCASCADE 标准底座研发",
+          "unit": "万元",
+          "min": 4.0,
+          "max": 18.0,
+          "step": 0.5,
+          "default": 8.0,
+          "hint": "Python + build123d + Three.js 微信报价前端 + DXF/STEP/BOM 导出底座封顶投入"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "total_revenue",
+          "label": "首年买断与增购总营收",
+          "unit": "万元",
+          "format": "currency",
+          "formula": "round(buyout_factories * (first_year_price + addon_rev_per_client), 2)",
+          "highlight": false
+        },
+        {
+          "id": "total_cost",
+          "label": "底座研发与交付总成本",
+          "unit": "万元",
+          "format": "currency",
+          "formula": "round(buyout_factories * delivery_cost_per_client + base_rd_cost, 2)",
+          "highlight": false
+        },
+        {
+          "id": "gross_margin_pct",
+          "label": "边际交付毛利率",
+          "unit": "%",
+          "format": "percent",
+          "formula": "round((total_revenue - buyout_factories * delivery_cost_per_client) / max(total_revenue, 0.01) * 100, 1)",
+          "highlight": false
+        },
+        {
+          "id": "net_cash_profit",
+          "label": "首年净现金利润",
+          "unit": "万元",
+          "format": "currency",
+          "formula": "round(total_revenue - total_cost, 2)",
+          "highlight": true
+        }
+      ],
+      "verdict_rules": [
+        {
+          "condition": "net_cash_profit >= 20 and delivery_cost_per_client <= 0.45",
+          "status": "go",
+          "label": "绿灯高复利标品区 · 同品类边际成本递减成立",
+          "message": "锁定单一垂直品类后，80%+ 几何代码跨厂直复，买断+按款增购现金流充沛，可向产业带商会批量铺开。"
+        },
+        {
+          "condition": "net_cash_profit >= 0",
+          "status": "warn",
+          "label": "黄灯紧平衡区 · 警惕跨品类接单侵蚀毛利",
+          "message": "当前处于盈亏平衡附近：若单厂交付成本超过 0.5 万，必须立即切换为 ¥3万–8万/单的 FDE 项目制高报价！"
+        },
+        {
+          "condition": "net_cash_profit < 0",
+          "status": "stop",
+          "label": "红灯外包泥潭预警 · 千厂千品低价定制必亏",
+          "message": "以标品白菜价接了跨品类定制活！必须立即执行 Stage-Gate 锁仓，退回小额打样诊断或提高 FDE 首付款门槛。"
+        }
+      ],
+      "role_notes": {
+        "owner": "盈亏平衡点极清晰：在 1.68 万买断均价下，仅需签 5 家同类厂即可收回 8 万底座研发成本，核心纪律是绝不跨杂品类贱卖。",
+        "exec": "把单厂交付成本压在 3,000 元以内的唯一秘诀：将折弯扣除 K 因子、孔位循环阵列与板厚单价全部抽成 JSON/YAML 参数表。"
+      }
+    },
+    "stage_gates": [
+      {
+        "id": "sg-1",
+        "stage": "Gate 1 · 付费试切打样验真（第 1–3 周）",
+        "cash_cap": "≤¥1.0万",
+        "cumulative_cap": "累计净敞口 ≤1.0万",
+        "unlock_condition": "先收首家样板厂 ¥5,000–¥8,000 打样诊断费，用 OpenCASCADE 动态算出 2 个核心钣金/型材件并经车间激光实切试折零误差验收。",
+        "stop_loss_rule": "若目标厂固定款改尺寸订单占比 <60%，或连 5,000 元打样钩子都不愿付，当场终止合作，零代码沉没。",
+        "status": "active",
+        "anchor_id": "ev-5"
+      },
+      {
+        "id": "sg-2",
+        "stage": "Gate 2 · 首家全厂落地与品类定型（第 4–8 周）",
+        "cash_cap": "≤¥3.5万",
+        "cumulative_cap": "累计净敞口 ≤4.5万",
+        "unlock_condition": "打通微信 10 秒 3D 旋转核价页 + 柏楚 CypCut 展开 DXF + Excel BOM，收回首单尾款（标品买断 ¥1.28–2.98万 或 FDE ¥3–8万）。",
+        "stop_loss_rule": "若该厂所在细分品类全国同类厂 <300 家，严格按高价 FDE 单厂结案，严禁投入资金做通用 SaaS 推广。",
+        "status": "locked",
+        "anchor_id": "ev-5"
+      },
+      {
+        "id": "sg-3",
+        "stage": "Gate 3 · 产业带同品类批量买断复制（第 3–6 个月）",
+        "cash_cap": "≤¥3.5万",
+        "cumulative_cap": "总研发封顶 ≤8.0万",
+        "unlock_condition": "在铝型材机架 / 304 商用厨具 / 配电箱中锁死 1 个产业带，跨第 2–5 家厂代码直接复用率 ≥80%、单厂实施 ≤3 人天。",
+        "stop_loss_rule": "任何要求重做异形铸造/复杂曲面 CAM 的散单厂一律劝退或转高价独立增购包。",
+        "status": "locked",
+        "anchor_id": "ev-4"
+      }
+    ]
+  },
+  "mindmap": {
+    "title": "五金参数化 2D→3D 与 STEP 工作台 · 双切面认知拓扑导图",
+    "lenses": [
+      {
+        "id": "lens-biz",
+        "label": "按车间真链路与赚钱模式解构",
+        "focus": "车间真相 → 替代边界 → 买断定价闭环",
+        "root": {
+          "id": "mm-r1",
+          "label": "五金参数化工作台商业底牌",
+          "children": [
+            {
+              "id": "mm-1",
+              "label": "图到机床的真实工业链路",
+              "scent": "STEP≠开机代码",
+              "weight_pct": 92,
+              "tier": "firsthand_green",
+              "polarity": "⚡",
+              "anchor_id": "ev-3",
+              "children": [
+                {
+                  "id": "mm-1-1",
+                  "label": "钣金激光机(80%+柏楚CypCut)吃带K因子2D展开DXF",
+                  "scent": "核心反常识",
+                  "weight_pct": 95,
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ev-3"
+                },
+                {
+                  "id": "mm-1-2",
+                  "label": "高压铸钢件(如鹅颈管)需缩水率毛坯模与车铣CAM刀路",
+                  "scent": "禁直出投产",
+                  "weight_pct": 80,
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "ev-1"
+                }
+              ]
+            },
+            {
+              "id": "mm-2",
+              "label": "设计师替代率与老板人力账",
+              "scent": "4人厂年省20-30万",
+              "weight_pct": 88,
+              "tier": "external_amber",
+              "polarity": "+",
+              "anchor_id": "ev-3",
+              "children": [
+                {
+                  "id": "mm-2-1",
+                  "label": "初级改图员(月薪5k-7k)：可替代70%-90%重复画图",
+                  "scent": "销售3秒自助出图",
+                  "weight_pct": 90,
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ev-3"
+                },
+                {
+                  "id": "mm-2-2",
+                  "label": "资深工艺/CNC编程(12k-18k+)：0%-10%不可替代",
+                  "scent": "需其校准K因子审图",
+                  "weight_pct": 84,
+                  "tier": "firsthand_green",
+                  "polarity": "·",
+                  "anchor_id": "ev-3"
+                }
+              ]
+            },
+            {
+              "id": "mm-3",
+              "label": "跑通现金流的两条黄金路径",
+              "scent": "买断落地+FDE",
+              "weight_pct": 94,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "anchor_id": "ev-5",
+              "children": [
+                {
+                  "id": "mm-3-1",
+                  "label": "路径A：千厂同质品类(厨具/铝型材/配电箱)¥6.8k-2.98万买断",
+                  "scent": "10秒微信3D核价",
+                  "weight_pct": 95,
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ev-5"
+                },
+                {
+                  "id": "mm-3-2",
+                  "label": "路径B：80%开源底座+20%厂标FDE(5k-8k打样→3万-8万落地)",
+                  "scent": "按族2k-5k增购",
+                  "weight_pct": 86,
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ev-5"
+                },
+                {
+                  "id": "mm-3-3",
+                  "label": "跨厂代码80%直复与3人天极速实施假设待首轮验证",
+                  "scent": "待验高危假设",
+                  "weight_pct": 65,
+                  "tier": "assumption_red",
+                  "polarity": "⚡",
+                  "anchor_id": "ev-4",
+                  "internal_only": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "lens-trap",
+        "label": "按四大必死陷阱与红队排雷重构",
+        "focus": "Demo幻觉 → 价格锚击穿 → 外包泥潭防御",
+        "root": {
+          "id": "mm-r2",
+          "label": "泛五金工具四大必死陷阱",
+          "children": [
+            {
+              "id": "mm-t1",
+              "label": "原型幻觉：前端预烘焙Base64≠生产级实时CAD内核",
+              "scent": "工程量暴涨20倍",
+              "weight_pct": 90,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "anchor_id": "ev-1",
+              "internal_only": true,
+              "children": [
+                {
+                  "id": "mm-t1-1",
+                  "label": "拖离预设即禁用STEP导出，未算折弯补偿与公差防干涉",
+                  "scent": "源码4052行实锤",
+                  "weight_pct": 92,
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "ev-1"
+                }
+              ]
+            },
+            {
+              "id": "mm-t2",
+              "label": "AI看任意2D图转3D进机床：2026技术仅达60%-80%草稿",
+              "scent": "破面漏公差切废料",
+              "weight_pct": 88,
+              "tier": "external_amber",
+              "polarity": "-",
+              "anchor_id": "ev-2",
+              "children": [
+                {
+                  "id": "mm-t2-1",
+                  "label": "Paperless Parts($300-750/月)与Werk24全转向AI读图秒报价",
+                  "scent": "全球风向佐证",
+                  "weight_pct": 85,
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "ev-2"
+                }
+              ]
+            },
+            {
+              "id": "mm-t3",
+              "label": "定价夹心层：低端淘宝10-200元外挂 vs 高端DriveWorks万美元",
+              "scent": "纯工具SaaS卖不动",
+              "weight_pct": 91,
+              "tier": "external_amber",
+              "polarity": "-",
+              "anchor_id": "ev-4",
+              "children": [
+                {
+                  "id": "mm-t3-1",
+                  "label": "破局：卖销售微信10秒报价抢单+防切废板，收首年买断费",
+                  "scent": "直击老板钱袋",
+                  "weight_pct": 93,
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "ev-4"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "director_walkthrough": {
+    "title": "五金参数化工作台 · 20 秒总监分屏带讲",
+    "presenter_name": "工业软件商业化总监",
+    "presenter_role": "CAD 架构与定价策略幕僚",
+    "beats": [
+      {
+        "id": "beat-1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "戳破Demo幻觉",
+        "slide_headline": "纯SaaS必死：锁死单品类买断连报价下料",
+        "focal_kpi": "¥6.8k–2.98万",
+        "focal_caption": "中小厂当场拍板的主力首年买断落地带",
+        "executive_note": "样本网页里的 STEP 是离线预烘焙写死的；真正能收上两万块买断费的，不是画图外挂，而是帮销售 10 秒微信报价并直出激光机展开 DXF。",
+        "external_headline": "锁死垂直五金品类：10秒3D核价直通车间下料",
+        "external_note": "打通销售端微信 3D 参数选配秒级报价与车间端柏楚 CypCut 展开 DXF 导出，将非标改图报价周期从 2 天压缩至 5 分钟。",
+        "target_view": "spotlight",
+        "turn_ids": [
+          "t1",
+          "t2"
+        ],
+        "anchor_id": "ev-5"
+      },
+      {
+        "id": "beat-2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "基准盈利模型",
+        "slide_headline": "单品类年签 22 家买断厂，首年净利超 33 万",
+        "focal_kpi": "+¥33.36万",
+        "focal_metric_id": "net_cash_profit",
+        "focal_caption": "基准剧本首年净现金利润（零正版CAD授权费）",
+        "executive_note": "底层采用 LGPL 协议的 OpenCASCADE 无头引擎，省掉数十万 SolidWorks 授权费；只要锁死铝型材架或不锈钢厨具等单一品类，第 5 家即回本。",
+        "target_view": "spotlight",
+        "spotlight_target": "#pitch-dupont-card",
+        "turn_ids": [
+          "t3",
+          "t4"
+        ],
+        "anchor_id": "ev-5"
+      },
+      {
+        "id": "beat-3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "外包泥潭压测",
+        "slide_headline": "一旦跨杂品类低价接定制，净利瞬间倒亏 6.2 万",
+        "focal_kpi": "-¥6.20万",
+        "focal_metric_id": "net_cash_profit",
+        "focal_caption": "千厂千品定制工时失控压测（单厂成本飙至0.8万）",
+        "executive_note": "看右侧沙盘红灯跳变：鹅颈管与固定板代码 0% 复用！若按 9,800 元标品价乱接不同品类非标件，单厂啃图纸调 K 因子成本飙到 8,000 元，做 10 家倒亏 6.2 万。",
+        "external_headline": "严控标准化品类边界，保障 3 人天极速高质交付",
+        "external_note": "针对标准产品族采用参数化配置快速上线，针对跨品类复杂结构件实行先试切打样验真、分阶段里程碑稳健交付。",
+        "target_view": "spotlight",
+        "spotlight_target": "#pitch-dupont-card",
+        "demo_overrides": {
+          "buyout_factories": 10,
+          "first_year_price": 0.98,
+          "addon_rev_per_client": 0.0,
+          "delivery_cost_per_client": 0.8,
+          "base_rd_cost": 8.0
+        },
+        "turn_ids": [
+          "t5",
+          "t6"
+        ],
+        "anchor_id": "ev-4"
+      },
+      {
+        "id": "beat-4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "打样止损拍板",
+        "slide_headline": "先收 5–8 千试切 2 件验真，严守三阶放款闸门",
+        "focal_kpi": "¥5,000 钩子",
+        "focal_caption": "车间激光实切试折零误差后再签买断正单",
+        "executive_note": "立刻拿 5 问清单核实客户固定款占比是否超 60%；坚持先收小额打样费实切 2 件，跑通后再推进同品类批量买断复制。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l0-actions-card",
+        "turn_ids": [
+          "t7",
+          "t8"
+        ],
+        "anchor_id": "ev-6"
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "claims": [
+      {
+        "id": "cl-1",
+        "tier": "firsthand_green",
+        "statement": "样本 HTML（4,052 行）网页端零实时 CAD 内核，4 份可下载 STEP 均由离线 Open CASCADE 7.8 预生成并以 Base64 硬编码，拖离预设即禁用导出且自注「工程示意·禁止直接投产」。",
+        "anchor_id": "ev-1",
+        "challenge": "严禁拿前端 Three.js 顶点拉伸原型向工厂承诺“几天就能上线全自动投产系统”，后端几何内核与防破面校验占 90% 硬工作量。",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "internal_only": true
+      },
+      {
+        "id": "cl-2",
+        "tier": "external_amber",
+        "statement": "2026 年前沿 AI 2D 转 3D 模型（如 Zoo/Drawing2CAD）对复杂工程图仅能生成 60%–80% 草稿；海外龙头 Paperless Parts（$300–$750+/月）与 Werk24（€1.25/页）均避开直出机床，转向 AI 读图秒级报价。",
+        "anchor_id": "ev-2",
+        "challenge": "切勿立项做“任意来图加工厂 2D 全自动转 3D 进机床”，漏一个形位公差或剖面切废毛坯就会引发严重赔付纠纷。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "cl-3",
+        "tier": "firsthand_green",
+        "statement": "国内 80% 以上中小钣金厂激光下料使用上海柏楚 CypCut 生态，机床吃的是经实测折弯扣除（K 因子）计算后的 2D 展开 DXF 而非裸 STEP；成熟参数化工作台可帮 4 人绘图厂缩编 2–3 人（年省 20–30 万）并将报价从 2 天压至 5 分钟。",
+        "anchor_id": "ev-3",
+        "challenge": "交付物必须包含带上下折弯线图层的展开 DXF 与算料报价单，不能只交付一个孤立的三维 STEP 文件。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "cl-4",
+        "tier": "external_amber",
+        "statement": "通用桌面插件已被淘宝卷至 ¥10–¥200 永久买断，而垂直细分品类拆单报价软件（对标云熙/门窗算料/配电柜下料）在中小厂的主力成交带为首年买断 ¥12,800–¥29,800（或入门年费 ¥6,800 + 实施费 ¥5,000），FDE 单厂定制为 ¥30,000–¥80,000。",
+        "anchor_id": "ev-5",
+        "challenge": "必须在签约前分清客户属于“可千厂复制的标准细分品类”还是“单厂独有非标结构”，两者的报价策略绝不可混为一谈。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "cl-5",
+        "tier": "assumption_red",
+        "statement": "假设选定单一垂直品类（如不锈钢商用厨具或铝型材机架）后，第 2 家起几何与展开代码直接复用率可达 80% 以上、单厂 K 因子调校成本可控制在 ¥3,000 以内。",
+        "anchor_id": "ev-4",
+        "challenge": "不同工厂折弯机吨位、下模 V 槽宽度与包边焊缝习惯可能存在非标差异，须在前 3 家付费样板厂实切验证配置化抽象上限。",
+        "roles": [
+          "owner",
+          "exec"
+        ],
+        "internal_only": true
+      }
+    ],
+    "objections": [
+      {
+        "id": "obj-1",
+        "severity": "critical",
+        "title": "「千厂千品」伪 SaaS 陷阱：用两万块标品买断价接了零复用的苦力定制外包",
+        "detail": "样本中鹅颈管（ZG35CrMo 高压铸钢件）与 316L 固定板（循环孔折弯钣金）几何代码 0% 可复用。若不锁死单一同质品类，每签一家都要重啃图纸重写布尔建模代码，团队会被售后改图活活拖死。",
+        "mitigation": "立项硬铁律：标品买断价（¥6,800–¥29,800）仅向全国同类厂 ≥1,000 家且结构 80% 同构的单一选定品类开放；其余非标厂一律走 ¥5,000–8,000 付费试切 + ¥3万–8万 FDE 项目制 + ¥2,000–5,000/族增购。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "obj-2",
+        "severity": "critical",
+        "title": "未校准车间实测折弯 K 因子或盗版 SolidWorks 依赖，导致切废板材赔付与法务爆雷",
+        "detail": "若图省事在后台挂未授权 SolidWorks 跑二次开发宏，面临厂商巨额维权审计；若不按客户本厂折弯刀模实测 K 因子就直接导出 DXF 切不锈钢厚板，孔位偏移几毫米即整批报废。",
+        "mitigation": "技术栈 100% 锁定 LGPL 开源内核（Python + build123d/CadQuery + OpenCASCADE 无头服务）；合同强制约定首件必须经本厂资深工艺师实切试折签字锁板后方可批量下料。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      },
+      {
+        "id": "obj-3",
+        "severity": "high",
+        "title": "纯卖“替画图员省钱”在中小五金厂极难成交且续费崩盘",
+        "detail": "2025–2026 激光加工内卷严重，老板宁可招廉价实习生顶着也不愿按月订纯绘图 SaaS；没有绑住销售抢单报价环节的工具 3 个月后极易被边缘化。",
+        "mitigation": "产品第一入口做成「销售手机微信 10 秒填长宽高 → 秒出 3D 旋转图 + 算料精准报价单 + 车间 DXF」，用“帮老板快报价抢单 + 首年买断制”彻底打穿付费心理防线。",
+        "roles": [
+          "owner",
+          "exec"
+        ]
+      }
+    ],
+    "slop_cut_words": 3850,
+    "slop_cut_notes": [
+      "已剔除泛制造业数字化转型套话，100% 保留源码 Base64 资产核验、柏楚 CypCut 车间链路、深莞绘图员真实薪资与竞品价格锚点。"
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "ev-1",
+      "title": "鹅颈管与固定板 HTML Demo 源码逐行解剖真相",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_01.md",
+      "location": "L9–L36",
+      "excerpt": "源码里没有实时 CAD 内核，能下载的 4 份 STEP 文件全部是离线用 Open CASCADE 7.8 预先算好、再 Base64 写死在网页里的；拖动参数离开预设后，“导出 STEP”按钮会直接置灰，且页面已明确标注 工程示意 · 禁止直接投产。",
+      "note": "证实前端 3D 演示与生产级无头 CAD 动态建模之间存在 20 倍硬核工程鸿沟。",
+      "internal_only": true
+    },
+    {
+      "id": "ev-2",
+      "title": "通用 AI 2D 转 3D 进机床的技术天花板与海外龙头转向",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_02.md",
+      "location": "L42–L53",
+      "excerpt": "一旦遇到真实制造业图纸（多视图/局部剖视、遮挡虚线、引线标错位、形位公差 GD&T），AI 极易产生深度幻觉或 B-Rep 拓扑失效……Paperless Parts 入门版约 $300/月，专业版 $750+/月；Werk24 API 按页收费 €1.25/页，全部转向 AI 读图核价。",
+      "note": "支撑坚决不做“通用任意 2D 图全自动转 3D 进机床”的产品红线。"
+    },
+    {
+      "id": "ev-3",
+      "title": "柏楚 CypCut 激光吃展开 DXF 真相与深莞设计师薪资替代账",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_03.md",
+      "location": "L73–L102",
+      "excerpt": "车间激光切割机（国内 80% 以上用上海柏楚 CypCut 生态）根本不吃 STEP 文件，它吃的是经过精确折弯扣除展开后的 2D DXF！初级绘图员 ¥5,000–¥7,000/月可替代 70%–90%；4 人绘图厂一年真实省下 2–3 人、约 ¥20 万–¥30 万人力成本，报价响应从 2 天压到 5 分钟。",
+      "note": "明确产品核心交付物与工厂老板真实 ROI 算账基准。"
+    },
+    {
+      "id": "ev-4",
+      "title": "泛五金纯工具四大必死陷阱与市场价格锚点对标",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_04.md",
+      "location": "L106–L142",
+      "excerpt": "淘宝上的 C# 外挂已经卖到 ¥10–¥200 永久买断；DriveWorks Solo 约 $3,600–$4,500，Pro 起步 $10,000+。鹅颈管和固定板几何代码 0% 可以复用……老板唯一愿意掏几万块买单的只有：帮销售更快抢单/自动报价，以及解决拆单出错切废昂贵板材。",
+      "note": "解释为何纯 SaaS 通用订阅必死，必须切入报价+拆单买断模式。"
+    },
+    {
+      "id": "ev-5",
+      "title": "路径 A 垂直品类买断定价与路径 B 开源内核 FDE 收费模型",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_05.md",
+      "location": "L146–L175",
+      "excerpt": "路径 A：底层用 Python + build123d / CadQuery + OpenCASCADE (LGPL)，基础标品买断 ¥12,800–¥29,800（或年费 ¥6,800/年 + 实施调教费 ¥5,000）。路径 B：先收诊断/打样费（¥5,000–¥8,000）跑通 2 个核心件车间实切试折验收，再签 FDE 正式落地单 ¥30,000–¥80,000，新增零件族按 ¥2,000–¥5,000/族增购。",
+      "note": "沙盘全部定价区间、LGPL 零授权成本与 Stage-Gate 止损钩子的一手依据。"
+    },
+    {
+      "id": "ev-6",
+      "title": "立项前甄别真假商机的 5 个灵魂核实问题",
+      "file": "corpus/05_sheetmetal_parametric_cad/evidence_ref_06.md",
+      "location": "L180–L195",
+      "excerpt": "1. 客户订单里“固定款改尺寸”到底占几成？（超过 60% 才是真刚需） 2. 车间开机吃 STEP 还是 2D 展开 DXF？ 3. 后端用 CadQuery/build123d 还是挂 SolidWorks？ 4. 客户最痛省绘图员还是报价快？ 5. 全国同类工厂是否有几千家？",
+      "note": "支撑待拍板清单第一条的售前排雷执行标准。"
+    }
+  ],
+  "audio_brief": {
+    "title": "五金厂参数化绘图与 STEP 工作台 · 3 分钟双人对抗商业审定播客",
+    "target_duration_sec": 180,
+    "speakers": [
+      {
+        "id": "director",
+        "name": "总架构师（工业架构总监）",
+        "role": "CAD 内核与商业落地主讲",
+        "voice": "zh-CN-YunxiNeural"
+      },
+      {
+        "id": "challenger",
+        "name": "绫波（独立红队审计）",
+        "role": "商业毒舌与反外包风控官",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "ch-1",
+        "title": "戳破前端 Demo 幻觉与车间真链路",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "ch-2",
+        "title": "为什么纯 SaaS 必死而买断落地能成",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "ch-3",
+        "title": "千厂千品外包陷阱与打样止损铁律",
+        "linked_layer": "l2"
+      }
+    ],
+    "turns": [
+      {
+        "id": "t1",
+        "speaker": "challenger",
+        "chapter_id": "ch-1",
+        "anchor_id": "ev-1",
+        "text": "总架构师，朋友发来那个四千多行的五金参数化网页 Demo 我拆开源码看了，页面旋转是很酷炫，但里面根本没有实时 CAD 内核！四份 STEP 文件全是离线用 OpenCASCADE 预先算好写死在 Base64 里的，滑块一拉出预设，导出按钮直接置灰。这不会是个只能看不能投产的售前玩具吧？"
+      },
+      {
+        "id": "t2",
+        "speaker": "director",
+        "chapter_id": "ch-1",
+        "anchor_id": "ev-3",
+        "text": "你一眼抓到了技术命门。前端 Three.js 拉伸网格两天就能写完，但进车间投产差着二十倍的硬工程。而且外行最容易踩一个反常识大坑：国内八成以上钣金厂的激光切割机用的是上海柏楚 CypCut 系统，机床根本不吃三维 STEP，它吃的是算准了本厂折弯扣除 K 因子的二维展开 DXF！"
+      },
+      {
+        "id": "t3",
+        "speaker": "challenger",
+        "chapter_id": "ch-2",
+        "anchor_id": "ev-4",
+        "text": "既然工程量这么重，很多团队想做个全行业通用的 AI 二维转三维 SaaS 按月收订阅费，这条路走得通吗？淘宝上的 SolidWorks 展开插件已经卷到几十块钱永久买断了。"
+      },
+      {
+        "id": "t4",
+        "speaker": "director",
+        "chapter_id": "ch-2",
+        "anchor_id": "ev-5",
+        "text": "面向中国中小五金厂做泛品类纯 SaaS 订阅必死无疑！通用 AI 转图目前只能出七成草稿，漏个公差切废整张不锈钢板谁赔得起？连美国龙头 Paperless Parts 都绕开自动建三维，专做读图报价。真正能赚大钱的模型，是像云熙橱柜拆单那样，锁死一个全国有上千家同类厂的垂直品类，比如铝型材机架、不锈钢商用厨具或配电箱，用 LGPL 开源 OpenCASCADE 做零授权费后端，卖销售微信十秒出三维图加精准报价单加车间 DXF，按六千八到两万九千八收首年买断落地费！"
+      },
+      {
+        "id": "t5",
+        "speaker": "challenger",
+        "chapter_id": "ch-3",
+        "anchor_id": "ev-4",
+        "text": "等等，我在你的杜邦沙盘上切了压力测试：如果没忍住诱惑，今天接一家石油铸钢鹅颈管，明天接一家不锈钢固定板，代码零复用，单厂啃图纸调 K 因子成本飙到八千块，只签十家九千八的单子，首年直接倒亏六万二！怎么防止滑进苦力外包泥潭？"
+      },
+      {
+        "id": "t6",
+        "speaker": "director",
+        "chapter_id": "ch-3",
+        "anchor_id": "ev-5",
+        "text": "这就是必须死守的两轨定价铁律：两万左右的标品买断价，只给咱们选定的那一个高同质化垂直品类，年签二十二家首年净利就超三十三万；任何跨品类的单厂非标需求，必须走 FDE 工程自动化通道，先收五千到八千块打样费，车间实切两件试折零误差后，再签三万到八万的正式单，每加一个零件族另收两千到五千。"
+      },
+      {
+        "id": "t7",
+        "speaker": "challenger",
+        "chapter_id": "ch-3",
+        "anchor_id": "ev-6",
+        "text": "而且首件必须写进合同，由工厂自己的资深工艺师实切签字锁板，毕竟工具能帮四人绘图厂省掉两三个初级改图员、一年省二十多万，但总工审图绝对不能省。"
+      },
+      {
+        "id": "t8",
+        "speaker": "director",
+        "chapter_id": "ch-3",
+        "anchor_id": "ev-6",
+        "text": "完全正确。现在第一步就是拿五问清单去核实首家客户固定款改尺寸订单是不是超过六成，只要肯付五千打样钩子，一万块以内的安全敞口立刻就能点火验证！"
+      }
+    ]
+  }
+}

@@ -1,0 +1,944 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "AI 潮玩竞品生态位与「国潮桌宠 IP」突围决策简报",
+    "subtitle": "2×2 可切轴生态位象限 × Diff-Only 决胜表 × 四把行业杀猪刀排雷｜15,699 字评估原稿 v1.4 压缩版",
+    "kind": "decision",
+    "archetype": "competitive",
+    "schema_hook": "就像咖啡机红海里卖胶囊机：主机只求交个朋友，真正暴利靠99元国潮桌宠换壳复购。",
+    "source_words": 15699,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "owner",
+        "label": "创始人 / 拍板视角",
+        "focus": "看清 Eiliko/Fuzozo 结构性死穴、无锂电车载红线与 30 天 ≤¥8,000 有条件立项铁尺"
+      },
+      {
+        "id": "ops",
+        "label": "增长与渠道视角",
+        "focus": "避开 35% 退货×买量死亡交叉，用货架自然流 + 摩点众筹 + ¥99 换壳打穿复购"
+      }
+    ],
+    "source_files": [
+      "corpus/03_desktop_ai_companion/source_doc_01.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "超级电容",
+      "aliases": [
+        "无锂电"
+      ],
+      "plain_explain": "用耐高温 85°C 的电容替代普通锂电池，靠插电运行、断电安全收尾，暴晒不自燃。",
+      "why_it_matters": "夏季车内中控台高达 70–85°C，普通锂电池有爆燃索赔一票否决风险。"
+    },
+    {
+      "term": "换壳复购",
+      "aliases": [
+        "SpinKit",
+        "盲盒换壳"
+      ],
+      "plain_explain": "买一台带屏电子内胆后，玩家可花 ¥99 反复买不同国潮桌宠外观外壳套着换装。",
+      "why_it_matters": "Eiliko 靠成本 ¥15–22、售价 ¥117–215 的换壳拿到 85%–90% 暴利，决定长期现金流。"
+    },
+    {
+      "term": "投流ROI",
+      "aliases": [
+        "ROI"
+      ],
+      "plain_explain": "花 1 元广告费换回几元销售额；ROI=2.0 代表卖 ¥399 主机要先烧掉近 ¥200 广告费。",
+      "why_it_matters": "叠加 35% 行业退货率时，ROI=2.0 会让纸面 70% 毛利瞬间变每台倒亏 ¥40。"
+    },
+    {
+      "term": "端侧离线盾",
+      "aliases": [
+        "离线金句",
+        "三层防亏盾"
+      ],
+      "plain_explain": "在本地闪存里预存 80–120 条国潮桌宠口播音频，日常拍一拍直接本地播放，不耗云端语音费。",
+      "why_it_matters": "常插电若无上限调用云端语音，重度用户一年能聊掉 ¥657，直接聊穿 ¥399 主机。"
+    },
+    {
+      "term": "共享素体模",
+      "aliases": [
+        "共享素体"
+      ],
+      "plain_explain": "多位国潮桌宠共用同一套通用身体模具，只通过磁吸冠冕和法器小配件区分角色。",
+      "why_it_matters": "把 4 神独立钢模的 ¥16–20 万巨额开模费狠压到 ¥5–6.5 万。"
+    },
+    {
+      "term": "儿童3C",
+      "aliases": [
+        "3C强检"
+      ],
+      "plain_explain": "14 岁以下儿童玩具必须通过的国家强制性产品安全认证与未成年人语音强监管，周期长、费用高。",
+      "why_it_matters": "一旦误入儿童玩具类目，审核周期与合规成本会直接拖垮早期小团队。"
+    },
+    {
+      "term": "14+成人",
+      "aliases": [
+        "14+"
+      ],
+      "plain_explain": "在包装盒与商详页明确界定为「14 岁及以上成人潮玩桌面/车载电子摆件」的合规类目定位。",
+      "why_it_matters": "合法避开儿童玩具 3C 强制检测红线，同时精准锚定高客单送礼人群。"
+    },
+    {
+      "term": "舵机",
+      "aliases": [
+        "无舵机"
+      ],
+      "plain_explain": "驱动机器人转头、挥手的微型伺服马达，成本贵、耗电大且跌落极易卡齿损坏。",
+      "why_it_matters": "标杆 Eiliko 果断砍掉舵机改用纯动态圆屏表情，保住了 80% 硬件高毛利与极低返修率。"
+    },
+    {
+      "term": "BOM",
+      "aliases": [
+        "ODM",
+        "ESP32-S3",
+        "MCU"
+      ],
+      "plain_explain": "BOM 是整机全部电子零件与外壳的物料成本清单；ESP32-S3 是成熟的带语音无线微控制芯片；ODM 是包设计代工厂。",
+      "why_it_matters": "通用芯片方案已极度成熟，硬件底价能否压进百元内直接决定 550 套能否保本。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "有条件立项：342亿赛道70%毛利却80%团队亏钱，靠货架自然流+无锂电换壳+≤8千先验突围。",
+    "delta": "Eiliko海外众筹434万靠无舵机+88%毛利换壳，但抖音单链仅1,029件；国内切车载必砍锂电并防云算力聊穿。",
+    "actions": [
+      {
+        "id": "sx-cmp-1",
+        "text": "严守 Gate 1 30天 ≤¥8,000 止损铁尺：必须自然流跑出≥2条10万+、求购≥10%、群粉≥500人才解锁众筹。",
+        "urgency": "high",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "sx-cmp-2",
+        "text": "锁死差异化楔子：14+成人无锂电超级电容+共享素体模换壳+端侧离线盾（封顶¥18云成本），严禁观音与算命。",
+        "urgency": "high",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "sx-cmp-3",
+        "text": "首发绕开抖店15天预售陷阱，走摩点众筹承接60–90天开模交期（550套保本、1,000套净赚约10.9万）。",
+        "urgency": "medium",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "owner": {
+        "verdict": "有条件立项：用≤8千先测30天内容，打穿Eiliko车载/审美死穴，众筹满550套才开模量产。",
+        "delta": "放弃4神独立钢模（18万爆仓），改用共享素体模+无锂电超级电容，严守宗教与儿童3C红线。",
+        "focus_tip": "点开 2×2 象限切换两套坐标轴，直观对比我方与 Eiliko/Fuzozo/问童子的生态位空当。"
+      },
+      "ops": {
+        "verdict": "纯买量卖AI玩具必亏（35%退货×ROI 2.0单台亏¥40），必须靠货架自然流+送礼低退货打赢。",
+        "delta": "抖店15天预售装不下开模期，首发切摩点6%抽佣+5-3-2放款，二波切微信送礼与¥99换壳复购。",
+        "focus_tip": "重点查看 Diff-Only 决胜表，把同质化参数折叠，紧盯决定盈亏的 4 条不对称差异。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "quadrant": {
+      "title": "AI 潮玩 & 国潮财神 2×2 生态位张力象限",
+      "description": "可一键切换两套战略坐标轴，点击任意圆点解剖对手的结构性死穴与我方不对称楔子。",
+      "axes_presets": [
+        {
+          "id": "emo_repurchase",
+          "label": "中式情绪共鸣 × 换壳复购毛利",
+          "x_label": "换壳复购与毛利结构",
+          "y_label": "中式祈福送礼共鸣",
+          "x_low": "一锤子静态/重硬件",
+          "x_high": "低成本高频换壳印钞",
+          "y_low": "西方科幻/弱礼赠",
+          "y_high": "强中式祈福/开业提车送礼"
+        },
+        {
+          "id": "safe_traffic",
+          "label": "车载安全耐久 × 抗退货获客力",
+          "x_label": "内容自然流与低退货力",
+          "y_label": "桌面/车载常通电安全性",
+          "x_low": "依赖付费买量/高退货",
+          "x_high": "强IP内容/送礼低退货",
+          "y_low": "锂电受热/续航焦虑",
+          "y_high": "无锂电耐85°C/端侧控本"
+        }
+      ],
+      "players": [
+        {
+          "id": "companion_ai",
+          "name": "国潮桌宠舱（我方）",
+          "is_us": true,
+          "tag": "国潮AI换壳楔子",
+          "coords": {
+            "emo_repurchase": [
+              86,
+              90
+            ],
+            "safe_traffic": [
+              84,
+              92
+            ]
+          },
+          "summary": "14+成人桌面/车载无锂电电子摆件，共享素体+¥99国潮桌宠换壳，端侧离线盾控云成本至¥18，用开源短视频自然流冷启动。",
+          "weakness": "品牌尚处 0→1 阶段，自然流起号与 550 套众筹转化需在 Gate 1 30 天内实证。",
+          "wedge": "同时吃下「Eiliko 的 88% 换壳盈利结构」+「国潮财神 ¥200–500 高送礼低退货心智」+「车规无锂电安全」。",
+          "anchor_id": "MKT-E3"
+        },
+        {
+          "id": "eiliko",
+          "name": "Eiliko（标杆）",
+          "is_us": false,
+          "tag": "海外众筹¥434万",
+          "coords": {
+            "emo_repurchase": [
+              82,
+              24
+            ],
+            "safe_traffic": [
+              46,
+              32
+            ]
+          },
+          "summary": "Kickstarter 筹 $60.2 万（均单 ¥921）、抖音单链实测 1,029 件（¥399–768）；砍舵机保 80% 硬件毛利，SpinKit 换装壳毛利 85%–90%。",
+          "weakness": "西方科幻外星人审美难进国内送礼；带 Wi-Fi 却做包挂脱离热区变砖；400mAh 锂电续航仅 2.5 小时且不能上高温中控台。",
+          "wedge": "保留其“无舵机+高毛利换壳”印钞结构，把痛点改造成中式国潮桌宠+桌/车无锂电常通电+离线金句。",
+          "anchor_id": "MKT-E1"
+        },
+        {
+          "id": "fuzozo",
+          "name": "Fuzozo 芙崽",
+          "is_us": false,
+          "tag": "累计近40万台",
+          "coords": {
+            "emo_repurchase": [
+              44,
+              52
+            ],
+            "safe_traffic": [
+              66,
+              52
+            ]
+          },
+          "summary": "¥399 爆款毛绒 AI 挂件，累计销量近 40 万台，日本 Makuake 众筹 ¥344 万，验证 Z 世代百元级 AI 陪伴大盘。",
+          "weakness": "纯毛绒挂件形态缺乏“一机多壳”强复购机制，且纯情感闲聊赛道易面临 30%–40% 尝鲜后退货压力。",
+          "wedge": "避开软萌毛绒红海，切硬质桌面/车载“开工招财+上岸护体”礼赠刚需，拉低退货率至 ≤12%。",
+          "anchor_id": "MKT-E2"
+        },
+        {
+          "id": "bubblepal",
+          "name": "BubblePal",
+          "is_us": false,
+          "tag": "儿童向破¥1亿",
+          "coords": {
+            "emo_repurchase": [
+              38,
+              36
+            ],
+            "safe_traffic": [
+              46,
+              36
+            ]
+          },
+          "summary": "¥389–449 挂件配件累计 25–30 万台、GMV 破 ¥1 亿，绑定儿童毛绒公仔对话。",
+          "weakness": "深陷儿童玩具类目，面临最严苛的儿童3C强检与未成年人 AI 语音合规重担。",
+          "wedge": "死守 14+ 成人桌面/车载摆件定位，避开儿童类目与长周期认证泥潭。",
+          "anchor_id": "MKT-E5"
+        },
+        {
+          "id": "wentongzi",
+          "name": "问童子 / 五爷财神",
+          "is_us": false,
+          "tag": "国潮静态爆款",
+          "coords": {
+            "emo_repurchase": [
+              28,
+              86
+            ],
+            "safe_traffic": [
+              60,
+              84
+            ]
+          },
+          "summary": "问童子 ¥200–400 财神断货月销破万；摩点「五爷财神庙」筹 ¥40 万+（8000%+），证明国潮祈福付费极强。",
+          "weakness": "纯静态公仔/积木无声音与动态屏幕交互，社交拍视频传播天花板与客单溢价受限。",
+          "wedge": "给已验证的国潮财神静态大盘叠上「一拍就嘴替发财语音+动态表情」，客单拉升至 ¥369–499。",
+          "anchor_id": "MKT-E2"
+        }
+      ]
+    },
+    "diff_table": {
+      "title": "Diff-Only 决胜差异对比表（默认隐藏同质化项）",
+      "columns": [
+        "对比维度",
+        "国潮桌宠舱（我方）",
+        "Eiliko（核心标杆）",
+        "常规纯对话 AI 玩具"
+      ],
+      "rows": [
+        {
+          "dimension": "供电与车载安全",
+          "is_decisive": true,
+          "us": "Type-C 直插 + 车规超级电容（耐 85°C 不自燃）",
+          "competitors": [
+            "400mAh 普通锂电（仅 2.5h、惧高温）",
+            "普通锂电池（严禁夏季放车内）"
+          ],
+          "insight": "打通汽车中控台百万级送礼场景，同时消灭爆燃索赔一票否决雷。",
+          "anchor_id": "MKT-E3"
+        },
+        {
+          "dimension": "云端语音算力控本",
+          "is_decisive": true,
+          "us": "端侧离线盾拦 70% + 500分钟封顶 ¥18 + 换壳赠额度",
+          "competitors": [
+            "靠 2.5h 弱续航被迫限制对话时长",
+            "喊无上限免费聊，重度年耗 ¥657 亏穿"
+          ],
+          "insight": "把常插电的最大成本黑洞反向做成 ¥99 换壳复购印钞机。",
+          "anchor_id": "MKT-E4"
+        },
+        {
+          "dimension": "获客模型与退货率",
+          "is_decisive": true,
+          "us": "开源短视频自然流（ROI 4–6）+ 开业/提车送礼（退货 ≤12%）",
+          "competitors": [
+            "海外众筹强，国内抖音单链仅 1,029 件",
+            "纯买量 ROI 1.5–2.0 × 退货 35% = 单台亏 ¥40"
+          ],
+          "insight": "决定能否从 80% 亏损团队跃迁到单台净赚 ¥164 的第一胜负手。",
+          "anchor_id": "MKT-E4"
+        },
+        {
+          "dimension": "模具投入与首发渠道",
+          "is_decisive": true,
+          "us": "共享素体模压至 ¥5.5万 + 摩点众筹 60–90天交付",
+          "competitors": [
+            "海外 Kickstarter 先收现款 + SpinKit 换壳",
+            "硬开多套钢模 ¥18万 + 抖店 15天预售罚款"
+          ],
+          "insight": "用众筹现款反推量产，550 套打平、不足 300 套流标原路退款零压货。",
+          "anchor_id": "MKT-E6"
+        },
+        {
+          "dimension": "基础屏幕与语音芯片",
+          "is_decisive": false,
+          "us": "ESP32-S3 + 1.28寸圆屏通用成熟方案",
+          "competitors": [
+            "主流低功耗 MCU + 表情圆屏",
+            "ESP32 通用语音方案"
+          ],
+          "insight": "供应链高度成熟的同质化底座，不构成核心壁垒。",
+          "anchor_id": "MKT-E3"
+        },
+        {
+          "dimension": "常规包装礼盒形态",
+          "is_decisive": false,
+          "us": "彩盒礼袋配 14+ 成人标识",
+          "competitors": [
+            "潮流盲盒包装",
+            "标准彩盒包装"
+          ],
+          "insight": "标配项，唯一重点是必须印死 14+ 成人摆件合规提示。",
+          "anchor_id": "MKT-E5"
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "AI 潮玩竞品与防亏突围 · 4-组块多维思维导图",
+    "lenses": [
+      {
+        "id": "wedge",
+        "label": "按竞品死穴与我方楔子解构",
+        "focus": "看懂我们到底拿什么切开 ¥342 亿红海",
+        "root": {
+          "id": "mk-w-root",
+          "label": "借 Eiliko 盈利结构 × 打中式送礼空当",
+          "children": [
+            {
+              "id": "mk-w1",
+              "label": "抄作业：Eiliko 三大赚钱密码",
+              "scent": "海外筹¥434万",
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "不卷贵舵机，靠高毛利主机+换壳复购+众筹现款。",
+              "children": [
+                {
+                  "id": "mk-w1-1",
+                  "label": "砍舵机保 80% 硬件毛利",
+                  "scent": "无机械故障",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E1"
+                },
+                {
+                  "id": "mk-w1-2",
+                  "label": "SpinKit 换壳 85%–90% 暴利",
+                  "scent": "成本¥15–22",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E1"
+                },
+                {
+                  "id": "mk-w1-3",
+                  "label": "海外均单 ¥921 证明多壳连带",
+                  "scent": "4,707人众筹",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E1"
+                }
+              ]
+            },
+            {
+              "id": "mk-w2",
+              "label": "打死穴：Eiliko 国内三大硬伤",
+              "scent": "抖音仅1,029件",
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "西方美学水土不服 + 续航短 + 锂电不能上车。",
+              "children": [
+                {
+                  "id": "mk-w2-1",
+                  "label": "Wi-Fi 包挂出门断网变砖",
+                  "scent": "场景错配",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "MKT-E1"
+                },
+                {
+                  "id": "mk-w2-2",
+                  "label": "锂电续航仅 2.5h 且惧 85°C 暴晒",
+                  "scent": "无法车载",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "MKT-E3"
+                }
+              ]
+            },
+            {
+              "id": "mk-w3",
+              "label": "立楔子：国潮桌宠三大增量",
+              "scent": "¥200–500刚需",
+              "tier": "external_amber",
+              "polarity": "+",
+              "detail": "用已验证的国潮财神送礼大盘叠动态语音交互。",
+              "children": [
+                {
+                  "id": "mk-w3-1",
+                  "label": "问童子/五爷庙验证祈福高客单",
+                  "scent": "摩点8000%+",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E2"
+                },
+                {
+                  "id": "mk-w3-2",
+                  "label": "无锂电车规超容切入提车/开业礼",
+                  "scent": "退货压≤12%",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E3"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "killers",
+        "label": "按四把行业杀猪刀拆雷解构",
+        "focus": "看懂为什么 80% 团队亏钱，以及每把刀的防身盾",
+        "root": {
+          "id": "mk-k-root",
+          "label": "70% 纸面毛利变巨亏的四把杀猪刀",
+          "children": [
+            {
+              "id": "mk-k1",
+              "label": "刀 1：退货 35% × 买量 ROI 2.0",
+              "scent": "单台实亏-¥40",
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "children": [
+                {
+                  "id": "mk-k1-1",
+                  "label": "盾：货架自然流拉 ROI 至 4–6",
+                  "scent": "单台净赚+¥164",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E4"
+                },
+                {
+                  "id": "mk-k1-2",
+                  "label": "盾：Gate 1 30天 ≤¥8千先验流量",
+                  "scent": "不达标即停",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E6"
+                }
+              ]
+            },
+            {
+              "id": "mk-k2",
+              "label": "刀 2：常插电云端语音黑洞",
+              "scent": "年耗¥657/台",
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "children": [
+                {
+                  "id": "mk-k2-1",
+                  "label": "盾：端侧离线盾拦 70% 交互",
+                  "scent": "80–120金句",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E4"
+                },
+                {
+                  "id": "mk-k2-2",
+                  "label": "盾：500分钟封顶 ¥18 + 换壳赠300分",
+                  "scent": "成本锁死",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E4"
+                }
+              ]
+            },
+            {
+              "id": "mk-k3",
+              "label": "刀 3：重开模与抖店 15 天预售",
+              "scent": "4神模¥18万",
+              "tier": "assumption_red",
+              "polarity": "-",
+              "children": [
+                {
+                  "id": "mk-k3-1",
+                  "label": "盾：共享素体模压至 ¥5.5万",
+                  "scent": "成本待合同核",
+                  "tier": "assumption_red",
+                  "polarity": "⚡",
+                  "anchor_id": "MKT-E3"
+                },
+                {
+                  "id": "mk-k3-2",
+                  "label": "盾：走摩点众筹 550 套盈亏平衡",
+                  "scent": "1000套赚10.9万",
+                  "tier": "assumption_red",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E7"
+                }
+              ]
+            },
+            {
+              "id": "mk-k4",
+              "label": "刀 4：车载起火与宗教/儿童红线",
+              "scent": "一票否决",
+              "tier": "external_amber",
+              "polarity": "-",
+              "children": [
+                {
+                  "id": "mk-k4-1",
+                  "label": "盾：无锂电超容 + 14+ 成人摆件",
+                  "scent": "避儿童3C",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E5"
+                },
+                {
+                  "id": "mk-k4-2",
+                  "label": "盾：剔除观音/严禁算命 + 借道备案",
+                  "scent": "合规定生死",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "MKT-E5"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "director_walkthrough": {
+    "title": "AI 潮玩竞品局势 · 4 幕音画聚光灯路演",
+    "presenter_name": "商业战略总监 · 林锐",
+    "presenter_role": "联合红队财务风控官拆解竞品死穴",
+    "beats": [
+      {
+        "id": "mkt-bt1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "红海残酷真相",
+        "slide_headline": "七成毛利八成亏，先验流量再开模",
+        "focal_kpi": "35% 退货",
+        "focal_caption": "买量 ROI 2.0 单台实亏 -¥40",
+        "executive_note": "别被 342 亿大盘和 70% 纸面毛利骗了：纯对话 AI 玩具电商退货率高达 35%，一旦靠付费投流获客，卖一台 399 主机实亏 40 元，必须先用零投流自然流验真。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-verdict-box",
+        "turn_ids": [
+          "mkt-t1",
+          "mkt-t2"
+        ],
+        "anchor_id": "MKT-E4"
+      },
+      {
+        "id": "mkt-bt2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "吃透标杆楔子",
+        "slide_headline": "抄换壳暴利架构，打车载算力死穴",
+        "focal_kpi": "88% 换壳毛利",
+        "focal_caption": "Eiliko 抖音仅 1,029 件留出本土空当",
+        "executive_note": "看右屏象限右上角：我们抄走 Eiliko「砍舵机 + 88% 暴利换壳」的印钞结构，同时用中式财神送礼与端侧离线盾打穿它国内水土不服、不能上车与怕聊穿算力的死穴。",
+        "target_view": "canvas",
+        "spotlight_target": "#comp-quad-card",
+        "turn_ids": [
+          "mkt-t3",
+          "mkt-t4",
+          "mkt-t5"
+        ],
+        "anchor_id": "MKT-E1"
+      },
+      {
+        "id": "mkt-bt3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "安全合规排雷",
+        "slide_headline": "无锂电耐85°C，14+避儿童红线",
+        "focal_kpi": "0 锂电隐患",
+        "focal_caption": "超级电容 + 禁观音算命 + 摩点规避罚款",
+        "executive_note": "夏天车内暴晒 85°C 放锂电池就是定时炸弹，主力版必须改用直插供电加车规超级电容；同时剔除观音、严禁算命，写死 14+ 成人摆件绕开儿童 3C 强检。",
+        "target_view": "canvas",
+        "spotlight_target": "#comp-diff-card",
+        "turn_ids": [
+          "mkt-t6",
+          "mkt-t7",
+          "mkt-t8"
+        ],
+        "anchor_id": "MKT-E5"
+      },
+      {
+        "id": "mkt-bt4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "30天拍板铁尺",
+        "slide_headline": "八千元30天赛马，550套众筹保本",
+        "focal_kpi": "≤¥8,000",
+        "focal_caption": "2条10万+ / 500群粉 / 2厂底价缺一即停",
+        "executive_note": "立项铁尺只有一条：先批 8 千元做 30 天内容赛马，零投流跑出 2 条 10 万+ 播放、500 预约群粉并拿到 2 家深圳厂书面底价才上摩点众筹，差一项立刻停损。",
+        "target_view": "l0",
+        "spotlight_target": "#l0-actions-card",
+        "turn_ids": [
+          "mkt-t9",
+          "mkt-t10"
+        ],
+        "anchor_id": "MKT-E6"
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "mkt-obj-1",
+        "title": "行业 35% 高退货率 × 付费买量会瞬间把 70% 纸面毛利打成亏损",
+        "severity": "critical",
+        "detail": "¥399 主机在 35% 退货率与投流ROI 2.0 买量下，广告 100% 沉没叠加 ¥25 退件折损，单台实亏 -¥40；若自然流未跑通就强行买量，卖得越多亏得越快。",
+        "mitigation": "铁律执行 Gate 1 30 天内容赛马，零投流跑出 ≥2 条 10 万+ 播放与 ≥10% 求购率，并主打开业/提车送礼把退货率锁在 ≤12%。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "mkt-obj-2",
+        "title": "桌面/车载常插电失去 Eiliko 续航止损阀，易被高频聊穿云端算力账",
+        "severity": "critical",
+        "detail": "Eiliko 靠 400mAh 电池 2.5 小时续航天然限制了语音消耗；常通电按 ¥1.8/小时算，重度用户每天聊 1 小时年成本高达 ¥657。",
+        "mitigation": "部署端侧离线盾：80–120 条离线金句拦 70% 交互、主机限额 500 分钟封顶 ¥18、复购 ¥99 换壳赠 300 分钟语聊额度。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "mkt-obj-3",
+        "title": "车载 85°C 锂电自燃与宗教/儿童3C合规踩线是一票否决致命雷",
+        "severity": "critical",
+        "detail": "夏季暴晒中控台达 70–85°C，普通锂电有起火索赔风险；涉及观音、算命或儿童玩具类目会直接触发封号、商标驳回与儿童3C强检。",
+        "mitigation": "主力版彻底无锂电改车规超级电容；剔除观音严禁算命，包装写死 14+ 成人桌面/车载摆件；Gate 2 同步走省级 AI 登记。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "mkt-obj-4",
+        "title": "Eiliko 全球流水与 BOM 属行业反推，且 550 套打平高度依赖供应链底价",
+        "severity": "high",
+        "detail": "Eiliko 全球 1,200–2,500 万流水非审计财报；摩点 5-3-2 放款下若众筹停在 300 套硬开模具将实亏 -¥5.63 万。",
+        "mitigation": "众筹不足 300 套果断流标原路退款或切硅胶复模，且 Gate 1 必须拿到 ≥2 家深圳厂书面底价报价。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      }
+    ],
+    "slop_cut_words": 11900,
+    "slop_cut_notes": [
+      "砍掉赛道背景综述与 5 大竞品长段叙事介绍，提炼为 2×2 生态位张力象限与 Diff-Only 决胜表（约 4,600 字）",
+      "压缩 6 大内容爆点与 Week 1–4 逐日执行细节，保留 Gate 1 三项硬指标与生死红线（约 4,100 字）",
+      "折叠重复的 SKU 拆表与文字复述，收敛为 4 把杀猪刀拆雷树（约 3,200 字）"
+    ],
+    "claims": [
+      {
+        "id": "mkt-c1",
+        "tier": "firsthand_green",
+        "statement": "2026-12-17 实时抓包核实：Eiliko 抖音单链接（ID 3818677578689020374）定价 ¥399–¥768，实测销量 1,029 件；Kickstarter 筹 4,707 人 / $602,335（约 ¥433.7 万），均单 $127.97（¥921）。",
+        "anchor_id": "MKT-E1",
+        "challenge": "海外高均单证明换壳复购极强，但国内抖音单链仅千件量级，切勿直接照搬海外热销预期。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "mkt-c2",
+        "tier": "external_amber",
+        "statement": "2025 年中国 AI 玩具市场约 ¥290 亿、2026 年增至 ¥342 亿；Fuzozo 近 40 万台、BubblePal 破 ¥1 亿，摩点「五爷财神庙」筹 ¥40 万+（8000%+）。",
+        "anchor_id": "MKT-E2",
+        "challenge": "静态财神卖得好不自动等于带屏 AI 版低退货，必须靠实机交互视频检验真实买单意愿。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "mkt-c3",
+        "tier": "external_amber",
+        "statement": "纯对话 AI 玩具电商退货率普遍达 30%–40%；抖音普通预售上限 15 天装不下 45–60 天开模周期，摩点众筹抽佣 6% 并按 5-3-2 分期放款。",
+        "anchor_id": "MKT-E6",
+        "challenge": "结项首笔只到手一半资金，必须预留桥接现金并在详情页多留 25 天交期缓冲。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "mkt-c4",
+        "tier": "external_amber",
+        "statement": "网信办严查 AI 玩具「一登记、一备案、一公示」；夏季车内暴晒达 70–85°C，消费级锂电 >60°C 有热失控起火风险，须用超级电容并标注 14+ 避儿童3C。",
+        "anchor_id": "MKT-E5",
+        "challenge": "必须在 Gate 2 启动众筹时即借成熟方案商同步申报备案。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "mkt-c5",
+        "tier": "firsthand_green",
+        "statement": "盈亏数学实证：¥399 主机在 35% 退货率 + 投流ROI 2.0 下单台实亏 -¥40；压至 10% 退货率 + 自然流 ROI 6.0 则单台净赚 +¥164。",
+        "anchor_id": "MKT-E4",
+        "challenge": "一旦退货率反弹到 25%，盈利门槛对自然流的依赖会陡增。",
+        "roles": [
+          "owner",
+          "ops"
+        ]
+      },
+      {
+        "id": "mkt-c6",
+        "tier": "assumption_red",
+        "statement": "报告中 Eiliko 全球保守总流水 ¥1,200 万–¥2,500 万与 BOM ¥80 均系基于公开锚点的行业反推，非审计财报。",
+        "anchor_id": "MKT-E1",
+        "challenge": "仅作商业模式参考，实际财务底线必须以深圳 ODM 书面报价为准。",
+        "roles": [
+          "owner"
+        ]
+      },
+      {
+        "id": "mkt-c7",
+        "tier": "assumption_red",
+        "statement": "预设共享素体模将模具压至 ¥5–6.5 万及众筹 550 套打平，均建立在供应链底价与 10% 退货率前提下，尚未签大货合同验证。",
+        "anchor_id": "MKT-E7",
+        "challenge": "须结合《≤5万合伙人资金测算》中的双神钢模与硅胶复模双退路交叉核定。",
+        "roles": [
+          "owner"
+        ]
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "MKT-E1",
+      "title": "Eiliko 全渠道公开销售与抖音实时抓包数据",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_01.md",
+      "location": "第 2.1–2.2 节 L64–L92",
+      "excerpt": "Kickstarter 众筹 4,707 名支持者、$602,335（约 ¥433.7 万），均单高达 $127.97（¥921）；台湾啧啧 2,205 名支持者；国内抖音商城单链接实时抓包元数据（ID 3818677578689020374）¥399–¥768、销量 1,029 件；SpinKit 换装壳成本 ¥15–¥22、售 ¥117–¥215、毛利率 85%–90%。",
+      "note": "证实 Eiliko 核心盈利靠无舵机高毛利主机 + 换装盲盒壳复购 + 海外众筹现款。"
+    },
+    {
+      "id": "MKT-E2",
+      "title": "AI 潮玩 342 亿大盘与国潮财神价格带实证",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_02.md",
+      "location": "核心摘要 & 第 1.1 节 L21–L41",
+      "excerpt": "中国 AI 玩具市场规模从 2025 年约 ¥290 亿增长至 2026 年约 ¥342 亿；Fuzozo 芙崽累计近 40 万台、BubblePal 破 ¥1 亿；问童子 ¥200–¥400 春节财神断货月销破万；摩点「五爷财神庙」筹 ¥40 万+（800 人，达成率 8000%+）。",
+      "note": "支撑 ¥299–¥499 价格带与中式民俗祈福送礼的强市场需求假设。"
+    },
+    {
+      "id": "MKT-E3",
+      "title": "共享素体降模与无锂电超级电容安全架构",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_03.md",
+      "location": "第 3.2 节 L115–L129",
+      "excerpt": "放弃 4 神独立钢模（¥15–¥20 万），改用 1 套共享素体模 + 磁吸冠冕/法器分件模压至 ¥5.5 万；夏季密闭汽车中控台达 70°C–85°C，取消普通三元锂电池，采用 Type-C 直插 + 车规级耐高温超级电容（-40°C~85°C 不燃不爆）。",
+      "note": "解决预算约束与车载高温自燃 P0 安全红线。"
+    },
+    {
+      "id": "MKT-E4",
+      "title": "退货率×投流 ROI 盈亏矩阵与云端 AI 三层防亏盾",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_04.md",
+      "location": "第 1.2 节 L43–L60 & 第 3.3 节 L131–L136",
+      "excerpt": "35% 行业均值退货率叠加 ROI=2.0 买量单台实亏 -¥40；10% 退货率 + ROI=6.0 自然流单台净赚 +¥164。常插电按 ¥1.8/小时每天聊 1 小时年云成本达 ¥657，故部署端侧 80–120 条离线金句（拦 70%）+ 500 分钟灵气值（封顶 ¥18）+ 复购 ¥99 换壳赠 300 分钟。",
+      "note": "避免高退货买量亏损与常通电聊穿毛利的核心机制。"
+    },
+    {
+      "id": "MKT-E5",
+      "title": "五大生死风险与 14+ 成人定位合规避坑",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_05.md",
+      "location": "第六章 L211–L222",
+      "excerpt": "剔除佛教高危角色观音、严禁算命占卜；网信办严查 AI 玩具一登记、一备案、一公示；包装务必明确标注「14 岁及以上适用 · 成人潮玩桌面/车载电子摆件」，避开儿童玩具 3C 强制检测与未成年人语音强监管。",
+      "note": "确立宗教、迷信、AI 备案与 14+ 成人定位四条不可碰红线。"
+    },
+    {
+      "id": "MKT-E6",
+      "title": "抖音 15 天预售陷阱、摩点 5-3-2 放款与 Gate 1 止损尺",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_06.md",
+      "location": "第 5.3 节 L183–L196 & 第七章 L245–L251",
+      "excerpt": "抖音小店普通预售受限于 15 天内，无法覆盖 45–60 天开模；摩点众筹费率 6% 且按 5-3-2 分期放款。Gate 1（30 天 ≤¥8,000）须同时满足：≥2 条自然播放 10 万+、求购占比 ≥10% 且零投流沉淀 ≥500 预约群粉、≥2 家深圳厂书面确认底价。",
+      "note": "锁定零库存风险的渠道选择与 Day 30 Go/No-Go 铁尺。"
+    },
+    {
+      "id": "MKT-E7",
+      "title": "首波众筹 300/550/1,000 套盈亏生死线测算",
+      "file": "corpus/03_desktop_ai_companion/evidence_ref_07.md",
+      "location": "第 5.3 节情景表 L198–L206",
+      "excerpt": "含约 ¥12.3 万固定模具/NRE/认证成本：300 套实亏 -¥5.63 万须流标或切复模；550 套（GMV ¥20.9 万）为盈亏平衡生死线；1,000 套（GMV ¥39.0 万）首战净赚 +¥10.86 万；2,000 套净赚 +¥37.78 万。",
+      "note": "量化首战量产的真实门槛与爆发弹性。"
+    }
+  ],
+  "audio_brief": {
+    "title": "AI潮玩70%毛利为何80%亏钱？3分钟竞品死穴激辩",
+    "target_duration_sec": 180,
+    "speakers": [
+      {
+        "id": "advisor",
+        "name": "商业战略总监",
+        "role": "竞品生态位拆解、标杆密码与三道闸门策略",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      {
+        "id": "red_team",
+        "name": "红队财务风控官",
+        "role": "揭穿纸面高毛利陷阱与致命合规雷区",
+        "voice": "zh-CN-YunjianNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "mkt-ch1",
+        "title": "15秒定调",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "mkt-ch2",
+        "title": "吃透Eiliko死穴",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "mkt-ch3",
+        "title": "三大生死暗雷",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "mkt-ch4",
+        "title": "30天拍板铁尺",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "mkt-t1",
+        "speaker": "advisor",
+        "chapter_id": "mkt-ch1",
+        "text": "直接亮明商业定论：国潮桌宠人工智能潮玩有条件立项。二零二六年中国人工智能玩具盘子涨到三百四十二亿，但七成纸面高毛利背后八成团队在亏钱，我们只拿八千元和三十天先用自然流验真。",
+        "anchor_id": "MKT-E2"
+      },
+      {
+        "id": "mkt-t2",
+        "speaker": "red_team",
+        "chapter_id": "mkt-ch1",
+        "text": "慢着！既然八成团队都在亏，凭什么你们不会成为分母？先把最残酷的账算清楚：现在纯对话人工智能玩具在电商退货率高达百分之三十五，靠付费投流卖三百九十九的主机，卖一台实亏四十块！",
+        "anchor_id": "MKT-E4"
+      },
+      {
+        "id": "mkt-t3",
+        "speaker": "advisor",
+        "chapter_id": "mkt-ch2",
+        "text": "看象限图里我们扒透的标杆艾利科。它在海外众筹四百三十多万，赚钱根本不是靠对话多聪明，而是三招：砍掉昂贵舵机保八成硬件毛利、靠八成八毛利的换装盲盒壳拉高复购、再拿零退货众筹现款开模。",
+        "anchor_id": "MKT-E1"
+      },
+      {
+        "id": "mkt-t4",
+        "speaker": "red_team",
+        "chapter_id": "mkt-ch2",
+        "text": "但国内抖音商城艾利科单链接才卖了一千零二十九件！而且它靠小电池两小时半续航，天然卡死了用户别聊太久。你们主打桌面和车载常插电，重度用户每天聊一小时，一年云端语音账单六百五十七元，直接把三百九十九主机聊成负资产！",
+        "anchor_id": "MKT-E4"
+      },
+      {
+        "id": "mkt-t5",
+        "speaker": "advisor",
+        "chapter_id": "mkt-ch2",
+        "text": "所以我们上了云端三层防亏盾：端侧闪存预置一百条离线金句，零成本拦掉七成高频互动；主机限额五百分钟，成本死锁在十八元内；以后玩家复购九十九元盲盒换壳再送三百分钟，把算力焦虑直接变成复购印钞机。",
+        "anchor_id": "MKT-E4"
+      },
+      {
+        "id": "mkt-t6",
+        "speaker": "red_team",
+        "chapter_id": "mkt-ch3",
+        "text": "那安全与合规两颗核弹怎么排？夏天汽车中控台暴晒七八十度，普通锂电池敢上车就是一颗定时炸弹；还有宗教、算命、儿童玩具三C认证，踩中任何一条直接封号赔穿。",
+        "anchor_id": "MKT-E5"
+      },
+      {
+        "id": "mkt-t7",
+        "speaker": "advisor",
+        "chapter_id": "mkt-ch3",
+        "text": "全部硬隔离：主力桌面车载版彻底取消锂电池，改用直插供电加车规耐高温超级电容，八十五度暴晒绝不自燃；角色砍掉观音、严禁算命，包装写死十四岁以上成人情绪解压摆件，绕开儿童三C与未成年人语音强监管。",
+        "anchor_id": "MKT-E3"
+      },
+      {
+        "id": "mkt-t8",
+        "speaker": "red_team",
+        "chapter_id": "mkt-ch3",
+        "text": "别忘了渠道和模具账。抖音预售最多十五天，根本装不下六十天开模期；四位国潮桌宠要是各开独立钢模，光模具就十八万直接爆仓；而且摩点众筹是五三二分期放款，卖不够三百套硬开模照样亏五万六！",
+        "anchor_id": "MKT-E7"
+      },
+      {
+        "id": "mkt-t9",
+        "speaker": "advisor",
+        "chapter_id": "mkt-ch4",
+        "text": "所以必须走共享素体加磁吸配件把模具压到五六万，首发只走摩点众筹承接交付周期，五百五十套盈亏平衡、破一千套首战净赚近十一万；卖不够三百套直接流标原路退款，零违约风险。",
+        "anchor_id": "MKT-E7"
+      },
+      {
+        "id": "mkt-t10",
+        "speaker": "red_team",
+        "chapter_id": "mkt-ch4",
+        "text": "记住三十天生死铁尺：必须零投流跑出两条十万加播放、评论求购占一成、沉淀五百预约粉并拿到两家深圳厂书面底价，差一项就停在八千元内止损。",
+        "anchor_id": "MKT-E6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1028 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "跨境电商 0→1 全景认知与实操避坑决策简报",
+    "subtitle": "国内锚跨洋四道高墙 × $100 订单剥皮瀑布与三流泳道 × 六大门派基因罗盘｜13,001 字实战手册 v1.4 压缩版",
+    "kind": "knowledge",
+    "archetype": "domain_onboarding",
+    "schema_hook": "就像把淘宝店搬去纽约摆摊：拿货价翻5倍卖才够交跨洋运费、关税和退货销毁费。",
+    "source_words": 13001,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "novice",
+        "label": "0→1 跨界创业者",
+        "focus": "用国内电商常识 5 分钟穿透跨洋四道墙、$100 单笔真账本与六大入局门派匹配度"
+      },
+      {
+        "id": "operator",
+        "label": "实操算账与风控视角",
+        "focus": "紧盯 ACOS/ROAS 盈亏平衡线、美欧关税新政、合规收结汇链路与五大灰产封店死穴"
+      }
+    ],
+    "source_files": [
+      "corpus/01_crossborder_ecommerce/source_doc_01.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "FBA",
+      "aliases": [
+        "FBT",
+        "官方仓"
+      ],
+      "plain_explain": "亚马逊（FBA）或 TikTok（FBT）的官方仓储配送：卖家提前海运备货进官方海外仓，出单后官方 2 天极速送达并给流量加权。",
+      "why_it_matters": "转化率最高但重资金压货，一旦选错品滞销，高昂月度仓储费与清货折损会迅速吞噬本金。"
+    },
+    {
+      "term": "TRO",
+      "aliases": [
+        "临时限制令",
+        "钓鱼律所"
+      ],
+      "plain_explain": "美国法院针对商标、版权或外观专利侵权签发的紧急冻结令，欧美律所专门批量取证钓鱼起诉。",
+      "why_it_matters": "哪怕商品标题误用一个被注册成商标的普通英文词，整个店铺余额也会瞬间被冻死，和解金动辄数千至数万美元。"
+    },
+    {
+      "term": "ROAS",
+      "aliases": [
+        "CPA"
+      ],
+      "plain_explain": "ROAS 是每花 1 美元广告费换回几美元营收；CPA 是获取一笔成交订单所烧掉的广告费（欧美独立站常达 $18–$35+）。",
+      "why_it_matters": "独立站与社交兴趣电商的生命线，ROAS 通常需 ≥2.5–3.0 才能覆盖货本与跨洋履约保本。"
+    },
+    {
+      "term": "ACOS",
+      "aliases": [
+        "TACOS",
+        "PPC"
+      ],
+      "plain_explain": "PPC 是站内按点击付费广告；ACOS = 广告费÷广告销售额，TACOS = 广告费÷全店总销售额（衡量广告是否撬动了免费自然流）。",
+      "why_it_matters": "亚马逊标准件健康 TACOS 约 15%，一旦飙到 25% 叠加退货就会把账面毛利直接打成亏损。"
+    },
+    {
+      "term": "全托管",
+      "aliases": [
+        "半托管"
+      ],
+      "plain_explain": "全托管由工厂供货至国内仓、平台包定价与流量；半托管需卖家提前备货海外本土仓发尾程，但平台依然握有绝对核价权。",
+      "why_it_matters": "无源头工厂底价的纯贸易商进去极易沦为微利苦力，半托管 48 小时无物流轨迹还会被重罚几十元/单。"
+    },
+    {
+      "term": "头程",
+      "aliases": [
+        "尾程",
+        "美森快船",
+        "3PL"
+      ],
+      "plain_explain": "头程指货从中国运到目的国仓库（如 18–25 天达的美森快船）；3PL 是第三方海外仓；尾程指从海外仓用 USPS/UPS 派送到买家门口。",
+      "why_it_matters": "跨洋尾程单票动辄 $4–$15+，直接决定了跨境定价必须达到国内采购价的 4–6 倍。"
+    },
+    {
+      "term": "万里汇",
+      "aliases": [
+        "合规结汇",
+        "连连国际",
+        "空中云汇"
+      ],
+      "plain_explain": "持牌跨境第三方收款机构，为国内卖家开立海外本地虚拟银行子账户收美元，再凭真实订单流水合法结汇成人民币回国。",
+      "why_it_matters": "费率仅 0.2%–0.5% 且不占个人 5 万美元额度；严禁走地下钱庄私卡换汇，极易撞涉诈黑钱遭公安司法冻卡。"
+    },
+    {
+      "term": "Chargeback",
+      "aliases": [
+        "信用卡拒付",
+        "拒付",
+        "滚动保证金"
+      ],
+      "plain_explain": "海外买家直接找发卡银行强制撤回刷卡款，银行不仅划走货款还罚商家 $15–$25/笔；滚动保证金指支付通道强押 10%–30% 流水达 90–180 天。",
+      "why_it_matters": "独立站拒付率一旦突破 0.75%–1%，Stripe/PayPal 会立即封号冻款半年，直接抽干现金流。"
+    },
+    {
+      "term": "T86",
+      "aliases": [
+        "小额免税",
+        "Section 321"
+      ],
+      "plain_explain": "原美国 $800 以下直邮小包免征进口关税并快速清关的政策，已于 2025–2026 年被美国彻底永久废除。",
+      "why_it_matters": "连同欧盟 2026.7.1 取消 €150 免税改征 €3/项固定关税，彻底终结了中国廉价直邮小包逃税铺货时代。"
+    },
+    {
+      "term": "DDP",
+      "aliases": [
+        "双清包税",
+        "DDU"
+      ],
+      "plain_explain": "DDP（完税后交货）指卖家/货代包办运费、清关与进口关税送货上门；DDU 则让海外买家收货时自己去海关补税。",
+      "why_it_matters": "B2C 零售若误走 DDU 会引发海外买家大面积拒收与差评退款，头程补货必须确认合规 DDP 口径。"
+    },
+    {
+      "term": "POD",
+      "aliases": [
+        "按需打印",
+        "Dropshipping"
+      ],
+      "plain_explain": "Dropshipping 是一件代发；POD 指买家下单后才由欧美本地印厂把设计图印在马克杯或墙画上本地寄出，0 囤货、0 跨国关税。",
+      "why_it_matters": "5 万以内极轻资产试水独立站实物微品牌的少数窄门，但须避开高退货尺码服装并严控冷启广告 CPA。"
+    },
+    {
+      "term": "MoR",
+      "aliases": [
+        "名义商户",
+        "EPR",
+        "GPSR"
+      ],
+      "plain_explain": "MoR（如 Gumroad/Paddle）代你作为名义商户自动代缴全球税费；EPR 与 GPSR 是欧盟强制的环保回收税与欧盟产品安全负责人法规。",
+      "why_it_matters": "数字商品与软件借 MoR 可零成本搞定全球税务合规，而做欧洲实物则必须承担高昂的 VAT+EPR+GPSR 硬门槛。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "跨境电商=国内电商+四道跨国高墙；免税直邮已死，新手须先用0元7天沙盘算透单品净利再选门派。",
+    "delta": "2026美废T86、欧征€3固定税终结小包红利；国内2倍定价出海必亏，售价须达采购价4–6倍且严防TRO冻款。",
+    "actions": [
+      {
+        "id": "cb-on-1",
+        "text": "先跑 0 元 7 天体感沙盘：切美国邮编 10001 拆 3 款商品净利、问 2 家美森 DDP 货代报价、开免费 Shopify Partner 测试店。",
+        "urgency": "high",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      },
+      {
+        "id": "cb-on-2",
+        "text": "严守新手选品五不碰：避开带电带磁、液体粉末、儿童玩具、食品接触与超重件，只看采购价 ≤ 售价 1/5 且 <500g 细分类目。",
+        "urgency": "high",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      },
+      {
+        "id": "cb-on-3",
+        "text": "锁死合规底线：上架前必查美欧商标与外观专利防 TRO，拒买本土资料店与跑水单，回款只走万里汇等持牌通道结汇。",
+        "urgency": "medium",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "novice": {
+        "verdict": "你已懂国内电商60%底座，出海只需补齐物流、关税、外汇、版权四道墙，千万别花几千买无货源割韭菜课。",
+        "delta": "除了亲自压货卖实物，给海外商家做 AI/微 SaaS 卖水人（0物流0关税）同样是极高现金质量的跨境正道。",
+        "focus_tip": "先点开「四道高墙破冰桥」与「$100 订单瀑布条」，再在下方门派罗盘勾选你的本金与技能筛出命定打法。"
+      },
+      "operator": {
+        "verdict": "警惕“账面赚钱、兜里没钱”的海上库存陷阱：单品净利必须扣清15%佣金、15%+广告、尾程、退货销毁与汇损。",
+        "delta": "大陆主体开 Shopify 无原生支付会被加收 0.6%–2% 通道费；独立站拒付率超 1% 即封通道冻款 90–180 天。",
+        "focus_tip": "重点核对三流泳道卡点与五大灰产爆雷清单，每天紧盯单 SKU 真实净利与现金周转周期（CCC）。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "known_unknown_bridge": {
+      "title": "已知锚未知破冰桥：比国内淘宝/抖音到底多出哪 4 道硬墙？",
+      "description": "选品、上架、投流与国内电商 60% 同构；新手真正亏钱全栽在下面 4 道跨国物理与制度高墙上。",
+      "bridges": [
+        {
+          "id": "br-tax",
+          "known_exp": "国内一套营业执照 + 增值税发票通吃全国，无跨省关税与安规强检。",
+          "new_wall": "2026 美永久废除 $800 小额免税 T86，欧 7.1 起征 €3/项固定关税 + VAT/EPR/GPSR，小包逃税终结。",
+          "wall_tag": "海关与税务清关墙",
+          "unlock_play": "告别廉价直邮铺货，主力转海运大柜正式报关 DDP + 海外仓摊薄清关费，销美欧必查 FCC/CPC/CE 认证。",
+          "anchor_id": "CBO-E1"
+        },
+        {
+          "id": "br-log",
+          "known_exp": "义乌发全国快递 2–3 元、三天必达，买家退货有几毛钱运费险兜底。",
+          "new_wall": "跨洋头程海运压款 25–45 天，海外尾程快递单票 $4–$15+，且 $25 商品退回中国运费超 $30 只能本地销毁。",
+          "wall_tag": "跨洋头尾程物流墙",
+          "unlock_play": "重构定价倍率：跨境零售价须 ≥ 国内采购价 4–6 倍，选 <500g 无尺码轻小件，退货走本地弃置或换标二销。",
+          "anchor_id": "CBO-E2"
+        },
+        {
+          "id": "br-fx",
+          "known_exp": "买家支付宝/微信秒到账，人民币直接进国内对公户或银行卡，无拒付罚款。",
+          "new_wall": "外币刷卡扣 ~2.9%+$0.30、平台压账 7–30 天，遇信用卡 Chargeback 拒付每笔倒罚 $15–$25，超 1% 封号冻款半年。",
+          "wall_tag": "外汇收结汇合规墙",
+          "unlock_play": "独立站优先用香港/美主体开 Shopify Payments，平台回款绑万里汇/连连/空中云汇（0.2%–0.5%）凭订单合规结汇。",
+          "anchor_id": "CBO-E4"
+        },
+        {
+          "id": "br-tro",
+          "known_exp": "国内平台抄公版详情图、蹭热词最多下架扣分，一张身份证或手机卡随手起新店。",
+          "new_wall": "欧美 TRO 钓鱼律所搜集商标/外观侵权直接向法院申请冻死全店资金；平台防关联算法严抓 IP 与指纹连坐封店。",
+          "wall_tag": "海外知识产权 TRO 墙",
+          "unlock_play": "上架前必查 USPTO/EUIPO 商标与外观专利、自拍/AI 重制本土化素材，用紫鸟/AdsPower 指纹浏览器+纯净静态 IP 隔离。",
+          "anchor_id": "CBO-E3"
+        }
+      ]
+    },
+    "unit_anatomy": {
+      "title": "微观单笔订单三流解剖仪：美国买家花 $100 买你一件商品，钱被谁分走了？",
+      "unit_label": "美国买家支付 $100 的标准跨境零售订单（参照亚马逊 FBA / 独立站实战均值折算）",
+      "unit_total": 100,
+      "currency_symbol": "$",
+      "slices": [
+        {
+          "id": "sl-bom",
+          "label": "采购与贴标货本",
+          "share_pct": 16,
+          "amount": 16,
+          "kind": "cost",
+          "hidden_rule": "含 1688 出厂价、FNSKU 单品条码、Made in China 产地标与防摔包装（漏贴产地标海关直接扣货）。",
+          "anchor_id": "CBO-E2"
+        },
+        {
+          "id": "sl-ship",
+          "label": "头程关税+尾程仓配",
+          "share_pct": 24,
+          "amount": 24,
+          "kind": "tax",
+          "hidden_rule": "头程海运 DDP 正式报关关税约占 8%，美国本土 FBA/USPS 尾程派送与月度仓储吃掉 16%（大件超重会翻倍）。",
+          "anchor_id": "CBO-E2"
+        },
+        {
+          "id": "sl-comm",
+          "label": "平台佣金/收单通道",
+          "share_pct": 15,
+          "amount": 15,
+          "kind": "fee",
+          "hidden_rule": "亚马逊多数类目刚性抽佣 15%；独立站虽无大平台佣金，但刷卡通道+插件+大陆主体附加费亦占 5%–8%。",
+          "anchor_id": "CBO-E2"
+        },
+        {
+          "id": "sl-ads",
+          "label": "广告投流(ACOS/ROAS)",
+          "share_pct": 20,
+          "amount": 20,
+          "kind": "fee",
+          "hidden_rule": "健康站内 TACOS 约 15%，但新品冷启或独立站 Meta 投流常占 20%–35%，广告一失控立刻把净利吃穿。",
+          "anchor_id": "CBO-E2"
+        },
+        {
+          "id": "sl-risk",
+          "label": "退货与汇损",
+          "share_pct": 9,
+          "amount": 9,
+          "kind": "risk",
+          "hidden_rule": "欧美 30 天无理由退货（6%–12% 折损常无法二销）+ Chargeback 拒付预提 + 跨境收款结汇费（0.3%–1.2%）。",
+          "anchor_id": "CBO-E4"
+        },
+        {
+          "id": "sl-net",
+          "label": "真实落袋税前净利",
+          "share_pct": 16,
+          "amount": 16,
+          "kind": "profit",
+          "hidden_rule": "看似毛利 84%，层层剥皮后健康稳态净利约 10%–20%；且这笔钱往往还要继续压进下一批海上补货柜里！",
+          "anchor_id": "CBO-E2"
+        }
+      ],
+      "flows": [
+        {
+          "id": "fl-goods",
+          "lane": "商品流",
+          "label": "中国产业带 → 海外买家门前",
+          "steps": [
+            "1688工厂质检贴标",
+            "美森快船头程报关",
+            "目的国清关完税(DDP)",
+            "海外仓(FBA/3PL)",
+            "USPS/UPS 2–5天派送"
+          ],
+          "choke_point": "断货丢排名权重 vs 备货过多滞销仓储费爆仓；跨国退货回不来只能本地弃置或换标",
+          "anchor_id": "CBO-E3"
+        },
+        {
+          "id": "fl-info",
+          "lane": "信息流",
+          "label": "防关联基建 → 流量转化与履约回传",
+          "steps": [
+            "紫鸟/纯净IP防关联",
+            "USPTO防TRO排查",
+            "Listing SEO/短视频钩子",
+            "PPC/ROAS投流",
+            "ERP 48h内回传真实轨迹"
+          ],
+          "choke_point": "一机多店关联连坐封号；半托管/平台 48 小时无上网扫描轨迹直接按单重罚",
+          "anchor_id": "CBO-E3"
+        },
+        {
+          "id": "fl-money",
+          "lane": "资金流",
+          "label": "海外刷卡 → 压账 → 合规结汇回国",
+          "steps": [
+            "买家Visa/PayPal付美元",
+            "平台/网关压账7–30天",
+            "万里汇/空中云汇虚拟美户",
+            "凭真实订单合规结汇RMB"
+          ],
+          "choke_point": "拒付率 >1% 触发支付封号与 90–180 天滚动保证金冻结；私卡地下换汇涉冻卡红线",
+          "anchor_id": "CBO-E4"
+        }
+      ]
+    },
+    "sect_compass": {
+      "title": "主流门派基因匹配罗盘：6 大出海门派，哪一派适合你的底牌？",
+      "description": "点击勾选你的真实禀赋与风险约束，罗盘实时点亮命定门派并灰掉高危炮灰赛道。",
+      "traits": [
+        {
+          "id": "light_5w",
+          "label": "≤5万轻本金起步"
+        },
+        {
+          "id": "ai_soft",
+          "label": "懂 AI / 软件自动化工具"
+        },
+        {
+          "id": "zero_stock",
+          "label": "零囤货风险偏好"
+        }
+      ],
+      "sects": [
+        {
+          "id": "sect-saas",
+          "name": "跨境 AI / 微 SaaS 卖水人",
+          "fit_traits": [
+            "light_5w",
+            "ai_soft",
+            "zero_stock"
+          ],
+          "trap_traits": [],
+          "capital_need": "极轻（≤5 万元，首月 ≤¥8,000 验证）",
+          "core_play": "给海外 Shopify/TikTok 商家卖痛点插件或防骗样工具，收美元月费 MRR，0 物流、0 关税、0 实物退货，净利率可达 80%+。",
+          "fatal_trap": "切忌赚国内卖家 RMB（免费内卷+1元拼号），也别做无跨店数据壁垒的纯套壳 UI 插件。",
+          "anchor_id": "CBO-E5"
+        },
+        {
+          "id": "sect-pod",
+          "name": "无货源一件代发 / 本地 POD 定制",
+          "fit_traits": [
+            "light_5w",
+            "zero_stock"
+          ],
+          "trap_traits": [],
+          "capital_need": "极轻（1 万–5 万元）",
+          "core_play": "出单后由欧美本地 POD 印厂（Printify/Gelato）按需印制马克杯/墙画本地发货，绕开跨国运费与关税。",
+          "fatal_trap": "严禁碰赛盈/公共海外仓同质化大件代发（净利仅 5% 且一单退货吃十单利润，直邮慢易遭拒付冻款）。",
+          "anchor_id": "CBO-E5"
+        },
+        {
+          "id": "sect-kol",
+          "name": "内容达人社交电商 / 营销媒介",
+          "fit_traits": [
+            "ai_soft",
+            "zero_stock"
+          ],
+          "trap_traits": [],
+          "capital_need": "轻中（3 万–15 万元，严禁代垫达人款）",
+          "core_play": "靠前 3 秒痛点短视频或自动化建联高 GPM 带货达人爆单；若结合 AI 自动化做垂直服务可免囤货。",
+          "fatal_trap": "免费寄样达人鸽子率高达 40%–70%，纯人工媒介人力成本占 60%–75% 且员工离职即带客飞单。",
+          "anchor_id": "CBO-E5"
+        },
+        {
+          "id": "sect-dtc",
+          "name": "品牌独立站（Shopify DTC）",
+          "fit_traits": [
+            "ai_soft"
+          ],
+          "trap_traits": [
+            "light_5w"
+          ],
+          "capital_need": "中等（5 万–30 万元）",
+          "core_play": "自建 Shopify 官网 + Meta/Google 投流 + Klaviyo 邮件私域沉淀 15%–25% 复购，不受大平台封店摆布，毛利 50%–70%。",
+          "fatal_trap": "完全没有平台免费自然流量，欧美冷启广告 CPA 常达 $18–$35+，选品或素材拉胯会迅速烧穿小额本金。",
+          "anchor_id": "CBO-E5"
+        },
+        {
+          "id": "sect-fba",
+          "name": "亚马逊 FBA 平台精品自营",
+          "fit_traits": [],
+          "trap_traits": [
+            "light_5w",
+            "zero_stock"
+          ],
+          "capital_need": "重资金（10 万–50 万+ 海运压货）",
+          "core_play": "大批量海运头程备货至亚马逊美国官方仓，吃站内高购买意图搜索流量 + PPC 竞价冲类目排名，出单最稳。",
+          "fatal_trap": "资金全压在海上与仓库货柜里（账面赚钱兜里没钱），5 万本金扛不住一次选品滞销或 TRO/关联封店。",
+          "anchor_id": "CBO-E5"
+        },
+        {
+          "id": "sect-managed",
+          "name": "全托管 / 半托管（Temu / SHEIN / TTS）",
+          "fit_traits": [],
+          "trap_traits": [
+            "light_5w",
+            "zero_stock"
+          ],
+          "capital_need": "中重（需源头工厂底价或 10 万+ 本土仓备货）",
+          "core_play": "平台全包流量与前台运营，适合拥有极致成本优势的产业带源头工厂清产能走量。",
+          "fatal_trap": "平台握有绝对核价权把净利压至 3%–8%，半托管超时罚款与仅退款频发，无工厂底价的跨界新手必成炮灰。",
+          "anchor_id": "CBO-E5"
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "跨境电商 0→1 全景心智地图（Cowan 4±1 双切面拓扑）",
+    "lenses": [
+      {
+        "id": "order_flows",
+        "label": "按一笔订单三流与基建解构",
+        "focus": "先看懂货怎么出、流量怎么来、美元怎么安全落袋",
+        "root": {
+          "id": "cbo-r1",
+          "label": "跨境 B2C 单笔交易闭环",
+          "children": [
+            {
+              "id": "cbo-b1",
+              "label": "主体与防关联基建",
+              "scent": "Step 1 底座",
+              "weight_pct": 78,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "选对公司主体决定收单费率，隔离环境防连坐封店。",
+              "children": [
+                {
+                  "id": "cbo-b1-1",
+                  "label": "香港/美 LLC 可开 Shopify Payments 免 2% 附加费",
+                  "scent": "省通道税",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E4"
+                },
+                {
+                  "id": "cbo-b1-2",
+                  "label": "紫鸟/AdsPower 指纹浏览器 + 纯净静态 IP 隔离",
+                  "scent": "防关联封号",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E3"
+                }
+              ]
+            },
+            {
+              "id": "cbo-b2",
+              "label": "跨洋商品流与清关",
+              "scent": "4–6倍定价",
+              "weight_pct": 88,
+              "tier": "external_amber",
+              "polarity": "+",
+              "detail": "2026 免税终结，海运 DDP + 海外仓成主流标配。",
+              "children": [
+                {
+                  "id": "cbo-b2-1",
+                  "label": "美废 T86 / 欧征 €3 固定税，大柜 DDP 摊薄关税",
+                  "scent": "2026铁幕",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E1"
+                },
+                {
+                  "id": "cbo-b2-2",
+                  "label": "FBA/3PL 本土 2–5 天达；本地 POD 零关税绕行",
+                  "scent": "尾程$4–15+",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E3"
+                }
+              ]
+            },
+            {
+              "id": "cbo-b3",
+              "label": "双轨流量获取引擎",
+              "scent": "ACOS vs ROAS",
+              "weight_pct": 84,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "人找货拼搜索 SEO，货找人拼前 3 秒短视频钩子。",
+              "children": [
+                {
+                  "id": "cbo-b3-1",
+                  "label": "货架搜索（Amazon）：Listing SEO + PPC 控 TACOS ≤15%",
+                  "scent": "人找货",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E2"
+                },
+                {
+                  "id": "cbo-b3-2",
+                  "label": "兴趣社交（TTS/独立站）：短视频/高 GPM 达人控 ROAS ≥2.8",
+                  "scent": "货找人",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E3"
+                }
+              ]
+            },
+            {
+              "id": "cbo-b4",
+              "label": "三段式资金回流管道",
+              "scent": "0.2%–0.5%结汇",
+              "weight_pct": 76,
+              "tier": "firsthand_green",
+              "polarity": "+",
+              "detail": "前端收单 → 持牌虚拟外币户 → 凭订单合规结汇。",
+              "children": [
+                {
+                  "id": "cbo-b4-1",
+                  "label": "万里汇(≤0.3%)/连连(0.2%)/空中云汇承接平台美元",
+                  "scent": "不占5万额度",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E4"
+                },
+                {
+                  "id": "cbo-b4-2",
+                  "label": "9610/9710/9810/0110 海关监管代码阳光完税",
+                  "scent": "合规长青",
+                  "tier": "external_amber",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "fatal_traps",
+        "label": "按五大灰产与爆雷死法解构",
+        "focus": "先排清让 80% 跨界新手血本无归的五颗致命地雷",
+        "root": {
+          "id": "cbo-r2",
+          "label": "2026 跨境新手五大爆雷死法",
+          "children": [
+            {
+              "id": "cbo-k1",
+              "label": "买美区本土资料店 & 跑水单",
+              "scent": "100%封店吞款",
+              "weight_pct": 95,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "灰产捷径已被平台风控与官方物流直连彻底焊死。",
+              "children": [
+                {
+                  "id": "cbo-k1-1",
+                  "label": "二审严查法人水电煤账单与真人视频，买店必封",
+                  "scent": "冻款百天",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E6"
+                },
+                {
+                  "id": "cbo-k1-2",
+                  "label": "平台直连 USPS 严打虚拟海外仓与偷逃邮资跑水单",
+                  "scent": "永久封杀",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E6"
+                }
+              ]
+            },
+            {
+              "id": "cbo-k2",
+              "label": "无货源躺赚课 & 公共仓铺货",
+              "scent": "退1单亏10单",
+              "weight_pct": 90,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "培训机构学费+倒卖黑店+滞销公共货盘三连割。",
+              "children": [
+                {
+                  "id": "cbo-k2-1",
+                  "label": "公共海外仓数千卖家同款比价，实操净利仅 5% 或亏",
+                  "scent": "同质绞肉",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E5"
+                },
+                {
+                  "id": "cbo-k2-2",
+                  "label": "欧美退货寄不回国，大件退件检测销毁费倒贴穿底",
+                  "scent": "负现金流",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E6"
+                }
+              ]
+            },
+            {
+              "id": "cbo-k3",
+              "label": "盲抄公版图撞上 TRO 律所",
+              "scent": "全店余额秒冻",
+              "weight_pct": 86,
+              "tier": "external_amber",
+              "polarity": "-",
+              "detail": "不查 USPTO 商标与外观专利就上架等于裸奔送人头。",
+              "children": [
+                {
+                  "id": "cbo-k3-1",
+                  "label": "标题误踩商标词即遭美国法院 TRO 冻结全部回款",
+                  "scent": "和解费数万$",
+                  "tier": "external_amber",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E3"
+                },
+                {
+                  "id": "cbo-k3-2",
+                  "label": "破法：上架前完成商标/外观专利/版权图三重排雷",
+                  "scent": "强制前置",
+                  "tier": "firsthand_green",
+                  "polarity": "+",
+                  "anchor_id": "CBO-E3"
+                }
+              ]
+            },
+            {
+              "id": "cbo-k4",
+              "label": "拒付爆表与私卡地下换汇",
+              "scent": "封通道/冻卡",
+              "weight_pct": 85,
+              "tier": "firsthand_green",
+              "polarity": "-",
+              "detail": "资金管道一断，前端卖得越猛死得越快。",
+              "children": [
+                {
+                  "id": "cbo-k4-1",
+                  "label": "直发慢触发 Chargeback >1%，Stripe/PayPal 冻款 180 天",
+                  "scent": "每笔罚$15–25",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E4"
+                },
+                {
+                  "id": "cbo-k4-2",
+                  "label": "私卡走地下钱庄换汇极易撞涉诈黑钱被司法冻结",
+                  "scent": "必走持牌行",
+                  "tier": "firsthand_green",
+                  "polarity": "-",
+                  "anchor_id": "CBO-E6"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "director_walkthrough": {
+    "title": "跨境电商 0→1 破冰全景 · 4 幕分屏聚光灯带讲",
+    "presenter_name": "出海实战总教练 · 林锐",
+    "presenter_role": "联合红队财务风控官拆解跨境底账",
+    "beats": [
+      {
+        "id": "cbo-bt1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "跨洋四道高墙",
+        "slide_headline": "底层六成同构，真正生死在四道跨国墙",
+        "focal_kpi": "4–6倍定价",
+        "focal_caption": "2026 美废 T86 / 欧征 €3 固定税终结免税小包",
+        "executive_note": "做过国内电商就已懂跨境 60% 逻辑，但出海多出了跨洋物流、各国关税安规、外汇结汇和 TRO 侵权四道高墙。拿货 30 卖 69 在国内能赚，出海连运费和退货销毁都不够付。",
+        "target_view": "canvas",
+        "spotlight_target": "#onboard-bridge-card",
+        "turn_ids": [
+          "cbo-t1",
+          "cbo-t2"
+        ],
+        "anchor_id": "CBO-E1"
+      },
+      {
+        "id": "cbo-bt2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "$100订单剥皮账",
+        "slide_headline": "百元美金层层剥皮，广告一抖净利归零",
+        "focal_kpi": "$16 / $100",
+        "focal_caption": "扣货本16+物流24+佣金15+广告20+退货汇损9",
+        "executive_note": "看右屏彩色瀑布条：老外刷 100 美元，货本只占 16 刀，大头全被跨洋头尾程 24 刀、平台佣金 15 刀和广告 20 刀抽走；最后剩十来刀净利还常压在下一批海上货柜里。",
+        "target_view": "canvas",
+        "spotlight_target": "#onboard-anatomy-card",
+        "turn_ids": [
+          "cbo-t3",
+          "cbo-t4",
+          "cbo-t5"
+        ],
+        "anchor_id": "CBO-E2"
+      },
+      {
+        "id": "cbo-bt3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "五大割韭菜死穴",
+        "slide_headline": "拒买资料店与无货源课，防TRO与拒付冻款",
+        "focal_kpi": "5 大禁区",
+        "focal_caption": "资料店二审必封 / 跑水单 / TRO秒冻 / 拒付>1%封号",
+        "executive_note": "新手最惨的不是没出单，而是出单后钱货两空：买本土资料店二审 100% 封号吞款，抄公版图撞上美国 TRO 律所全店资金秒冻，独立站慢物流触发超 1% 拒付直接冻款半年。",
+        "target_view": "l2",
+        "spotlight_target": "#view-l2",
+        "turn_ids": [
+          "cbo-t6",
+          "cbo-t7",
+          "cbo-t8"
+        ],
+        "anchor_id": "CBO-E6"
+      },
+      {
+        "id": "cbo-bt4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "门派匹配与7天沙盘",
+        "slide_headline": "按5万与AI禀赋选门派，先跑0元7天沙盘",
+        "focal_kpi": "¥0 试水7天",
+        "focal_caption": "轻本金优先微SaaS卖水人/细分POD，远离重压货",
+        "executive_note": "5 万以内轻本金叠加 AI 软件能力，千万别去亚马逊 FBA 或全托管给巨头当炮灰，最优解是做海外商家微 SaaS 卖水人或本地 POD；本周先花 0 元跑完 7 天体感沙盘。",
+        "target_view": "canvas",
+        "spotlight_target": "#onboard-compass-card",
+        "turn_ids": [
+          "cbo-t9",
+          "cbo-t10"
+        ],
+        "anchor_id": "CBO-E7"
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "cbo-obj-1",
+        "title": "照搬国内“2倍倍率薄利多销”与“直邮免税铺货”在 2026 必死无疑",
+        "severity": "critical",
+        "detail": "美国永久关闭 $800 小额免税 T86、欧盟 2026.7.1 起对 €150 以下包裹每项加征 €3 固定关税，叠加海外尾程单票 $4–$15+ 与退货无法寄回中国，低于 4–6 倍采购倍率直接卖一单亏一单。",
+        "mitigation": "选品阶段强制用单 SKU 净利表倒算（扣清 15% 佣金、15%–25% 广告、头尾程 DDP 关税与 6%–12% 退货损耗），只做采购价 ≤ 售价 1/5 的轻小高溢价品或 0 物流软件/数字品。",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      },
+      {
+        "id": "cbo-obj-2",
+        "title": "“海外仓无货源躺赚课、买本土资料店、跑水单”是专坑跨界新手的三连杀猪盘",
+        "severity": "critical",
+        "detail": "培训机构先收几千学费再倒卖美区买来的资料店与公共滞销毁盘；实操中平台二审查法人水电账单与真人视频 100% 封店冻款，平台直连 USPS 一查出虚拟仓/跑水单永久封杀。",
+        "mitigation": "坚持自有合规主体（大陆/香港/美国真实主体）+ 指纹浏览器纯净 IP 正规开店，绝不碰任何灰产买店、跑水单与同质化大件公共分销。",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      },
+      {
+        "id": "cbo-obj-3",
+        "title": "TRO 知识产权钓鱼冻结与“账面赚钱、海上压货断链”会瞬间击穿小团队现金流",
+        "severity": "high",
+        "detail": "不查 USPTO 商标与外观专利直接拿 1688 公版图上架，极易遭欧美律所申请 TRO 法院冻结全店余额；而重货模式赚的利润全压在下一批 45 天海运补货柜里。",
+        "mitigation": "上架前必做美欧商标与外观专利三排查；轻本金团队严控现金周转周期（CCC），优先选择零库存风险的跨境微 SaaS 卖水人、B2B 先收 30% 定金定制或本地 POD。",
+        "roles": [
+          "operator",
+          "novice"
+        ]
+      }
+    ],
+    "slop_cut_words": 8900,
+    "slop_cut_notes": [
+      "将导言与第三篇冗长的国内外对比文字浓缩为 4 道高墙破冰桥与 $100 订单剥皮瀑布条（约 3,400 字）",
+      "将 6 大主流商业模式与第四篇工具箱罗列整合为交互式门派基因匹配罗盘（约 2,900 字）",
+      "将第六篇 42 个静态黑话词条提炼为 12 组高频核心行话原位 X-Ray 解码盾（约 2,600 字）"
+    ],
+    "claims": [
+      {
+        "id": "cbo-c1",
+        "tier": "external_amber",
+        "statement": "2025–2026 全球关税剧变：美国永久取消 $800 小额免税（T86），欧盟 2026 年 7 月 1 日提前取消 €150 免税改按项征 €3 固定关税，东南亚三方数据穿透追税。",
+        "anchor_id": "CBO-E1",
+        "challenge": "直邮小包仅剩高毛利测款过渡价值，实物主力必须转向正式报关海运头程 + 本土海外仓或本地 POD。",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      },
+      {
+        "id": "cbo-c2",
+        "tier": "firsthand_green",
+        "statement": "$35 亚马逊 FBA 标准小件实盘账本：货本 $5（14.3%）+ 头程关税 $2.8（8%）+ 佣金 $5.25（15%）+ FBA 尾程仓储 $5.8（16.6%）+ 广告 $5.25（15%）+ 退货与汇损 $2.8（8%）= 税前净利 $8.10（23.1%）。",
+        "anchor_id": "CBO-E2",
+        "challenge": "一旦广告 ACOS 冲到 25%、退货率冲到 12%，净利率立刻从 23% 暴跌至 7% 甚至倒贴。",
+        "roles": [
+          "operator",
+          "novice"
+        ]
+      },
+      {
+        "id": "cbo-c3",
+        "tier": "firsthand_green",
+        "statement": "大陆公司开 Shopify 无法用原生 Shopify Payments，接第三方网关会被额外加收 0.6%–2.0% 交易费；香港有限公司（首年约 ¥5,000–¥10,000）支持开通并免该附加费。",
+        "anchor_id": "CBO-E4",
+        "challenge": "0→1 验证期无需急着花钱注册海外公司，待跑通真实出单或收款闸门后再升级香港/美国主体。",
+        "roles": [
+          "operator"
+        ]
+      },
+      {
+        "id": "cbo-c4",
+        "tier": "external_amber",
+        "statement": "主流持牌收款行实盘费率：万里汇提现 ≤0.3% 封顶，连连国际在 TTS/Temu 低至 0.2%，空中云汇换汇加点 0.2%–0.5%，派安盈标准提现最高 1.2% 且不满 $6,000 收 $29.95 年费。",
+        "anchor_id": "CBO-E4",
+        "challenge": "凭真实平台订单流水通过持牌机构结汇回国合法合规，不占用个人每年 5 万美元便利化额度。",
+        "roles": [
+          "operator",
+          "novice"
+        ]
+      },
+      {
+        "id": "cbo-c5",
+        "tier": "firsthand_green",
+        "statement": "产业链现金质量对比：卖水人 Shopify 毛利近 49%、自由现金流率 17%–22%，远高于流量型服饰大卖 2.5% 的净利率；但重资产海外仓与低毛利买量代投属伪卖水人。",
+        "anchor_id": "CBO-E5",
+        "challenge": "拥有 AI 与软件工程能力的轻本金团队，优先做海外商家的美元效率/风控微工具胜率远高于亲自压货。",
+        "roles": [
+          "novice"
+        ]
+      },
+      {
+        "id": "cbo-c6",
+        "tier": "assumption_red",
+        "statement": "培训机构鼓吹的“零基础买美区本土店 + 公共海外仓一件代发月入数万”系典型幸存者伪造话术，实操中公共分销净利仅 5%–10% 或亏损，且二审 100% 封店冻款。",
+        "anchor_id": "CBO-E6",
+        "challenge": "任何要求你先交数千学费再买指定店群或货盘的陪跑项目，一律视为割韭菜直接拉黑。",
+        "roles": [
+          "novice",
+          "operator"
+        ]
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "CBO-E1",
+      "title": "跨境比国内电商多出的四道高墙与 2026 美欧关税剧变",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_01.md",
+      "location": "导言 四道墙对比表 L9–L18",
+      "excerpt": "跨境售价通常须 = 采购成本 × 4–6 倍才能打平物流与推广……2025–2026 最大剧变：美国永久取消 $800 小额免税（T86），欧盟 2026.7.1 提前取消 €150 免税改按项征 €3 固定关税，东南亚三方数据穿透追税。靠“小包逃税”的时代结束了。",
+      "note": "确立跨界入门第一课的定价倍率与免税终结硬前提。"
+    },
+    {
+      "id": "CBO-E2",
+      "title": "$35 亚马逊 FBA 标准小件真实剥皮账本与新手选品铁律",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_02.md",
+      "location": "第三篇 Step 2 L73–L85",
+      "excerpt": "采购货本 $5.00（14.3%）、头程海运+2026关税 $2.80（8.0%）、亚马逊佣金 15% $5.25、FBA 尾程+月度仓储 $5.80（16.6%）、站内广告 TACOS 15% $5.25、退货折损 6% $2.10、汇兑提现 ~2% $0.70 → 税前净利 $8.10（23.1%；若广告冲到 25%、退货 12%，净利缩至 7% 甚至亏损）。新手严禁碰带电/带磁/液体粉末/儿童玩具/食品接触/大件超重。",
+      "note": "支撑单笔交易瀑布条比例拆解与选品避坑红线。"
+    },
+    {
+      "id": "CBO-E3",
+      "title": "账号防关联、TRO 法院冻结、安规认证与四大物流路径",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_03.md",
+      "location": "第三篇 Step 1 & Step 3–5 L65–L113",
+      "excerpt": "业内标准解法是使用指纹浏览器（紫鸟、AdsPower）+ 独立静态纯净 IP……欧美有专门的律所靠发 TRO（临时限制令）钓鱼维权——哪怕标题里误写了一个被注册成商标的普通英文词，整个店铺的 PayPal/Amazon 余额会瞬间被法院冻结……销美带电须 FCC/UL、儿童须 CPC/CPSC；销欧须 CE + EPR + GPSR。",
+      "note": "明确信息流与商品流中的防封店、防侵权与清关准则。"
+    },
+    {
+      "id": "CBO-E4",
+      "title": "Chargeback 拒付红线与三段式跨境收单合规结汇管道",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_04.md",
+      "location": "第三篇 Step 6–7 L116–L128",
+      "excerpt": "银行会直接把钱划走并额外罚商家 $15–$25/笔拒付费；店铺拒付率一旦超过 0.75%–1%，Stripe/PayPal 会立刻封号并冻结资金 90–180 天！大陆主体开 Shopify 用第三方网关额外加收 0.6%–2.0%；万里汇提现 0.3% 封顶，连连低至 0.2%，空中云汇换汇加点 0.2%–0.5%，凭真实订单流水合规结汇不占个人 5 万美元额度。",
+      "note": "锁定资金流安全回国的持牌通道与拒付风控阈值。"
+    },
+    {
+      "id": "CBO-E5",
+      "title": "六大主流出海商业模式与卖水人现金质量对比",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_05.md",
+      "location": "第一篇 全景对比表 L24–L41",
+      "excerpt": "1. FBA 精品（10–50万+，净利 5%–10%）；2. 全托管/半托管（平台绝对核价权，净利 3%–8%，半托管 48h 无轨迹重罚）；3. 品牌独立站 DTC（5–30万，欧美 CPA $18–$35+）；4. 达人社交电商（达人寄样鸽子率 40%–70%）；5. 无货源/POD（公共分销净利 5%–10% 或亏，细分 POD 毛利 35%–48%）；6. 轻外贸 B2B；旁支卖水人 Shopify 毛利近 49%、FCF 率 17%–22%。",
+      "note": "为门派基因匹配罗盘提供客观门槛、利润率与死穴依据。"
+    },
+    {
+      "id": "CBO-E6",
+      "title": "2026 新手合规防线与五大常见割韭菜雷区",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_06.md",
+      "location": "第五篇 L149–L156",
+      "excerpt": "1. 买美区本土资料店 → 二审核验水电账单与真人视频 100% 永久封店冻款；2. 海外仓无货源躺赚课 → 退一单大件吃光十单利润；3. 虚拟海外仓与跑水单 → 直连 USPS/UPS 永久封店吞款；4. 国内私卡地下换汇 → 撞涉诈资金司法冻卡；5. 不查商标专利抄图 → 撞美国 TRO 律所秒冻资金。",
+      "note": "五大新手必死灰产禁区的直接原文出处。"
+    },
+    {
+      "id": "CBO-E7",
+      "title": "0 元 7 天体感沙盘行动指南",
+      "file": "corpus/01_crossborder_ecommerce/evidence_ref_07.md",
+      "location": "第七篇 L211–L221",
+      "excerpt": "Day 1 切美国邮编 10001 逛 Amazon 与独立站；Day 2 挑 3 个 1688 商品算扣完 15% 佣金与 15% 广告还剩几毛钱；Day 3 找 2 家美线货代问 50kg 普货美森 DDP 报价；Day 4 注册免费 Shopify Partner 建测试店看插件排行；Day 5–6 刷 Reddit r/shopify、r/TikTokshop 看真店主痛点。",
+      "note": "把认知立即转化为零成本一线体感的实操清单。"
+    }
+  ],
+  "audio_brief": {
+    "title": "3分钟看透跨境电商底牌：多出哪四道墙、100美金剩多少、新手选哪一派？",
+    "target_duration_sec": 180,
+    "speakers": [
+      {
+        "id": "advisor",
+        "name": "出海实战总教练",
+        "role": "全景结构拆解、单笔账本与门派匹配",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      {
+        "id": "red_team",
+        "name": "红队财务风控官",
+        "role": "戳破暴利幻觉、关税铁幕与五大割韭菜灰产",
+        "voice": "zh-CN-YunjianNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "cbo-ch1",
+        "title": "比国内多出四道墙",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "cbo-ch2",
+        "title": "100美金订单剥皮账",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "cbo-ch3",
+        "title": "五大割韭菜死穴",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "cbo-ch4",
+        "title": "门派罗盘与7天沙盘",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "cbo-t1",
+        "speaker": "advisor",
+        "chapter_id": "cbo-ch1",
+        "text": "如果你懂国内淘宝或抖音电商，其实已经掌握了跨境电商六成的生意逻辑。出海真正难的，是横在太平洋上的四道跨国高墙：跨洋头尾程物流墙、各国海关税务安规墙、外币收结汇风控墙，以及欧美严苛的知识产权与防关联封号墙。",
+        "anchor_id": "CBO-E1"
+      },
+      {
+        "id": "cbo-t2",
+        "speaker": "red_team",
+        "chapter_id": "cbo-ch1",
+        "text": "先把国内两倍定价薄利多销的惯性彻底忘掉！二零二六年美国永久废除了八百美元小额免税，欧盟七月起对小包每项加征三欧元固定关税，靠廉价直邮逃税铺货的时代彻底死了。现在跨境零售价不做到国内采购价的四到六倍，连运费和退货销毁都兜不住！",
+        "anchor_id": "CBO-E1"
+      },
+      {
+        "id": "cbo-t3",
+        "speaker": "advisor",
+        "chapter_id": "cbo-ch2",
+        "text": "我们直接切开一笔美国买家花一百美元买你商品的真实订单：国内拿货贴标成本其实只占十六美元，看着毛利高达八成四对吧？但接下来就是层层剥皮——海运头程关税加美国本土尾程派送先抽走二十四美元，平台佣金再抽十五美元。",
+        "anchor_id": "CBO-E2"
+      },
+      {
+        "id": "cbo-t4",
+        "speaker": "red_team",
+        "chapter_id": "cbo-ch2",
+        "text": "还没完！买流量投广告随便就吃掉二十美元，再加上欧美三十天无理由退货基本寄不回中国只能本地销毁，连同收款结汇损耗又要扣掉九美元。一百美金最后落到兜里的税前净利只有十六美金左右；一旦广告失控或退货飙升，当场变倒贴！",
+        "anchor_id": "CBO-E2"
+      },
+      {
+        "id": "cbo-t5",
+        "speaker": "advisor",
+        "chapter_id": "cbo-ch2",
+        "text": "而且很多重货卖家账面赚钱兜里没钱，因为赚的利润全压在下一批漂在海上四十五天的补货柜里了。所以新手选品必须死守五不碰：带电带磁、液体粉末、儿童玩具、食品接触和超重大件一律绕开。",
+        "anchor_id": "CBO-E2"
+      },
+      {
+        "id": "cbo-t6",
+        "speaker": "red_team",
+        "chapter_id": "cbo-ch3",
+        "text": "更要命的是专坑跨界新手的五大灰产雷区！第一别信几千块的海外仓无货源躺赚课，公共货盘几千人比价，大件退一单吃光十单利润；第二绝不能买美区本土资料店或用虚拟仓跑水单，平台二审查真人水电账单、直连美国邮政轨迹，抓到就是永久封店吞款！",
+        "anchor_id": "CBO-E6"
+      },
+      {
+        "id": "cbo-t7",
+        "speaker": "advisor",
+        "chapter_id": "cbo-ch3",
+        "text": "版权和资金管道同样是高压线。上架前必须排查美国和欧盟商标专利库，否则标题误踩一个商标词，就会被美国钓鱼律所申请法院临时限制令，全店余额瞬间冻结。",
+        "anchor_id": "CBO-E3"
+      },
+      {
+        "id": "cbo-t8",
+        "speaker": "red_team",
+        "chapter_id": "cbo-ch3",
+        "text": "收钱也一样：独立站如果物流慢导致信用卡拒付率超过百分之一，支付通道直接封号押款半年；回款回国绝不能贪便宜走地下私卡换汇，撞上涉诈黑钱整张银行卡都会被司法冻结，必须走万里汇、连连或空中云汇等持牌通道阳光结汇。",
+        "anchor_id": "CBO-E4"
+      },
+      {
+        "id": "cbo-t9",
+        "speaker": "advisor",
+        "chapter_id": "cbo-ch4",
+        "text": "那零基础到底该进哪一派？打开画布上的门派罗盘：如果你只有五万以内轻本金、不想压货，但懂人工智能和软件工具，千万别去亚马逊重仓压货或去全托管拼工厂底价；给海外独立站商家做美元微软件卖水人，或者做本地按需打印微品牌，才是你的高胜率主场。",
+        "anchor_id": "CBO-E5"
+      },
+      {
+        "id": "cbo-t10",
+        "speaker": "red_team",
+        "chapter_id": "cbo-ch4",
+        "text": "行动前先一分钱别花！按简报里的零元七天体感沙盘：切美国邮编拆三款真商品净利、找两家美线货代询一次包税价、注册免费独立站开发者后台泡两天海外店主论坛，七天后你就能用内行之眼稳稳拍板！",
+        "anchor_id": "CBO-E7"
+      }
+    ]
+  }
+}

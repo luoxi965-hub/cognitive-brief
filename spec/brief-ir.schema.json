@@ -1,0 +1,855 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cognitive-compression-lab.local/spec/brief-ir.v1.5.schema.json",
+  "title": "Brief IR v1.5 认知能量三挡变速、情景预设与灵魂追问、物理脱敏对外导出协议（兼容 v1.4 / v1.3 / v1.2 / v1.0 / v0.2 / v0.1）",
+  "description": "认知压缩实验室 Brief IR v1.5 协议。在 v1.4 全 7 大母型、空间锚定真 SVG 贝塞尔导图与静音优先分屏总监台基础上，新增三挡脑力变速箱（10秒极简挡 / 标准决策挡 / 并排审计挡）、一键剧本预设（scenario_presets）、老板灵魂追问秒回胶囊（socratic_reflexes）、文字就地微调与物理级脱敏对外汇报 HTML 导出（internal_only 物理剥离）及开源脚手架 scaffold_ir.py；100% 向后兼容 v1.4 / v1.3 / v1.2 / v1.0 / v0.2 / v0.1。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "l0_pulse",
+    "l2_critic_and_claims",
+    "l3_evidence_index"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["0.1", "0.2", "1.0", "1.2", "1.3", "1.4", "1.5", "1.5.1", "1.6"],
+      "description": "协议版本号：1.6 / 1.5.1 / 1.5 / 1.4 / 1.3 / 1.2 / 1.0 启用 8 母型认知自适应、三挡脑力变速箱、物理脱敏对外导出、SVG 贝塞尔导图与分屏总监带讲引擎，0.1/0.2 向下兼容。"
+    },
+    "meta": {
+      "type": "object",
+      "description": "简报元信息、任务母型、先行组织者生活类比锚点与角色视角定义。",
+      "required": [
+        "title",
+        "subtitle",
+        "kind",
+        "source_words",
+        "generated_at",
+        "roles",
+        "source_files"
+      ],
+      "properties": {
+        "title": { "type": "string", "minLength": 2 },
+        "subtitle": { "type": "string", "minLength": 2 },
+        "kind": { "type": "string", "enum": ["decision", "knowledge"] },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "domain_onboarding",
+            "landscape",
+            "competitive",
+            "feasibility",
+            "pitch_budget",
+            "tradeoff_decision",
+            "progress_pulse",
+            "meeting_debrief"
+          ],
+          "description": "v1.0–v1.6 必填：八大商业汇报、行业学习与高噪会谈解码任务母型，决定 L1 自适应专属主视觉画布。"
+        },
+        "schema_hook": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 60,
+          "description": "v1.0/v1.2 必填（Linter 硬门禁 ≤45 非空白字）：一句话日常同构锚点，用生活类比帮跨界读者 5 秒建好心智底座。"
+        },
+        "source_words": { "type": "integer", "minimum": 1 },
+        "generated_at": { "type": "string", "minLength": 8 },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "focus"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,31}$" },
+              "label": { "type": "string", "minLength": 1 },
+              "focus": { "type": "string", "minLength": 2 }
+            }
+          }
+        },
+        "source_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "external_clean_edition": {
+          "type": "boolean",
+          "description": "可选：标记该 IR 是否已执行物理脱敏剥离，作为对外汇报纯净版（Clean Edition）交付。"
+        },
+        "external_redact_map": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "v1.5 可选：内部敏感底价/谈判暗语到对外标准商业口径的物理脱敏替换表；导出 Clean Edition 时递归替换所有文本后自动物理销毁该映射表本身。"
+        }
+      }
+    },
+    "socratic_reflexes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "v1.5 可选：老板本能灵魂追问秒回胶囊（放在核心裁决下方安静折叠，点击展开 ≤60 字直答 + 一键查原文锚点；未显式配置时可自动从红队 objections 提炼兜底）。",
+      "items": {
+        "type": "object",
+        "required": ["q", "a", "anchor_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "q": { "type": "string", "minLength": 4, "description": "老板第一反应核心追问。" },
+          "a": { "type": "string", "minLength": 4, "description": "一针见血直答（Linter 硬门禁 ≤60 非空白字）。" },
+          "anchor_id": { "type": "string", "description": "绑定的 L3 原文证据锚点 ID。" },
+          "internal_only": { "type": "boolean", "description": "可选：若为 true，导出对外脱敏版 HTML 时物理剥离。" }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "minItems": 3,
+      "description": "v1.0/v1.2 必填（至少 3 条）：行话护盾词表，支持 aliases 别名精准匹配，供 Inline X-Ray 自动扫描正文并渲染解码卡。",
+      "items": {
+        "type": "object",
+        "required": ["term", "plain_explain", "why_it_matters"],
+        "properties": {
+          "term": { "type": "string", "minLength": 2, "description": "专业术语、缩写或法规标准名称。" },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 2 },
+            "description": "可选：正文可能出现的同义词、简称或变体表达（如 ['42号文', '银发42号文']）。"
+          },
+          "plain_explain": { "type": "string", "minLength": 4, "description": "零门槛大白话解释。" },
+          "why_it_matters": { "type": "string", "minLength": 4, "description": "该术语为什么直接影响拍板或风险边界。" },
+          "internal_only": { "type": "boolean", "description": "可选：若为 true，导出对外脱敏版 HTML 时物理剥离。" }
+        }
+      }
+    },
+    "l0_pulse": {
+      "type": "object",
+      "description": "L0 · 12 秒决策脉冲（受 TTFI 字数闸门严格保护）。",
+      "required": ["verdict", "delta", "actions"],
+      "properties": {
+        "verdict": { "type": "string", "description": "一句话核心结论（硬上限 ≤60 字）。" },
+        "delta": { "type": "string", "description": "最反直觉的新变化或认知纠偏（硬上限 ≤80 字）。" },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "urgency", "roles"],
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "role_texts": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "可选：按角色视角切换第一人称定制动作表述。"
+              },
+              "urgency": { "type": "string", "enum": ["high", "medium", "low"] },
+              "roles": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        },
+        "role_verdicts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["verdict", "delta"],
+            "properties": {
+              "verdict": { "type": "string" },
+              "delta": { "type": "string" },
+              "focus_tip": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "primary_canvas": {
+      "type": "object",
+      "description": "v1.0/v1.2 必填：按 meta.archetype 自动适配的 7 大专属主视觉画布之一。",
+      "properties": {
+        "known_unknown_bridge": {
+          "type": "object",
+          "description": "母型 0 (domain_onboarding) 积木 1：已知锚未知破冰桥。",
+          "required": ["title", "bridges"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "bridges": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["id", "known_exp", "new_wall", "unlock_play", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "known_exp": { "type": "string" },
+                  "new_wall": { "type": "string" },
+                  "unlock_play": { "type": "string" },
+                  "wall_tag": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "unit_anatomy": {
+          "type": "object",
+          "description": "母型 0 (domain_onboarding) 积木 2：微观单笔交易三流解剖仪（比例瀑布条 + 商品/信息/资金三流泳道）。",
+          "required": ["title", "unit_label", "slices", "flows"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "unit_label": { "type": "string" },
+            "unit_total": { "type": "number" },
+            "currency_symbol": { "type": "string" },
+            "slices": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "share_pct", "kind", "hidden_rule"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "amount": { "type": "number" },
+                  "kind": { "type": "string", "enum": ["cost", "fee", "tax", "risk", "profit"] },
+                  "hidden_rule": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            },
+            "flows": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["id", "lane", "label", "steps", "choke_point"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "lane": { "type": "string" },
+                  "label": { "type": "string" },
+                  "steps": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+                  "choke_point": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "sect_compass": {
+          "type": "object",
+          "description": "母型 0 (domain_onboarding) 积木 3：主流门派基因匹配罗盘。",
+          "required": ["title", "traits", "sects"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "traits": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["id", "label"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "desc": { "type": "string" }
+                }
+              }
+            },
+            "sects": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "fit_traits", "capital_need", "core_play", "fatal_trap", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "fit_traits": { "type": "array", "items": { "type": "string" } },
+                  "trap_traits": { "type": "array", "items": { "type": "string" } },
+                  "capital_need": { "type": "string" },
+                  "core_play": { "type": "string" },
+                  "fatal_trap": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "value_chain": {
+          "type": "object",
+          "description": "母型 1 (landscape)：比例面积/阶梯宽度价值链利润池热力图。",
+          "required": ["title", "description", "stages"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "stages": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "margin_pct", "growth_label", "pool_weight", "bottleneck", "winner_trait", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "margin_pct": { "type": "number" },
+                  "growth_label": { "type": "string" },
+                  "pool_weight": { "type": "number", "minimum": 1, "maximum": 100 },
+                  "concentration_label": { "type": "string" },
+                  "choke_index": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "key_players": { "type": "string" },
+                  "entry_wedge": { "type": "string" },
+                  "bottleneck": { "type": "string" },
+                  "winner_trait": { "type": "string" },
+                  "highlight": { "type": "boolean" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "quadrant": {
+          "type": "object",
+          "description": "母型 2 (competitive)：可切换坐标轴的 2×2 生态位张力象限图。",
+          "required": ["title", "description", "axes_presets", "players"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "axes_presets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "x_label", "y_label", "x_low", "x_high", "y_low", "y_high"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "x_label": { "type": "string" },
+                  "y_label": { "type": "string" },
+                  "x_low": { "type": "string" },
+                  "x_high": { "type": "string" },
+                  "y_low": { "type": "string" },
+                  "y_high": { "type": "string" }
+                }
+              }
+            },
+            "players": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "is_us", "tag", "coords", "summary", "weakness", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "is_us": { "type": "boolean" },
+                  "tag": { "type": "string" },
+                  "volume_weight": { "type": "number", "minimum": 10, "maximum": 100 },
+                  "coords": { "type": "object" },
+                  "summary": { "type": "string" },
+                  "weakness": { "type": "string" },
+                  "wedge": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "diff_table": {
+          "type": "object",
+          "description": "母型 2 (competitive) 配套：Diff-Only 决胜差异对比表。",
+          "required": ["title", "columns", "rows"],
+          "properties": {
+            "title": { "type": "string" },
+            "columns": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+            "rows": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["dimension", "is_decisive", "us", "competitors", "insight"],
+                "properties": {
+                  "dimension": { "type": "string" },
+                  "is_decisive": { "type": "boolean" },
+                  "us": { "type": "string" },
+                  "competitors": { "type": "array", "items": { "type": "string" } },
+                  "insight": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "kill_funnel": {
+          "type": "object",
+          "description": "母型 3 (feasibility)：木桶短板一票否决漏斗（按致死率从严到宽排列）。",
+          "required": ["title", "description", "gates"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "gates": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "order", "name", "status", "fatality", "reality", "workaround", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "order": { "type": "integer", "minimum": 1 },
+                  "name": { "type": "string" },
+                  "status": { "type": "string", "enum": ["blocked", "conditional", "pass"] },
+                  "fatality": { "type": "string", "enum": ["fatal", "high", "medium"] },
+                  "reality": { "type": "string" },
+                  "workaround": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "quiz_gate": {
+          "type": "object",
+          "description": "母型 3 (feasibility) 配套：3 问实战盲区反测卡。",
+          "required": ["title", "description", "questions"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "questions": { "type": "array", "minItems": 1, "maxItems": 5 }
+          }
+        },
+        "dupont_sandbox": {
+          "type": "object",
+          "description": "母型 4 (pitch_budget)：带传导连线的杜邦驱动树 + 龙卷风弹性敏感度排序沙盘（白名单安全公式）。",
+          "required": ["title", "description", "primary_metric_id", "driver_tree", "inputs", "metrics", "verdict_rules", "role_notes"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "primary_metric_id": { "type": "string", "description": "龙卷风敏感度排序的目标核心 KPI id。" },
+            "scenarios": {
+              "type": "array",
+              "description": "可选：一键联动多滑块的情景预设胶囊（兼容别名 scenario_presets）。",
+              "items": {
+                "type": "object",
+                "required": ["label", "values"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "values": { "type": "object" },
+                  "note": { "type": "string" }
+                }
+              }
+            },
+            "scenario_presets": {
+              "type": "array",
+              "description": "v1.5 可选：一键剧本预设胶囊 [{id?, label, values, note?}]（未配置时自动按滑块 min/default/max 智能合成保守/基准/乐观三挡）。",
+              "items": {
+                "type": "object",
+                "required": ["label", "values"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "values": { "type": "object" },
+                  "note": { "type": "string" }
+                }
+              }
+            },
+            "driver_tree": {
+              "type": "object",
+              "required": ["root_label", "formula_display", "branches"],
+              "properties": {
+                "root_label": { "type": "string" },
+                "formula_display": { "type": "string" },
+                "branches": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "metric_id", "desc"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "metric_id": { "type": "string" },
+                      "op": { "type": "string" },
+                      "desc": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "inputs": { "type": "array", "minItems": 2 },
+            "metrics": { "type": "array", "minItems": 2 },
+            "verdict_rules": { "type": "array", "minItems": 1 },
+            "role_notes": { "type": "object" }
+          }
+        },
+        "stage_gates": {
+          "type": "array",
+          "description": "母型 4 (pitch_budget) 配套：Stage-Gate 阶段止损放款时间轴。",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "stage", "cash_cap", "cumulative_cap", "unlock_condition", "stop_loss_rule", "status", "anchor_id"],
+            "properties": {
+              "id": { "type": "string" },
+              "stage": { "type": "string" },
+              "cash_cap": { "type": "string" },
+              "cumulative_cap": { "type": "string" },
+              "unlock_condition": { "type": "string" },
+              "stop_loss_rule": { "type": "string" },
+              "status": { "type": "string", "enum": ["active", "locked", "done"] },
+              "anchor_id": { "type": "string" }
+            }
+          }
+        },
+        "pareto_arena": {
+          "type": "object",
+          "description": "母型 5 (tradeoff_decision)：动态权重帕累托竞技场（含分项堆叠条与翻转临界提示）。",
+          "required": ["title", "description", "criteria", "options"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "scenario_presets": {
+              "type": "array",
+              "description": "v1.5 可选：帕累托权重赛马一键偏好剧本预设 [{id?, label, values, note?}]。",
+              "items": {
+                "type": "object",
+                "required": ["label", "values"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "values": { "type": "object" },
+                  "note": { "type": "string" }
+                }
+              }
+            },
+            "criteria": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "default_weight", "desc"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "default_weight": { "type": "number", "minimum": 1, "maximum": 10 },
+                  "desc": { "type": "string" }
+                }
+              }
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "tagline", "scores", "pros", "cons", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "tagline": { "type": "string" },
+                  "scores": { "type": "object" },
+                  "pros": { "type": "string" },
+                  "cons": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "delta_board": {
+          "type": "object",
+          "description": "母型 6 (progress_pulse)：异常差分看板（绿灯折叠为一行静音胶囊，聚焦 Delta 与红灯阻塞拍板）。",
+          "required": ["title", "description", "green_items", "deltas", "blockers"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "green_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "note"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "note": { "type": "string" }
+                }
+              }
+            },
+            "deltas": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "metric", "before", "after", "impact"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "metric": { "type": "string" },
+                  "before": { "type": "string" },
+                  "after": { "type": "string" },
+                  "direction": { "type": "string", "enum": ["up", "down", "warn"] },
+                  "magnitude_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "impact": { "type": "string" }
+                }
+              }
+            },
+            "blockers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "severity", "owner", "deviation", "decision_needed", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "severity": { "type": "string", "enum": ["critical", "warn"] },
+                  "owner": { "type": "string" },
+                  "deviation": { "type": "string" },
+                  "decision_needed": { "type": "string" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "subtext_decoder": {
+          "type": "object",
+          "description": "母型 7 (meeting_debrief) 积木 1：表面原话 vs 潜台词真意破译矩阵 + ASR 关键误识勘误胶囊。",
+          "required": ["title", "items"],
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "asr_errata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["asr_wrong", "actual_term", "impact"],
+                "properties": {
+                  "asr_wrong": { "type": "string" },
+                  "actual_term": { "type": "string" },
+                  "impact": { "type": "string" }
+                }
+              }
+            },
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "speaker_tag", "surface_quote", "subtext", "counter_play", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "speaker_tag": { "type": "string" },
+                  "surface_quote": { "type": "string" },
+                  "subtext": { "type": "string" },
+                  "counter_play": { "type": "string" },
+                  "signal": { "type": "string", "enum": ["opportunity", "objection", "trap"] },
+                  "internal_only": { "type": "boolean" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "consensus_boundary": {
+          "type": "object",
+          "description": "母型 7 (meeting_debrief) 积木 2：已锁死硬共识 vs 悬而未决灰区双栏对照。",
+          "required": ["title", "locked_consensus", "open_gray_zones"],
+          "properties": {
+            "title": { "type": "string" },
+            "locked_consensus": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "detail", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "detail": { "type": "string" },
+                  "internal_only": { "type": "boolean" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            },
+            "open_gray_zones": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "risk_note", "anchor_id"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "risk_note": { "type": "string" },
+                  "severity": { "type": "string", "enum": ["critical", "warn"] },
+                  "internal_only": { "type": "boolean" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "ball_in_court": {
+          "type": "object",
+          "description": "母型 7 (meeting_debrief) 积木 3：下一步球权归属（我方/合作方/终端客户）与重启触发器。",
+          "required": ["title", "current_holder", "status_banner", "moves"],
+          "properties": {
+            "title": { "type": "string" },
+            "current_holder": { "type": "string", "enum": ["us", "partner", "client"] },
+            "status_banner": { "type": "string" },
+            "moves": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "holder", "owner_label", "action", "unlock_trigger", "window"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "holder": { "type": "string", "enum": ["us", "partner", "client"] },
+                  "owner_label": { "type": "string" },
+                  "action": { "type": "string" },
+                  "unlock_trigger": { "type": "string" },
+                  "window": { "type": "string" },
+                  "is_blocking": { "type": "boolean" },
+                  "internal_only": { "type": "boolean" },
+                  "anchor_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "l1_mental_model": {
+      "type": "object",
+      "description": "v0.1/v0.2 向下兼容区块（sandbox / flow_map / quiz_gate）。"
+    },
+    "mindmap": {
+      "type": "object",
+      "description": "v1.0/v1.2 必填：Cowan 4±1 受控多维真 SVG 贝塞尔思维导图（任意父节点直属子节点 ≤4 个，支持 ≥2 套视角树重投影）。",
+      "required": ["title", "lenses"],
+      "properties": {
+        "title": { "type": "string" },
+        "lenses": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "focus", "root"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "focus": { "type": "string" },
+              "root": { "$ref": "#/$defs/mindmap_node" }
+            }
+          }
+        }
+      }
+    },
+    "director_walkthrough": {
+      "type": "object",
+      "description": "v1.0/v1.2 必填：静音优先 20 秒 Keynote + 左右分屏实时聚光灯总监汇报台（遵守 Mayer 视听去冗余定律）。",
+      "required": ["title", "presenter_name", "presenter_role", "beats"],
+      "properties": {
+        "title": { "type": "string" },
+        "presenter_name": { "type": "string" },
+        "presenter_role": { "type": "string" },
+        "beats": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "order",
+              "beat_type",
+              "label",
+              "slide_headline",
+              "focal_kpi",
+              "focal_caption",
+              "target_view",
+              "turn_ids"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "order": { "type": "integer", "minimum": 1 },
+              "beat_type": { "type": "string", "enum": ["hook", "board", "risk", "decision"] },
+              "label": { "type": "string" },
+              "slide_headline": { "type": "string", "description": "大屏极简核心标题（≤40 字，与 focal_kpi 合计严控 ≤65 字）。" },
+              "focal_kpi": { "type": "string", "description": "高冲击力核心焦点数字/状态指标。" },
+              "focal_metric_id": { "type": "string", "description": "可选：绑定的沙盘指标 ID，由编译器 AST 强校验或自动对齐。" },
+              "focal_caption": { "type": "string", "description": "辅助小标（简短说明单位或对象）。" },
+              "executive_note": { "type": "string", "description": "v1.2 总监静音手记：1–2 句精炼口语化点拨（≤110 字），让静音速刷老板 3 秒秒懂潜台词。" },
+              "target_view": { "type": "string", "enum": ["spotlight", "canvas", "mindmap", "l2", "l0"] },
+              "spotlight_target": { "type": "string", "description": "可选：同屏右栏聚焦的目标模块/节点选择器（兼容 spotlight_selector）。" },
+              "spotlight_selector": { "type": "string", "description": "兼容别名：同 spotlight_target。" },
+              "quiz_question_id": { "type": "string", "description": "可选：feasibility 母型聚焦盲测题时指定精确题目 ID，消除分屏左右语义错位。" },
+              "demo_overrides": { "type": "object", "description": "可选：该幕推演沙盘的压力测试参数覆盖（兼容 sandbox_demo）。" },
+              "sandbox_demo": { "type": "object", "description": "兼容别名：同 demo_overrides。" },
+              "turn_spotlights": {
+                "type": "array",
+                "description": "可选：在长幕音频播放中按 turn_id 逐句跳动激光聚光焦点。",
+                "items": {
+                  "type": "object",
+                  "required": ["turn_id", "selector"],
+                  "properties": {
+                    "turn_id": { "type": "string" },
+                    "selector": { "type": "string" },
+                    "label": { "type": "string" }
+                  }
+                }
+              },
+              "turn_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" },
+                "description": "绑定的 audio_brief.turns[].id 列表，供音画帧级编舞。"
+              },
+              "anchor_id": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "l2_critic_and_claims": {
+      "type": "object",
+      "required": ["claims", "objections", "slop_cut_words", "slop_cut_notes"]
+    },
+    "l3_evidence_index": {
+      "type": "array",
+      "minItems": 1
+    },
+    "audio_brief": {
+      "type": "object",
+      "description": "3 分钟双人/总监高密度通勤音频脚本。"
+    }
+  },
+  "$defs": {
+    "mindmap_node": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "scent": { "type": "string", "description": "信息气味胶囊（量级/权重/结论，如 毛利75% / 一票否决）。" },
+        "weight_pct": { "type": "number", "minimum": 0, "maximum": 100, "description": "可选：气味胶囊内的量级/权重微进度条百分比。" },
+        "tier": { "type": "string", "enum": ["firsthand_green", "external_amber", "assumption_red"] },
+        "polarity": { "type": "string", "enum": ["+", "-", "⚡", "·"] },
+        "detail": { "type": "string" },
+        "anchor_id": { "type": "string" },
+        "internal_only": { "type": "boolean", "description": "可选：若为 true，导出对外脱敏版 HTML 时物理剪除该节点及子树。" },
+        "children": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Cowan 4±1 铁律：任意父节点直属子节点最多 4 个。",
+          "items": { "$ref": "#/$defs/mindmap_node" }
+        }
+      }
+    }
+  }
+}

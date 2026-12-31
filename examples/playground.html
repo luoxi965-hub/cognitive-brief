@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief IR v1.6 实时认知体检与编译工坊 · Live Playground</title>
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --bg-subtle: #F2F0E8;
+      --surface: #FFFFFF;
+      --surface-elevated: #FCFBF8;
+      --border: #E6E4DD;
+      --border-strong: #CFCBC0;
+      --text: #141413;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+
+      --accent: #1D4ED8;
+      --accent-soft: #EFF4FF;
+      --accent-border: #C7D7FE;
+
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+
+      --editor-bg: #14171F;
+      --editor-gutter: #1B202C;
+      --editor-text: #E5E7EB;
+      --editor-border: #2B3345;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-sm: 0 6px 20px rgba(20, 20, 19, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0C0E14;
+      --bg-subtle: #11151F;
+      --surface: #141821;
+      --surface-elevated: #191F2B;
+      --border: #242A38;
+      --border-strong: #353E52;
+      --text: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.34);
+
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.32);
+
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-border: rgba(248, 113, 113, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .svg-ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost, .btn-primary, .preset-pill, .stress-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
+    .btn-primary {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 24px 64px;
+    }
+
+    .preset-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .preset-row::-webkit-scrollbar { display: none; }
+    .preset-pill {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .preset-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    html[data-theme="dark"] .preset-pill.active {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 43fr 57fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    /* 6 维认知负荷实时 Linter 仪表盘 */
+    .linter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-big {
+      font-size: 28px;
+      font-weight: 850;
+      line-height: 1;
+    }
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dim-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .dim-bar {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .dim-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .issues-box {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .issue-row {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+    .issue-err {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+    .issue-ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-weight: 650;
+    }
+
+    /* 带行号 JSON 实时编辑器 */
+    .editor-frame {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--editor-border);
+      background: var(--editor-bg);
+      height: 460px;
+      overflow: hidden;
+    }
+    .line-gutter {
+      background: var(--editor-gutter);
+      color: #6B7280;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px 8px 12px 0;
+      text-align: right;
+      white-space: pre;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid var(--editor-border);
+    }
+    .json-textarea {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--editor-text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    /* 右侧实时预览舞台 */
+    .pv-hook {
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin: 10px 0 12px;
+    }
+    .pv-verdict-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 14px;
+    }
+    .pv-verdict-txt {
+      margin: 4px 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+    }
+    .pv-section {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      margin-bottom: 12px;
+    }
+    .pv-sec-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 750;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wf-mini-bar {
+      display: flex;
+      min-height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .cli-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--editor-bg);
+      color: #E5E7EB;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .hide-m { display: inline; }
+    @media (max-width: 1024px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 0 12px; }
+      .shell { padding: 12px 12px 52px; }
+      .panel-card, .preset-toolbar { padding: 14px 13px; }
+      .dim-grid { grid-template-columns: 1fr; }
+      .hide-m { display: none; }
+      .preset-row {
+        padding-right: 16px;
+        mask-image: linear-gradient(to right, #000 88%, transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <a href="./index.html" class="btn-ghost">← <span class="hide-m">返回早会</span>总控舱</a>
+        <a href="./benchmark_10x.html" class="btn-ghost"><span class="hide-m">15× 演进</span>基准</a>
+        <span class="badge badge-accent num hide-m">Brief IR v1.6 · Live Studio</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn-ghost" id="format-json-btn"><span class="hide-m">格式化 </span>JSON</button>
+        <button type="button" class="btn-primary" id="download-ir-btn">下载 .ir.json</button>
+        <button type="button" class="btn-ghost" id="theme-toggle">暗色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="preset-toolbar" aria-label="8大认知母型示例模板与门禁压力测试">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h1 style="margin:0;font-size:18.5px;line-height:1.3;">Brief IR 零环境浏览器实时认知体检与编译工坊（8 大全母型）</h1>
+          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">无需安装 Python：左侧加载 8 大母型真实 JSON 或动手改字，毫秒级运行 6 维认知负荷 Linter 并在右侧预览拓扑画布。</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="stress-btn btn-ghost" id="inject-violation-btn" style="border-color:var(--red-border);color:var(--red);">
+            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>模拟违规压测（超字数+5分支）</span>
+          </button>
+          <button type="button" class="stress-btn btn-ghost" id="restore-preset-btn">恢复合规模板</button>
+        </div>
+      </div>
+      <div class="preset-row" id="preset-pills-row"></div>
+    </section>
+
+    <main class="studio-grid">
+      <!-- 左栏：实时 6 维认知负荷体检仪 + JSON 代码编辑器 -->
+      <section class="panel-card" aria-label="实时认知负荷Linter与JSON编辑器">
+        <div class="linter-head">
+          <div>
+            <div style="font-size:11.5px;font-weight:750;color:var(--text-muted);letter-spacing:0.04em;">6-DIM COGNITIVE LOAD LINTER</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px;">
+              <span class="score-big num" id="lint-score-val">96</span>
+              <span style="font-size:13px;color:var(--text-muted);">/ 100</span>
+              <span class="badge badge-green" id="lint-status-badge">LINT PASS · 零阻断</span>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);text-align:right;" id="lint-meta-summary"></div>
+        </div>
+
+        <div class="dim-grid" id="lint-dims-grid"></div>
+        <div class="issues-box" id="lint-issues-box"></div>
+
+        <div class="editor-frame">
+          <div class="line-gutter" id="line-gutter">1</div>
+          <textarea class="json-textarea" id="ir-editor" spellcheck="false" aria-label="Brief IR JSON 实时源码编辑器"></textarea>
+        </div>
+      </section>
+
+      <!-- 右栏：实时活体简报沙盒预览与 CLI 命令 -->
+      <section class="panel-card" aria-label="实时简报渲染沙盒预览">
+        <div id="live-preview-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <script id="playground-payload" type="application/json">{"presets":[{"archetype":"domain_onboarding","label":"1 · 行业入门","cn_name":"0→1 陌生行业全景认知科普","ir":{"schema_version":"1.6","meta":{"title":"跨境电商 0→1 全景认知与实操避坑决策简报","subtitle":"国内锚跨洋四道高墙 × $100 订单剥皮瀑布与三流泳道 × 六大门派基因罗盘｜13,001 字实战手册 v1.4 压缩版","kind":"knowledge","archetype":"domain_onboarding","schema_hook":"就像把淘宝店搬去纽约摆摊：拿货价翻5倍卖才够交跨洋运费、关税和退货销毁费。","source_words":13001,"generated_at":"2026-12-31","roles":[{"id":"novice","label":"0→1 跨界创业者","focus":"用国内电商常识 5 分钟穿透跨洋四道墙、$100 单笔真账本与六大入局门派匹配度"},{"id":"operator","label":"实操算账与风控视角","focus":"紧盯 ACOS/ROAS 盈亏平衡线、美欧关税新政、合规收结汇链路与五大灰产封店死穴"}],"source_files":["corpus/01_crossborder_ecommerce/source_doc_01.md"]},"glossary":[{"term":"FBA","aliases":["FBT","官方仓"],"plain_explain":"亚马逊（FBA）或 TikTok（FBT）的官方仓储配送：卖家提前海运备货进官方海外仓，出单后官方 2 天极速送达并给流量加权。","why_it_matters":"转化率最高但重资金压货，一旦选错品滞销，高昂月度仓储费与清货折损会迅速吞噬本金。"},{"term":"TRO","aliases":["临时限制令","钓鱼律所"],"plain_explain":"美国法院针对商标、版权或外观专利侵权签发的紧急冻结令，欧美律所专门批量取证钓鱼起诉。","why_it_matters":"哪怕商品标题误用一个被注册成商标的普通英文词，整个店铺余额也会瞬间被冻死，和解金动辄数千至数万美元。"},{"term":"ROAS","aliases":["CPA"],"plain_explain":"ROAS 是每花 1 美元广告费换回几美元营收；CPA 是获取一笔成交订单所烧掉的广告费（欧美独立站常达 $18–$35+）。","why_it_matters":"独立站与社交兴趣电商的生命线，ROAS 通常需 ≥2.5–3.0 才能覆盖货本与跨洋履约保本。"},{"term":"ACOS","aliases":["TACOS","PPC"],"plain_explain":"PPC 是站内按点击付费广告；ACOS = 广告费÷广告销售额，TACOS = 广告费÷全店总销售额（衡量广告是否撬动了免费自然流）。","why_it_matters":"亚马逊标准件健康 TACOS 约 15%，一旦飙到 25% 叠加退货就会把账面毛利直接打成亏损。"},{"term":"全托管","aliases":["半托管"],"plain_explain":"全托管由工厂供货至国内仓、平台包定价与流量；半托管需卖家提前备货海外本土仓发尾程，但平台依然握有绝对核价权。","why_it_matters":"无源头工厂底价的纯贸易商进去极易沦为微利苦力，半托管 48 小时无物流轨迹还会被重罚几十元/单。"},{"term":"头程","aliases":["尾程","美森快船","3PL"],"plain_explain":"头程指货从中国运到目的国仓库（如 18–25 天达的美森快船）；3PL 是第三方海外仓；尾程指从海外仓用 USPS/UPS 派送到买家门口。","why_it_matters":"跨洋尾程单票动辄 $4–$15+，直接决定了跨境定价必须达到国内采购价的 4–6 倍。"},{"term":"万里汇","aliases":["合规结汇","连连国际","空中云汇"],"plain_explain":"持牌跨境第三方收款机构，为国内卖家开立海外本地虚拟银行子账户收美元，再凭真实订单流水合法结汇成人民币回国。","why_it_matters":"费率仅 0.2%–0.5% 且不占个人 5 万美元额度；严禁走地下钱庄私卡换汇，极易撞涉诈黑钱遭公安司法冻卡。"},{"term":"Chargeback","aliases":["信用卡拒付","拒付","滚动保证金"],"plain_explain":"海外买家直接找发卡银行强制撤回刷卡款，银行不仅划走货款还罚商家 $15–$25/笔；滚动保证金指支付通道强押 10%–30% 流水达 90–180 天。","why_it_matters":"独立站拒付率一旦突破 0.75%–1%，Stripe/PayPal 会立即封号冻款半年，直接抽干现金流。"},{"term":"T86","aliases":["小额免税","Section 321"],"plain_explain":"原美国 $800 以下直邮小包免征进口关税并快速清关的政策，已于 2025–2026 年被美国彻底永久废除。","why_it_matters":"连同欧盟 2026.7.1 取消 €150 免税改征 €3/项固定关税，彻底终结了中国廉价直邮小包逃税铺货时代。"},{"term":"DDP","aliases":["双清包税","DDU"],"plain_explain":"DDP（完税后交货）指卖家/货代包办运费、清关与进口关税送货上门；DDU 则让海外买家收货时自己去海关补税。","why_it_matters":"B2C 零售若误走 DDU 会引发海外买家大面积拒收与差评退款，头程补货必须确认合规 DDP 口径。"},{"term":"POD","aliases":["按需打印","Dropshipping"],"plain_explain":"Dropshipping 是一件代发；POD 指买家下单后才由欧美本地印厂把设计图印在马克杯或墙画上本地寄出，0 囤货、0 跨国关税。","why_it_matters":"5 万以内极轻资产试水独立站实物微品牌的少数窄门，但须避开高退货尺码服装并严控冷启广告 CPA。"},{"term":"MoR","aliases":["名义商户","EPR","GPSR"],"plain_explain":"MoR（如 Gumroad/Paddle）代你作为名义商户自动代缴全球税费；EPR 与 GPSR 是欧盟强制的环保回收税与欧盟产品安全负责人法规。","why_it_matters":"数字商品与软件借 MoR 可零成本搞定全球税务合规，而做欧洲实物则必须承担高昂的 VAT+EPR+GPSR 硬门槛。"}],"l0_pulse":{"verdict":"跨境电商=国内电商+四道跨国高墙；免税直邮已死，新手须先用0元7天沙盘算透单品净利再选门派。","delta":"2026美废T86、欧征€3固定税终结小包红利；国内2倍定价出海必亏，售价须达采购价4–6倍且严防TRO冻款。","actions":[{"id":"cb-on-1","text":"先跑 0 元 7 天体感沙盘：切美国邮编 10001 拆 3 款商品净利、问 2 家美森 DDP 货代报价、开免费 Shopify Partner 测试店。","urgency":"high","roles":["novice","operator"]},{"id":"cb-on-2","text":"严守新手选品五不碰：避开带电带磁、液体粉末、儿童玩具、食品接触与超重件，只看采购价 ≤ 售价 1/5 且 <500g 细分类目。","urgency":"high","roles":["novice","operator"]},{"id":"cb-on-3","text":"锁死合规底线：上架前必查美欧商标与外观专利防 TRO，拒买本土资料店与跑水单，回款只走万里汇等持牌通道结汇。","urgency":"medium","roles":["novice","operator"]}],"role_verdicts":{"novice":{"verdict":"你已懂国内电商60%底座，出海只需补齐物流、关税、外汇、版权四道墙，千万别花几千买无货源割韭菜课。","delta":"除了亲自压货卖实物，给海外商家做 AI/微 SaaS 卖水人（0物流0关税）同样是极高现金质量的跨境正道。","focus_tip":"先点开「四道高墙破冰桥」与「$100 订单瀑布条」，再在下方门派罗盘勾选你的本金与技能筛出命定打法。"},"operator":{"verdict":"警惕“账面赚钱、兜里没钱”的海上库存陷阱：单品净利必须扣清15%佣金、15%+广告、尾程、退货销毁与汇损。","delta":"大陆主体开 Shopify 无原生支付会被加收 0.6%–2% 通道费；独立站拒付率超 1% 即封通道冻款 90–180 天。","focus_tip":"重点核对三流泳道卡点与五大灰产爆雷清单，每天紧盯单 SKU 真实净利与现金周转周期（CCC）。"}}},"primary_canvas":{"known_unknown_bridge":{"title":"已知锚未知破冰桥：比国内淘宝/抖音到底多出哪 4 道硬墙？","description":"选品、上架、投流与国内电商 60% 同构；新手真正亏钱全栽在下面 4 道跨国物理与制度高墙上。","bridges":[{"id":"br-tax","known_exp":"国内一套营业执照 + 增值税发票通吃全国，无跨省关税与安规强检。","new_wall":"2026 美永久废除 $800 小额免税 T86，欧 7.1 起征 €3/项固定关税 + VAT/EPR/GPSR，小包逃税终结。","wall_tag":"海关与税务清关墙","unlock_play":"告别廉价直邮铺货，主力转海运大柜正式报关 DDP + 海外仓摊薄清关费，销美欧必查 FCC/CPC/CE 认证。","anchor_id":"CBO-E1"},{"id":"br-log","known_exp":"义乌发全国快递 2–3 元、三天必达，买家退货有几毛钱运费险兜底。","new_wall":"跨洋头程海运压款 25–45 天，海外尾程快递单票 $4–$15+，且 $25 商品退回中国运费超 $30 只能本地销毁。","wall_tag":"跨洋头尾程物流墙","unlock_play":"重构定价倍率：跨境零售价须 ≥ 国内采购价 4–6 倍，选 <500g 无尺码轻小件，退货走本地弃置或换标二销。","anchor_id":"CBO-E2"},{"id":"br-fx","known_exp":"买家支付宝/微信秒到账，人民币直接进国内对公户或银行卡，无拒付罚款。","new_wall":"外币刷卡扣 ~2.9%+$0.30、平台压账 7–30 天，遇信用卡 Chargeback 拒付每笔倒罚 $15–$25，超 1% 封号冻款半年。","wall_tag":"外汇收结汇合规墙","unlock_play":"独立站优先用香港/美主体开 Shopify Payments，平台回款绑万里汇/连连/空中云汇（0.2%–0.5%）凭订单合规结汇。","anchor_id":"CBO-E4"},{"id":"br-tro","known_exp":"国内平台抄公版详情图、蹭热词最多下架扣分，一张身份证或手机卡随手起新店。","new_wall":"欧美 TRO 钓鱼律所搜集商标/外观侵权直接向法院申请冻死全店资金；平台防关联算法严抓 IP 与指纹连坐封店。","wall_tag":"海外知识产权 TRO 墙","unlock_play":"上架前必查 USPTO/EUIPO 商标与外观专利、自拍/AI 重制本土化素材，用紫鸟/AdsPower 指纹浏览器+纯净静态 IP 隔离。","anchor_id":"CBO-E3"}]},"unit_anatomy":{"title":"微观单笔订单三流解剖仪：美国买家花 $100 买你一件商品，钱被谁分走了？","unit_label":"美国买家支付 $100 的标准跨境零售订单（参照亚马逊 FBA / 独立站实战均值折算）","unit_total":100,"currency_symbol":"$","slices":[{"id":"sl-bom","label":"采购与贴标货本","share_pct":16,"amount":16,"kind":"cost","hidden_rule":"含 1688 出厂价、FNSKU 单品条码、Made in China 产地标与防摔包装（漏贴产地标海关直接扣货）。","anchor_id":"CBO-E2"},{"id":"sl-ship","label":"头程关税+尾程仓配","share_pct":24,"amount":24,"kind":"tax","hidden_rule":"头程海运 DDP 正式报关关税约占 8%，美国本土 FBA/USPS 尾程派送与月度仓储吃掉 16%（大件超重会翻倍）。","anchor_id":"CBO-E2"},{"id":"sl-comm","label":"平台佣金/收单通道","share_pct":15,"amount":15,"kind":"fee","hidden_rule":"亚马逊多数类目刚性抽佣 15%；独立站虽无大平台佣金，但刷卡通道+插件+大陆主体附加费亦占 5%–8%。","anchor_id":"CBO-E2"},{"id":"sl-ads","label":"广告投流(ACOS/ROAS)","share_pct":20,"amount":20,"kind":"fee","hidden_rule":"健康站内 TACOS 约 15%，但新品冷启或独立站 Meta 投流常占 20%–35%，广告一失控立刻把净利吃穿。","anchor_id":"CBO-E2"},{"id":"sl-risk","label":"退货与汇损","share_pct":9,"amount":9,"kind":"risk","hidden_rule":"欧美 30 天无理由退货（6%–12% 折损常无法二销）+ Chargeback 拒付预提 + 跨境收款结汇费（0.3%–1.2%）。","anchor_id":"CBO-E4"},{"id":"sl-net","label":"真实落袋税前净利","share_pct":16,"amount":16,"kind":"profit","hidden_rule":"看似毛利 84%，层层剥皮后健康稳态净利约 10%–20%；且这笔钱往往还要继续压进下一批海上补货柜里！","anchor_id":"CBO-E2"}],"flows":[{"id":"fl-goods","lane":"商品流","label":"中国产业带 → 海外买家门前","steps":["1688工厂质检贴标","美森快船头程报关","目的国清关完税(DDP)","海外仓(FBA/3PL)","USPS/UPS 2–5天派送"],"choke_point":"断货丢排名权重 vs 备货过多滞销仓储费爆仓；跨国退货回不来只能本地弃置或换标","anchor_id":"CBO-E3"},{"id":"fl-info","lane":"信息流","label":"防关联基建 → 流量转化与履约回传","steps":["紫鸟/纯净IP防关联","USPTO防TRO排查","Listing SEO/短视频钩子","PPC/ROAS投流","ERP 48h内回传真实轨迹"],"choke_point":"一机多店关联连坐封号；半托管/平台 48 小时无上网扫描轨迹直接按单重罚","anchor_id":"CBO-E3"},{"id":"fl-money","lane":"资金流","label":"海外刷卡 → 压账 → 合规结汇回国","steps":["买家Visa/PayPal付美元","平台/网关压账7–30天","万里汇/空中云汇虚拟美户","凭真实订单合规结汇RMB"],"choke_point":"拒付率 >1% 触发支付封号与 90–180 天滚动保证金冻结；私卡地下换汇涉冻卡红线","anchor_id":"CBO-E4"}]},"sect_compass":{"title":"主流门派基因匹配罗盘：6 大出海门派，哪一派适合你的底牌？","description":"点击勾选你的真实禀赋与风险约束，罗盘实时点亮命定门派并灰掉高危炮灰赛道。","traits":[{"id":"light_5w","label":"≤5万轻本金起步"},{"id":"ai_soft","label":"懂 AI / 软件自动化工具"},{"id":"zero_stock","label":"零囤货风险偏好"}],"sects":[{"id":"sect-saas","name":"跨境 AI / 微 SaaS 卖水人","fit_traits":["light_5w","ai_soft","zero_stock"],"trap_traits":[],"capital_need":"极轻（≤5 万元，首月 ≤¥8,000 验证）","core_play":"给海外 Shopify/TikTok 商家卖痛点插件或防骗样工具，收美元月费 MRR，0 物流、0 关税、0 实物退货，净利率可达 80%+。","fatal_trap":"切忌赚国内卖家 RMB（免费内卷+1元拼号），也别做无跨店数据壁垒的纯套壳 UI 插件。","anchor_id":"CBO-E5"},{"id":"sect-pod","name":"无货源一件代发 / 本地 POD 定制","fit_traits":["light_5w","zero_stock"],"trap_traits":[],"capital_need":"极轻（1 万–5 万元）","core_play":"出单后由欧美本地 POD 印厂（Printify/Gelato）按需印制马克杯/墙画本地发货，绕开跨国运费与关税。","fatal_trap":"严禁碰赛盈/公共海外仓同质化大件代发（净利仅 5% 且一单退货吃十单利润，直邮慢易遭拒付冻款）。","anchor_id":"CBO-E5"},{"id":"sect-kol","name":"内容达人社交电商 / 营销媒介","fit_traits":["ai_soft","zero_stock"],"trap_traits":[],"capital_need":"轻中（3 万–15 万元，严禁代垫达人款）","core_play":"靠前 3 秒痛点短视频或自动化建联高 GPM 带货达人爆单；若结合 AI 自动化做垂直服务可免囤货。","fatal_trap":"免费寄样达人鸽子率高达 40%–70%，纯人工媒介人力成本占 60%–75% 且员工离职即带客飞单。","anchor_id":"CBO-E5"},{"id":"sect-dtc","name":"品牌独立站（Shopify DTC）","fit_traits":["ai_soft"],"trap_traits":["light_5w"],"capital_need":"中等（5 万–30 万元）","core_play":"自建 Shopify 官网 + Meta/Google 投流 + Klaviyo 邮件私域沉淀 15%–25% 复购，不受大平台封店摆布，毛利 50%–70%。","fatal_trap":"完全没有平台免费自然流量，欧美冷启广告 CPA 常达 $18–$35+，选品或素材拉胯会迅速烧穿小额本金。","anchor_id":"CBO-E5"},{"id":"sect-fba","name":"亚马逊 FBA 平台精品自营","fit_traits":[],"trap_traits":["light_5w","zero_stock"],"capital_need":"重资金（10 万–50 万+ 海运压货）","core_play":"大批量海运头程备货至亚马逊美国官方仓，吃站内高购买意图搜索流量 + PPC 竞价冲类目排名，出单最稳。","fatal_trap":"资金全压在海上与仓库货柜里（账面赚钱兜里没钱），5 万本金扛不住一次选品滞销或 TRO/关联封店。","anchor_id":"CBO-E5"},{"id":"sect-managed","name":"全托管 / 半托管（Temu / SHEIN / TTS）","fit_traits":[],"trap_traits":["light_5w","zero_stock"],"capital_need":"中重（需源头工厂底价或 10 万+ 本土仓备货）","core_play":"平台全包流量与前台运营，适合拥有极致成本优势的产业带源头工厂清产能走量。","fatal_trap":"平台握有绝对核价权把净利压至 3%–8%，半托管超时罚款与仅退款频发，无工厂底价的跨界新手必成炮灰。","anchor_id":"CBO-E5"}]}},"mindmap":{"title":"跨境电商 0→1 全景心智地图（Cowan 4±1 双切面拓扑）","lenses":[{"id":"order_flows","label":"按一笔订单三流与基建解构","focus":"先看懂货怎么出、流量怎么来、美元怎么安全落袋","root":{"id":"cbo-r1","label":"跨境 B2C 单笔交易闭环","children":[{"id":"cbo-b1","label":"主体与防关联基建","scent":"Step 1 底座","weight_pct":78,"tier":"firsthand_green","polarity":"+","detail":"选对公司主体决定收单费率，隔离环境防连坐封店。","children":[{"id":"cbo-b1-1","label":"香港/美 LLC 可开 Shopify Payments 免 2% 附加费","scent":"省通道税","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E4"},{"id":"cbo-b1-2","label":"紫鸟/AdsPower 指纹浏览器 + 纯净静态 IP 隔离","scent":"防关联封号","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E3"}]},{"id":"cbo-b2","label":"跨洋商品流与清关","scent":"4–6倍定价","weight_pct":88,"tier":"external_amber","polarity":"+","detail":"2026 免税终结，海运 DDP + 海外仓成主流标配。","children":[{"id":"cbo-b2-1","label":"美废 T86 / 欧征 €3 固定税，大柜 DDP 摊薄关税","scent":"2026铁幕","tier":"external_amber","polarity":"-","anchor_id":"CBO-E1"},{"id":"cbo-b2-2","label":"FBA/3PL 本土 2–5 天达；本地 POD 零关税绕行","scent":"尾程$4–15+","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E3"}]},{"id":"cbo-b3","label":"双轨流量获取引擎","scent":"ACOS vs ROAS","weight_pct":84,"tier":"firsthand_green","polarity":"+","detail":"人找货拼搜索 SEO，货找人拼前 3 秒短视频钩子。","children":[{"id":"cbo-b3-1","label":"货架搜索（Amazon）：Listing SEO + PPC 控 TACOS ≤15%","scent":"人找货","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E2"},{"id":"cbo-b3-2","label":"兴趣社交（TTS/独立站）：短视频/高 GPM 达人控 ROAS ≥2.8","scent":"货找人","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E3"}]},{"id":"cbo-b4","label":"三段式资金回流管道","scent":"0.2%–0.5%结汇","weight_pct":76,"tier":"firsthand_green","polarity":"+","detail":"前端收单 → 持牌虚拟外币户 → 凭订单合规结汇。","children":[{"id":"cbo-b4-1","label":"万里汇(≤0.3%)/连连(0.2%)/空中云汇承接平台美元","scent":"不占5万额度","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E4"},{"id":"cbo-b4-2","label":"9610/9710/9810/0110 海关监管代码阳光完税","scent":"合规长青","tier":"external_amber","polarity":"+","anchor_id":"CBO-E4"}]}]}},{"id":"fatal_traps","label":"按五大灰产与爆雷死法解构","focus":"先排清让 80% 跨界新手血本无归的五颗致命地雷","root":{"id":"cbo-r2","label":"2026 跨境新手五大爆雷死法","children":[{"id":"cbo-k1","label":"买美区本土资料店 & 跑水单","scent":"100%封店吞款","weight_pct":95,"tier":"firsthand_green","polarity":"-","detail":"灰产捷径已被平台风控与官方物流直连彻底焊死。","children":[{"id":"cbo-k1-1","label":"二审严查法人水电煤账单与真人视频，买店必封","scent":"冻款百天","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E6"},{"id":"cbo-k1-2","label":"平台直连 USPS 严打虚拟海外仓与偷逃邮资跑水单","scent":"永久封杀","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E6"}]},{"id":"cbo-k2","label":"无货源躺赚课 & 公共仓铺货","scent":"退1单亏10单","weight_pct":90,"tier":"firsthand_green","polarity":"-","detail":"培训机构学费+倒卖黑店+滞销公共货盘三连割。","children":[{"id":"cbo-k2-1","label":"公共海外仓数千卖家同款比价，实操净利仅 5% 或亏","scent":"同质绞肉","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E5"},{"id":"cbo-k2-2","label":"欧美退货寄不回国，大件退件检测销毁费倒贴穿底","scent":"负现金流","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E6"}]},{"id":"cbo-k3","label":"盲抄公版图撞上 TRO 律所","scent":"全店余额秒冻","weight_pct":86,"tier":"external_amber","polarity":"-","detail":"不查 USPTO 商标与外观专利就上架等于裸奔送人头。","children":[{"id":"cbo-k3-1","label":"标题误踩商标词即遭美国法院 TRO 冻结全部回款","scent":"和解费数万$","tier":"external_amber","polarity":"-","anchor_id":"CBO-E3"},{"id":"cbo-k3-2","label":"破法：上架前完成商标/外观专利/版权图三重排雷","scent":"强制前置","tier":"firsthand_green","polarity":"+","anchor_id":"CBO-E3"}]},{"id":"cbo-k4","label":"拒付爆表与私卡地下换汇","scent":"封通道/冻卡","weight_pct":85,"tier":"firsthand_green","polarity":"-","detail":"资金管道一断，前端卖得越猛死得越快。","children":[{"id":"cbo-k4-1","label":"直发慢触发 Chargeback >1%，Stripe/PayPal 冻款 180 天","scent":"每笔罚$15–25","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E4"},{"id":"cbo-k4-2","label":"私卡走地下钱庄换汇极易撞涉诈黑钱被司法冻结","scent":"必走持牌行","tier":"firsthand_green","polarity":"-","anchor_id":"CBO-E6"}]}]}}]},"director_walkthrough":{"title":"跨境电商 0→1 破冰全景 · 4 幕分屏聚光灯带讲","presenter_name":"出海实战总教练 · 林锐","presenter_role":"联合红队财务风控官拆解跨境底账","beats":[{"id":"cbo-bt1","order":1,"beat_type":"hook","label":"跨洋四道高墙","slide_headline":"底层六成同构，真正生死在四道跨国墙","focal_kpi":"4–6倍定价","focal_caption":"2026 美废 T86 / 欧征 €3 固定税终结免税小包","executive_note":"做过国内电商就已懂跨境 60% 逻辑，但出海多出了跨洋物流、各国关税安规、外汇结汇和 TRO 侵权四道高墙。拿货 30 卖 69 在国内能赚，出海连运费和退货销毁都不够付。","target_view":"canvas","spotlight_target":"#onboard-bridge-card","turn_ids":["cbo-t1","cbo-t2"],"anchor_id":"CBO-E1"},{"id":"cbo-bt2","order":2,"beat_type":"board","label":"$100订单剥皮账","slide_headline":"百元美金层层剥皮，广告一抖净利归零","focal_kpi":"$16 / $100","focal_caption":"扣货本16+物流24+佣金15+广告20+退货汇损9","executive_note":"看右屏彩色瀑布条：老外刷 100 美元，货本只占 16 刀，大头全被跨洋头尾程 24 刀、平台佣金 15 刀和广告 20 刀抽走；最后剩十来刀净利还常压在下一批海上货柜里。","target_view":"canvas","spotlight_target":"#onboard-anatomy-card","turn_ids":["cbo-t3","cbo-t4","cbo-t5"],"anchor_id":"CBO-E2"},{"id":"cbo-bt3","order":3,"beat_type":"risk","label":"五大割韭菜死穴","slide_headline":"拒买资料店与无货源课，防TRO与拒付冻款","focal_kpi":"5 大禁区","focal_caption":"资料店二审必封 / 跑水单 / TRO秒冻 / 拒付>1%封号","executive_note":"新手最惨的不是没出单，而是出单后钱货两空：买本土资料店二审 100% 封号吞款，抄公版图撞上美国 TRO 律所全店资金秒冻，独立站慢物流触发超 1% 拒付直接冻款半年。","target_view":"l2","spotlight_target":"#view-l2","turn_ids":["cbo-t6","cbo-t7","cbo-t8"],"anchor_id":"CBO-E6"},{"id":"cbo-bt4","order":4,"beat_type":"decision","label":"门派匹配与7天沙盘","slide_headline":"按5万与AI禀赋选门派，先跑0元7天沙盘","focal_kpi":"¥0 试水7天","focal_caption":"轻本金优先微SaaS卖水人/细分POD，远离重压货","executive_note":"5 万以内轻本金叠加 AI 软件能力，千万别去亚马逊 FBA 或全托管给巨头当炮灰，最优解是做海外商家微 SaaS 卖水人或本地 POD；本周先花 0 元跑完 7 天体感沙盘。","target_view":"canvas","spotlight_target":"#onboard-compass-card","turn_ids":["cbo-t9","cbo-t10"],"anchor_id":"CBO-E7"}]},"l2_critic_and_claims":{"objections":[{"id":"cbo-obj-1","title":"照搬国内“2倍倍率薄利多销”与“直邮免税铺货”在 2026 必死无疑","severity":"critical","detail":"美国永久关闭 $800 小额免税 T86、欧盟 2026.7.1 起对 €150 以下包裹每项加征 €3 固定关税，叠加海外尾程单票 $4–$15+ 与退货无法寄回中国，低于 4–6 倍采购倍率直接卖一单亏一单。","mitigation":"选品阶段强制用单 SKU 净利表倒算（扣清 15% 佣金、15%–25% 广告、头尾程 DDP 关税与 6%–12% 退货损耗），只做采购价 ≤ 售价 1/5 的轻小高溢价品或 0 物流软件/数字品。","roles":["novice","operator"]},{"id":"cbo-obj-2","title":"“海外仓无货源躺赚课、买本土资料店、跑水单”是专坑跨界新手的三连杀猪盘","severity":"critical","detail":"培训机构先收几千学费再倒卖美区买来的资料店与公共滞销毁盘；实操中平台二审查法人水电账单与真人视频 100% 封店冻款，平台直连 USPS 一查出虚拟仓/跑水单永久封杀。","mitigation":"坚持自有合规主体（大陆/香港/美国真实主体）+ 指纹浏览器纯净 IP 正规开店，绝不碰任何灰产买店、跑水单与同质化大件公共分销。","roles":["novice","operator"]},{"id":"cbo-obj-3","title":"TRO 知识产权钓鱼冻结与“账面赚钱、海上压货断链”会瞬间击穿小团队现金流","severity":"high","detail":"不查 USPTO 商标与外观专利直接拿 1688 公版图上架，极易遭欧美律所申请 TRO 法院冻结全店余额；而重货模式赚的利润全压在下一批 45 天海运补货柜里。","mitigation":"上架前必做美欧商标与外观专利三排查；轻本金团队严控现金周转周期（CCC），优先选择零库存风险的跨境微 SaaS 卖水人、B2B 先收 30% 定金定制或本地 POD。","roles":["operator","novice"]}],"slop_cut_words":8900,"slop_cut_notes":["将导言与第三篇冗长的国内外对比文字浓缩为 4 道高墙破冰桥与 $100 订单剥皮瀑布条（约 3,400 字）","将 6 大主流商业模式与第四篇工具箱罗列整合为交互式门派基因匹配罗盘（约 2,900 字）","将第六篇 42 个静态黑话词条提炼为 12 组高频核心行话原位 X-Ray 解码盾（约 2,600 字）"],"claims":[{"id":"cbo-c1","tier":"external_amber","statement":"2025–2026 全球关税剧变：美国永久取消 $800 小额免税（T86），欧盟 2026 年 7 月 1 日提前取消 €150 免税改按项征 €3 固定关税，东南亚三方数据穿透追税。","anchor_id":"CBO-E1","challenge":"直邮小包仅剩高毛利测款过渡价值，实物主力必须转向正式报关海运头程 + 本土海外仓或本地 POD。","roles":["novice","operator"]},{"id":"cbo-c2","tier":"firsthand_green","statement":"$35 亚马逊 FBA 标准小件实盘账本：货本 $5（14.3%）+ 头程关税 $2.8（8%）+ 佣金 $5.25（15%）+ FBA 尾程仓储 $5.8（16.6%）+ 广告 $5.25（15%）+ 退货与汇损 $2.8（8%）= 税前净利 $8.10（23.1%）。","anchor_id":"CBO-E2","challenge":"一旦广告 ACOS 冲到 25%、退货率冲到 12%，净利率立刻从 23% 暴跌至 7% 甚至倒贴。","roles":["operator","novice"]},{"id":"cbo-c3","tier":"firsthand_green","statement":"大陆公司开 Shopify 无法用原生 Shopify Payments，接第三方网关会被额外加收 0.6%–2.0% 交易费；香港有限公司（首年约 ¥5,000–¥10,000）支持开通并免该附加费。","anchor_id":"CBO-E4","challenge":"0→1 验证期无需急着花钱注册海外公司，待跑通真实出单或收款闸门后再升级香港/美国主体。","roles":["operator"]},{"id":"cbo-c4","tier":"external_amber","statement":"主流持牌收款行实盘费率：万里汇提现 ≤0.3% 封顶，连连国际在 TTS/Temu 低至 0.2%，空中云汇换汇加点 0.2%–0.5%，派安盈标准提现最高 1.2% 且不满 $6,000 收 $29.95 年费。","anchor_id":"CBO-E4","challenge":"凭真实平台订单流水通过持牌机构结汇回国合法合规，不占用个人每年 5 万美元便利化额度。","roles":["operator","novice"]},{"id":"cbo-c5","tier":"firsthand_green","statement":"产业链现金质量对比：卖水人 Shopify 毛利近 49%、自由现金流率 17%–22%，远高于流量型服饰大卖 2.5% 的净利率；但重资产海外仓与低毛利买量代投属伪卖水人。","anchor_id":"CBO-E5","challenge":"拥有 AI 与软件工程能力的轻本金团队，优先做海外商家的美元效率/风控微工具胜率远高于亲自压货。","roles":["novice"]},{"id":"cbo-c6","tier":"assumption_red","statement":"培训机构鼓吹的“零基础买美区本土店 + 公共海外仓一件代发月入数万”系典型幸存者伪造话术，实操中公共分销净利仅 5%–10% 或亏损，且二审 100% 封店冻款。","anchor_id":"CBO-E6","challenge":"任何要求你先交数千学费再买指定店群或货盘的陪跑项目，一律视为割韭菜直接拉黑。","roles":["novice","operator"]}]},"l3_evidence_index":[{"id":"CBO-E1","title":"跨境比国内电商多出的四道高墙与 2026 美欧关税剧变","file":"corpus/01_crossborder_ecommerce/evidence_ref_01.md","location":"导言 四道墙对比表 L9–L18","excerpt":"跨境售价通常须 = 采购成本 × 4–6 倍才能打平物流与推广……2025–2026 最大剧变：美国永久取消 $800 小额免税（T86），欧盟 2026.7.1 提前取消 €150 免税改按项征 €3 固定关税，东南亚三方数据穿透追税。靠“小包逃税”的时代结束了。","note":"确立跨界入门第一课的定价倍率与免税终结硬前提。"},{"id":"CBO-E2","title":"$35 亚马逊 FBA 标准小件真实剥皮账本与新手选品铁律","file":"corpus/01_crossborder_ecommerce/evidence_ref_02.md","location":"第三篇 Step 2 L73–L85","excerpt":"采购货本 $5.00（14.3%）、头程海运+2026关税 $2.80（8.0%）、亚马逊佣金 15% $5.25、FBA 尾程+月度仓储 $5.80（16.6%）、站内广告 TACOS 15% $5.25、退货折损 6% $2.10、汇兑提现 ~2% $0.70 → 税前净利 $8.10（23.1%；若广告冲到 25%、退货 12%，净利缩至 7% 甚至亏损）。新手严禁碰带电/带磁/液体粉末/儿童玩具/食品接触/大件超重。","note":"支撑单笔交易瀑布条比例拆解与选品避坑红线。"},{"id":"CBO-E3","title":"账号防关联、TRO 法院冻结、安规认证与四大物流路径","file":"corpus/01_crossborder_ecommerce/evidence_ref_03.md","location":"第三篇 Step 1 & Step 3–5 L65–L113","excerpt":"业内标准解法是使用指纹浏览器（紫鸟、AdsPower）+ 独立静态纯净 IP……欧美有专门的律所靠发 TRO（临时限制令）钓鱼维权——哪怕标题里误写了一个被注册成商标的普通英文词，整个店铺的 PayPal/Amazon 余额会瞬间被法院冻结……销美带电须 FCC/UL、儿童须 CPC/CPSC；销欧须 CE + EPR + GPSR。","note":"明确信息流与商品流中的防封店、防侵权与清关准则。"},{"id":"CBO-E4","title":"Chargeback 拒付红线与三段式跨境收单合规结汇管道","file":"corpus/01_crossborder_ecommerce/evidence_ref_04.md","location":"第三篇 Step 6–7 L116–L128","excerpt":"银行会直接把钱划走并额外罚商家 $15–$25/笔拒付费；店铺拒付率一旦超过 0.75%–1%，Stripe/PayPal 会立刻封号并冻结资金 90–180 天！大陆主体开 Shopify 用第三方网关额外加收 0.6%–2.0%；万里汇提现 0.3% 封顶，连连低至 0.2%，空中云汇换汇加点 0.2%–0.5%，凭真实订单流水合规结汇不占个人 5 万美元额度。","note":"锁定资金流安全回国的持牌通道与拒付风控阈值。"},{"id":"CBO-E5","title":"六大主流出海商业模式与卖水人现金质量对比","file":"corpus/01_crossborder_ecommerce/evidence_ref_05.md","location":"第一篇 全景对比表 L24–L41","excerpt":"1. FBA 精品（10–50万+，净利 5%–10%）；2. 全托管/半托管（平台绝对核价权，净利 3%–8%，半托管 48h 无轨迹重罚）；3. 品牌独立站 DTC（5–30万，欧美 CPA $18–$35+）；4. 达人社交电商（达人寄样鸽子率 40%–70%）；5. 无货源/POD（公共分销净利 5%–10% 或亏，细分 POD 毛利 35%–48%）；6. 轻外贸 B2B；旁支卖水人 Shopify 毛利近 49%、FCF 率 17%–22%。","note":"为门派基因匹配罗盘提供客观门槛、利润率与死穴依据。"},{"id":"CBO-E6","title":"2026 新手合规防线与五大常见割韭菜雷区","file":"corpus/01_crossborder_ecommerce/evidence_ref_06.md","location":"第五篇 L149–L156","excerpt":"1. 买美区本土资料店 → 二审核验水电账单与真人视频 100% 永久封店冻款；2. 海外仓无货源躺赚课 → 退一单大件吃光十单利润；3. 虚拟海外仓与跑水单 → 直连 USPS/UPS 永久封店吞款；4. 国内私卡地下换汇 → 撞涉诈资金司法冻卡；5. 不查商标专利抄图 → 撞美国 TRO 律所秒冻资金。","note":"五大新手必死灰产禁区的直接原文出处。"},{"id":"CBO-E7","title":"0 元 7 天体感沙盘行动指南","file":"corpus/01_crossborder_ecommerce/evidence_ref_07.md","location":"第七篇 L211–L221","excerpt":"Day 1 切美国邮编 10001 逛 Amazon 与独立站；Day 2 挑 3 个 1688 商品算扣完 15% 佣金与 15% 广告还剩几毛钱；Day 3 找 2 家美线货代问 50kg 普货美森 DDP 报价；Day 4 注册免费 Shopify Partner 建测试店看插件排行；Day 5–6 刷 Reddit r/shopify、r/TikTokshop 看真店主痛点。","note":"把认知立即转化为零成本一线体感的实操清单。"}]}},{"archetype":"landscape","label":"2 · 利润池","cn_name":"行业调研与价值链利润池","ir":{"schema_version":"1.6","meta":{"title":"省物联 2.0 产业要素协同平台 · 价值链利润池与涉密双轨架构简报","subtitle":"授时×鸿蒙×安全芯片 × 三层解耦存在性脱敏 × v3.0-Pro 双步现金验收｜88,760 字一手调研与架构精算 v1.4 压缩版","kind":"decision","archetype":"landscape","schema_hook":"就像给涉密金库修玻璃调度大厅：外厅看红绿灯免买门票，内库断网锁图纸。","source_words":88760,"generated_at":"2026-12-31","roles":[{"id":"owner","label":"创始人 / 商务与回款风控视角","focus":"锁死单线报备 ¥7.8 万内部底价（对外留 ¥14.8–16.8 万空间）、一期 100% 现金（首笔 ≥50%–60% 预付）与甲方直采硬件零垫资"},{"id":"exec","label":"技术总监 / 三层解耦涉密架构视角","focus":"拆掉飞书 Meego 跨租户席位死锁与豆包权限失控悖论，落地存在性脱敏网关、语音 5s HITL 确认与 L0 国家秘密拒收边界"}],"source_files":["corpus/02_industrial_iot_platform/source_doc_01.md","corpus/02_industrial_iot_platform/source_doc_02.md","corpus/02_industrial_iot_platform/source_doc_03.md","corpus/02_industrial_iot_platform/source_doc_04.md","corpus/02_industrial_iot_platform/source_doc_05.md","corpus/02_industrial_iot_platform/source_doc_06.md","corpus/02_industrial_iot_platform/source_doc_07.md"]},"glossary":[{"term":"L0涉密拒收","aliases":["国家秘密拒收","第5.4节红线"],"plain_explain":"严格遵照联盟发起人文档一第 5.4 节铁律：平台严禁录入或传输 L0 国家秘密，红区涉密参数严禁送往任何公有云或海外大模型 API。","why_it_matters":"一旦越界把军工/授时涉密参数传上公有云，技术承建方将面临致命保密追责，必须写进合同免责红线。"},{"term":"飞书Meego席位死锁","aliases":["Meego死锁","跨租户席位费"],"plain_explain":"飞书项目（Meego）独立于飞书普通版，跨 12+ 外部企业协同需按约 ¥80–100/人/月购买专业席位，外部专家根本不会自掏年费注册。","why_it_matters":"直接证伪了“买套现成飞书项目就能跨企协同”的幻想，改用单租户多维表格 + 免登录 H5 穿透卡立省数万席位年费。"},{"term":"存在性脱敏网关","aliases":["只传状态不传图纸","存在性证明"],"plain_explain":"内网红区与外网飞书之间只单向同步「任务编号 + 红黄绿灯状态 + 哈希指纹」，绝不向外网同步真实测试参数与芯片图纸。","why_it_matters":"既让联盟发起人在手机指挥舱一眼看清 12 企节点谁在卡壳，又让科研院所零泄密顾虑放心接入。"},{"term":"六层可信时间架构","aliases":["可信时间底座","授时×鸿蒙×安全芯片"],"plain_explain":"联盟发起人确立的核心顶层叙事：以高精度可信授时为物理锚点，贯通开源鸿蒙终端与国密安全芯片的六层 AIoT 要素协同底座。","why_it_matters":"把普通项目管理看板升维为国家级产业要素可信协同基础设施，是政企领导考察时第一眼买单的战略抓手。"},{"term":"HITL五秒确认","aliases":["HITL","5秒人工确认"],"plain_explain":"Human-in-the-Loop：高管发语音或会议纪要经 AI 提取待办后，必须由责任人在卡片点一下 5 秒人工确认，严禁 AI 直接静默改库。","why_it_matters":"在多方博弈的产业联盟里，一次 AI 幻觉错派任务就会引发跨企扯皮，5 秒确认键守住了工程确定性。"},{"term":"甲方直采H1","aliases":["H1主机","零硬件垫资"],"plain_explain":"红区本地推理工作站 H1（约 ¥2.8 万–¥3.2 万）由甲方直接向硬件商采购开票，我方仅交付 ¥7.8 万纯软件架构与离线模型部署包。","why_it_matters":"彻底剥离低毛利硬件过账税负与垫资压款风险，把我方交付毛利率锁定在 75%+ 纯软件区间。"},{"term":"v3.0-Pro双步验收","aliases":["v3.0-Pro","双步分段验收"],"plain_explain":"31 人天主力推荐包（内部底价 ¥7.8 万）：先在 10 个工作日交付高感知指挥舱与外网协同，再分段验收红区离线底座，杜绝需求无限蔓延。","why_it_matters":"相比一上来啃涉密硬骨头，双步分段让发起人两周内即可向外部政企演示成果，回款确定性翻倍。"},{"term":"豆包权限悖论","aliases":["共享知识库悖论"],"plain_explain":"个人消费版豆包共享知识库一旦给外部成员开放，即拥有全库问答穿透权，无法实现跨 12 家竞争企业间的行级保密隔离。","why_it_matters":"解释了为何严禁直接拿免费豆包群共享资料库顶替企业级三层解耦中台。"}],"l0_pulse":{"verdict":"主推v3.0-Pro三层解耦双步验收案（单线报备底价¥7.8万），一期全额现金且首笔≥50%到账才进场。","delta":"从对内协会OA跃迁为对外4800+会员「授时×鸿蒙×安全芯片」要素协同底座；砍掉Meego席位死锁，红区离线+甲方直采H1零垫资。","actions":[{"id":"iot-act-1","text":"严守单点报价与现金铁律：单线报备内部技术底价（v3.0-Pro ¥7.8万 / v3.0-S ¥5.2万），一期100%现金且首笔≥50%–60%到账开干，拒一期技术入股。","urgency":"high","roles":["owner"]},{"id":"iot-act-2","text":"进场前强制跑完6项前置核查并签死保密免责：写入L0国家秘密拒收（联盟发起人文档一5.4节）、零海外大模型API及H1主机（¥2.8–3.2万）甲方直采。","urgency":"high","roles":["owner","exec"]},{"id":"iot-act-3","text":"技术架构锁定三层解耦：外层六层可信时间指挥舱+免装H5、中层飞书单租户+存在性脱敏网关+5秒HITL确认、内层本地离线开源模型。","urgency":"medium","roles":["exec"]}],"role_verdicts":{"owner":{"verdict":"单线报备¥7.8万纯软底价（对外锚点¥14.8–16.8万留足渠道空间），首笔≥50%现金预付+H1甲方直采，零垫资。","delta":"全套定稿严守「联盟发起人」统一称谓与零虚职纪律；一期只收现金快进快出，车联网与中医药平台合资股权留到二期验证后再谈。","focus_tip":"点击下方价值链利润池热力图第2、5环节，查看政企高感知溢价层与渠方渠道利差设计。"},"exec":{"verdict":"用「政企薄壳指挥舱 + 飞书单租户脱敏中枢 + 红区离线底座」31人天闭环，彻底绕开Meego跨企席位死锁与涉密上云红线。","delta":"实测飞书Meego跨12企需¥80/人/月且豆包共享库无行级隔离；改用只传状态不传图纸的存在性脱敏网关+5秒人工确认，稳守工程边界。","focus_tip":"切换思维导图至「按涉密与死锁雷区重构」，逐条核对进场前必查的6项技术红线。"}}},"primary_canvas":{"value_chain":{"title":"省物联 2.0 产业要素协同生态 · 五层价值链利润池热力图","description":"拆解从上游 4800+ 会员池到二期跨行业复制的利润厚度与返工风险：我方死守中间两层高毛利纯软卡位，剥离低毛利硬件垫资。","stages":[{"id":"vc-1","name":"4800+会员要素池","pool_weight":17,"margin_pct":26,"growth_label":"存量富矿·微信黑盒","concentration_label":"12+核心企院分散协同","choke_index":62,"key_players":"联盟发起人统筹生态、授时/鸿蒙/安全芯片核心院所与会员企业","bottleneck":"跨12+单位拉微信群导致进度黑盒，科研院所惧怕核心参数上云泄密而拒用常规SaaS。","winner_trait":"不碰底层涉密图纸、只做跨机构要素确权撮合与节点亮灯调度的中立连接器。","entry_wedge":"以可信时间戳为统一抓手，把散装微信群升级为可追溯却不泄密的要素协同网络。","highlight":false,"anchor_id":"IOT-E1"},{"id":"vc-2","name":"六层时间指挥舱","pool_weight":24,"margin_pct":78,"growth_label":"政企买单第1眼溢价","concentration_label":"我方定制高感知薄壳","choke_index":88,"key_players":"我方前端可视化工程组（大屏态势舱 + 微信免装H5外部穿透卡）","bottleneck":"传统定制大屏若与底层重耦合，改一个字段就要返工两周；外部专家拒装新App。","winner_trait":"前后端薄壳解耦（10工作日先亮灯验收），外部单位微信点开免装H5即可5秒回传状态。","entry_wedge":"直接呈现联盟发起人定义的「授时×鸿蒙×安全芯片」六层可信时间全景图，撑起对外¥14.8–16.8万报价锚点。","highlight":true,"anchor_id":"IOT-E2"},{"id":"vc-3","name":"飞书脱敏轻中枢","pool_weight":23,"margin_pct":75,"growth_label":"高复用核心软件层","concentration_label":"单租户+状态同步网关","choke_index":85,"key_players":"我方中台架构组（飞书单租户多维表格 + 存在性脱敏网关 + HITL卡片）","bottleneck":"飞书Meego跨租户¥80/人/月席位死锁，且豆包个人共享库一旦开放即全库穿透无保密隔离。","winner_trait":"砍掉Meego席位费，只向云端同步「节点编号+红绿灯+哈希存在性证明」，语音提取必经5秒人工确认。","entry_wedge":"用31人天紧凑工程量交付媲美百万级政企中台的跨机构分权协同体验。","highlight":true,"anchor_id":"IOT-E4"},{"id":"vc-4","name":"红区离线硬底座","pool_weight":16,"margin_pct":22,"growth_label":"重资产低毛利过账区","concentration_label":"甲方直采硬件+开源模型","choke_index":70,"key_players":"甲方直采H1本地推理主机商 + 我方本地Qwen2.5/DeepSeek离线部署包","bottleneck":"硬件过账仅15%–22%薄利且占压3万现金流；若误收L0国家秘密或误调海外API将触发合规灾难。","winner_trait":"硬件H1（¥2.8–3.2万）一律由甲方直采开票，我方零垫资只收纯软部署费，并合同焊死L0拒收条款。","entry_wedge":"物理断网环境跑本地量化开源模型，100%满足涉密院所「参数不出内网半步」硬要求。","highlight":false,"anchor_id":"IOT-E5"},{"id":"vc-5","name":"渠道利差与行业复制","pool_weight":20,"margin_pct":84,"growth_label":"二期车联网/中医药复利","concentration_label":"渠方总包缓冲+平台复制","choke_index":90,"key_players":"渠方商务集成通道（一期）→ 车联网/中医药垂直要素协同平台（二三期）","bottleneck":"若多头对外乱报底价会击穿总包商务空间；若一期就谈技术入股会陷入无现金无限驻场泥潭。","winner_trait":"一期严守单线报备¥7.8万底价并收齐现金落袋；用同一套三层解耦母版零边际成本向车联网/中医药复制。","entry_wedge":"一期靠现金单把母版打磨成熟，二期有真实政企标杆后再以高估值谈合资分润。","highlight":true,"anchor_id":"IOT-E6"}]}},"mindmap":{"title":"省物联 2.0 协同平台 · 双切面空间思维导图（点击节点展开 · 严守 Cowan ≤4 分支）","lenses":[{"id":"lens-arch","label":"按三层解耦与利润卡位解构","focus":"看清如何用 31 人天纯软架构撬动 ¥14.8–16.8 万对外价值锚点","root":{"id":"mm-iot-r1","label":"省物联2.0三层解耦卡位","children":[{"id":"ia-1","label":"战略升维：对内OA转对外要素底座","polarity":"+","scent":"4800+会员 · 六层架构","tier":"firsthand_green","weight_pct":88,"anchor_id":"IOT-E1","children":[{"id":"ia-1-1","label":"联盟发起人定调：授时×鸿蒙×安全芯片协同","polarity":"+","scent":"可信时间锚点","tier":"firsthand_green","anchor_id":"IOT-E2"},{"id":"ia-1-2","label":"一期树标杆收现金，二期复制车联网与中医药","polarity":"+","scent":"母版边际成本≈0","tier":"firsthand_green","anchor_id":"IOT-E1"}]},{"id":"ia-2","label":"外层+中层：薄壳指挥舱与飞书脱敏中枢","polarity":"+","scent":"毛利75%+ · 省席位年费","tier":"firsthand_green","weight_pct":92,"anchor_id":"IOT-E4","children":[{"id":"ia-2-1","label":"政企态势指挥舱+微信免装H5卡，10天先亮灯","polarity":"+","scent":"外部专家零安装门槛","tier":"firsthand_green","anchor_id":"IOT-E2"},{"id":"ia-2-2","label":"单租户多维表格+存在性脱敏网关，砍掉Meego席位费","polarity":"+","scent":"省¥80/人/月跨企死锁","tier":"external_amber","anchor_id":"IOT-E3"},{"id":"ia-2-3","label":"语音纪要转待办强制5秒人工确认（HITL）","polarity":"+","scent":"零AI错派扯皮","tier":"firsthand_green","anchor_id":"IOT-E4"}]},{"id":"ia-3","label":"内层红区：物理离线底座与甲方直采H1","polarity":"+","scent":"H1 ¥2.8-3.2万零垫资","tier":"firsthand_green","weight_pct":76,"anchor_id":"IOT-E5","children":[{"id":"ia-3-1","label":"本地量化Qwen2.5/DeepSeek，严禁任何海外模型SDK","polarity":"+","scent":"参数100%不出内网","tier":"firsthand_green","anchor_id":"IOT-E5"},{"id":"ia-3-2","label":"严格执行联盟发起人文档一5.4节：L0国家秘密一律拒收","polarity":"+","scent":"合同保密免责铁律","tier":"firsthand_green","anchor_id":"IOT-E5"}]},{"id":"ia-4","label":"商务铁律：单点报渠方底价与双步现金流","polarity":"+","scent":"Pro ¥7.8万 / S ¥5.2万","tier":"firsthand_green","weight_pct":94,"anchor_id":"IOT-E6","children":[{"id":"ia-4-1","label":"单线报备底价¥7.8万，对外留¥14.8–16.8万总包缓冲","polarity":"+","scent":"31人天真实精算","tier":"firsthand_green","anchor_id":"IOT-E6"},{"id":"ia-4-2","label":"一期100%现金（首笔≥50%–60%预付），拒技术抵股","polarity":"+","scent":"款未到账绝不进场","tier":"firsthand_green","anchor_id":"IOT-E7"}]}]}},{"id":"lens-risk","label":"按涉密与死锁雷区重构","focus":"进场前必须逐一拆掉的 4 颗政企协同隐形炸弹","root":{"id":"mm-iot-r2","label":"省物联2.0四大爆雷死法","children":[{"id":"ir-1","label":"雷区1：误用飞书Meego与豆包共享库","polarity":"-","scent":"席位死锁+权限裸奔","tier":"external_amber","weight_pct":85,"anchor_id":"IOT-E3","children":[{"id":"ir-1-1","label":"12家外部企业无人愿掏¥80/人/月买Meego席位","polarity":"-","scent":"上线首周即停摆","tier":"external_amber","anchor_id":"IOT-E3"},{"id":"ir-1-2","label":"豆包个人共享库无行级隔离，竞对间一问即泄密","polarity":"-","scent":"必须物理分库脱敏","tier":"firsthand_green","anchor_id":"IOT-E3"}]},{"id":"ir-2","label":"雷区2：触碰L0国家秘密或误连海外API","polarity":"-","scent":"一票否决合规红线","tier":"firsthand_green","weight_pct":95,"anchor_id":"IOT-E5","children":[{"id":"ir-2-1","label":"军工/授时核心参数若经公网传输直接触发追责","polarity":"-","scent":"只传状态哈希指纹","tier":"firsthand_green","anchor_id":"IOT-E5"},{"id":"ir-2-2","label":"代码库彻底剔除OpenAI/Claude等任何海外接口依赖","polarity":"+","scent":"全栈国产离线闭环","tier":"firsthand_green","anchor_id":"IOT-E5"}]},{"id":"ir-3","label":"雷区3：一期无预付进场或拿开发费换期权","polarity":"⚡","scent":"驻场泥潭最大杀手","tier":"assumption_red","weight_pct":90,"anchor_id":"IOT-E7","children":[{"id":"ir-3-1","label":"协会联盟多方意见极易发散，无分段验收必无限返工","polarity":"-","scent":"锁死SOW需求边界表","tier":"assumption_red","anchor_id":"IOT-E7"},{"id":"ir-3-2","label":"代垫¥3万硬件主机将锁死流动资金且背负售后","polarity":"-","scent":"强制甲方直采H1","tier":"firsthand_green","anchor_id":"IOT-E6"}]},{"id":"ir-4","label":"雷区4：对外称谓失范或多头乱报底价","polarity":"-","scent":"商务纪律零容忍","tier":"firsthand_green","weight_pct":80,"anchor_id":"IOT-E7","children":[{"id":"ir-4-1","label":"联盟发起人统一写「发起人」，严禁编造任何未授权虚职头衔","polarity":"+","scent":"定稿全文逐字核验","tier":"firsthand_green","anchor_id":"IOT-E1"},{"id":"ir-4-2","label":"¥7.8万/¥5.2万底价仅对渠方单点透明，严禁外泄给终端","polarity":"+","scent":"保护总包集成空间","tier":"firsthand_green","anchor_id":"IOT-E6"}]}]}}]},"l2_critic_and_claims":{"objections":[{"id":"iot-obj-1","title":"联盟多头指挥导致需求无限蔓延与无预付驻场泥潭","severity":"critical","detail":"产业联盟涉及协会、渠方集成方与 12+ 核心院所企业，若未收齐 ≥50%–60% 首付款或未签死双步验收 SOW 清单就先进场搭环境，31 人天极易被无限需求拖成半年亏损泥潭。","mitigation":"焊死「款到进场 + v3.0-Pro 双步分段验收」：首笔 ≥50% 现金到账且跑完 6 项前置核查才启动；第 10 工作日先按 SOW 验收外层指挥舱拿阶段确认，超出清单需求一律归入二期增补单。","roles":["owner","exec"],"anchor_id":"IOT-E7"},{"id":"iot-obj-2","title":"科研院所涉密参数误传云端引发保密合规一票否决","severity":"critical","detail":"授时与安全芯片成员单位握有高敏技术指标，若任何人通过飞书表单或语音助手顺手上传了涉密附件，平台承建方将面临严重合规连带风险。","mitigation":"技术与合同双重物理熔断：① 合同明文援引联盟发起人文档一第 5.4 节「平台严禁处理 L0 国家秘密」；② 外网网关物理禁用高敏图纸上传通道，内外网仅同步状态码与存在性哈希。","roles":["owner","exec"],"anchor_id":"IOT-E5"},{"id":"iot-obj-3","title":"飞书 Meego 跨企高额席位费与豆包共享库泄密悖论","severity":"high","detail":"原构想直接用飞书项目 Meego + 豆包共享知识库串起 12 家企业，但实测 Meego 跨租户需 ¥80/人/月专业席位费，而个人版豆包共享库无法对竞争企业做行级权限隔离。","mitigation":"架构降维破局：中台改用飞书单租户标准多维表格（零额外 Meego 席位费），外部单位走微信免装 H5 独立鉴权穿透卡回传进度，知识问答下沉至红区本地分权离线库。","roles":["exec"],"anchor_id":"IOT-E3"}],"slop_cut_words":71200,"slop_cut_notes":["剥离 3 万字清场谈话原始口语重复、寒暄及对内协会旧版考勤流程背景铺垫（约 29,500 字）","将多轮版本迭代比对、公版 SaaS 功能罗列与常规服务器装机参数表压缩为五层利润池热力图（约 24,300 字）","统一收敛对外称谓与报价口径，剔除一切未授权头衔假设与冗长宏大产业套话（约 17,400 字）"],"claims":[{"id":"iot-c1","statement":"省物联拥有 4800+ 会员底座，2.0 平台已由联盟发起人从对内协会 OA 正式升维为对外「授时×鸿蒙×安全芯片」六层可信时间产业要素协同底座。","challenge":"对外材料必须全文统一称「联盟发起人」，严禁出现任何虚构头衔或把对外协同底座矮化为内部办公系统。","tier":"firsthand_green","roles":["owner","exec"],"anchor_id":"IOT-E1"},{"id":"iot-c2","statement":"v3.0-Pro 主力软件方案真实精算为 31 人天，单线报备内部技术底价 ¥7.8 万（极速版 v3.0-S 21 人天 ¥5.2 万），对外市场报价锚点 ¥14.8–16.8 万。","challenge":"内部技术底价仅对渠方单点透明，严禁向终端或多头渠道泄露击穿总包商务集成空间。","tier":"firsthand_green","roles":["owner"],"anchor_id":"IOT-E6"},{"id":"iot-c3","statement":"红区本地推理主机 H1（约 ¥2.8 万–¥3.2 万）由甲方直接采购，软件层严守联盟发起人文档一第 5.4 节 L0 国家秘密拒收边界，彻底禁用海外大模型 API。","challenge":"必须把 L0 拒收条款与甲方直采硬件明确写入正式合同附件，杜绝口头约定。","tier":"firsthand_green","roles":["owner","exec"],"anchor_id":"IOT-E5"},{"id":"iot-c4","statement":"飞书项目 Meego 跨企业协同席位费约 ¥80–100/人/月，且消费级豆包共享知识库缺乏跨企业行级 RBAC 权限隔离。","challenge":"严禁为省开发工时强推外部院所买 Meego 席位或共用个人豆包知识库，否则上线首周必停摆或触发泄密投诉。","tier":"external_amber","roles":["exec"],"anchor_id":"IOT-E3"},{"id":"iot-c5","statement":"核心风险假设：若一期未坚持 ≥50%–60% 现金预付款或接受了“一期技术入股抵开发费”，跨机构需求变更将击穿 31 人天成本红线。","challenge":"款未到账与 6 项前置核查未闭环前绝不派员驻场；合资股权留待二期车联网与中医药平台复制时再谈。","tier":"assumption_red","roles":["owner","exec"],"anchor_id":"IOT-E7"}]},"l3_evidence_index":[{"id":"IOT-E1","title":"清场谈话战略升维：对内 OA 转对外 4800+ 会员要素协同底座与发起人称谓规范","file":"corpus/02_industrial_iot_platform/evidence_ref_01.md","location":"核心战略定调与组织角色边界章节","excerpt":"平台目标不是给协会秘书处做内部日常考勤OA，而是面向4800+会员与核心科研院所打造对外产业要素协同平台；对外材料统一规范使用「联盟发起人」称谓，严禁虚构未授权头衔。","note":"确立了平台对外商业化定位与全文必须严守的称谓红线。"},{"id":"IOT-E2","title":"AIoT 可信时间六层架构与授时×鸿蒙×安全芯片要素融合原文","file":"corpus/02_industrial_iot_platform/evidence_ref_02.md","location":"要素协同平台顶层架构与六层可信时间定义","excerpt":"以高精度可信授时为底层时间锚点，向上贯通国密安全芯片、开源鸿蒙终端与产业协同调度层，构建可确权、可追溯的六层AIoT可信时间架构，并支持未来向车联网、中医药等赛道复制。","note":"直接支撑价值链第 2 层高感知政企指挥舱的顶层设计语言。"},{"id":"IOT-E3","title":"飞书 Meego 跨租户 ¥80/月席位死锁与豆包共享知识库权限悖论实测","file":"corpus/02_industrial_iot_platform/evidence_ref_03.md","location":"第一章：现有公版工具选型排雷与死锁证伪","excerpt":"飞书项目（Meego）独立计费约¥80–100/人/月，要求12家外部合作单位全员付费开席位在实操中100%死锁；同时个人版豆包共享知识库一旦授权即全库可读，存在跨竞对泄密悖论。","note":"证伪直接套壳公版工具的捷径幻想，导出单租户+免装 H5 解法。"},{"id":"IOT-E4","title":"三层解耦架构：存在性脱敏状态同步网关与语音 5 秒 HITL 人工确认","file":"corpus/02_industrial_iot_platform/evidence_ref_04.md","location":"第二章：外层指挥舱×中层飞书轻中枢×内层离线库解耦设计","excerpt":"内外网通过存在性脱敏网关单向同步任务ID、红黄绿灯状态与文件SHA-256哈希指纹，原始工程参数绝不上云；语音纪要解析出的待办卡片必须经责任人5秒点击确认（HITL）方可写库。","note":"用极简确定性工程手段同时化解了跨企易用性与防泄密两大矛盾。"},{"id":"IOT-E5","title":"L0 国家秘密拒收红线（文档一第 5.4 节）与红区本地开源模型隔离规范","file":"corpus/02_industrial_iot_platform/evidence_ref_05.md","location":"安全保密边界条款（对应联盟发起人文档一第 5.4 节）","excerpt":"严格遵循文档一第5.4节：本协同平台严禁存储、传输或处理L0级国家秘密信息；红区节点采用物理离线部署的国产/开源量化大模型（Qwen2.5/DeepSeek），严禁接入任何海外大模型API。","note":"我方技术承建免责与安全合规的生命线条款。"},{"id":"IOT-E6","title":"31 人天真实成本精算、单点向渠方报底价与甲方直采 H1 硬件剥离","file":"corpus/02_industrial_iot_platform/evidence_ref_06.md","location":"阶段报价矩阵与软硬件商务剥离方案","excerpt":"主力推荐v3.0-Pro双步验收版（31人天，内部技术底价¥7.8万；极速版v3.0-S 21人天底价¥5.2万），该底价仅对渠道方单点汇报，对外建议报价¥14.8万–¥16.8万；本地推理主机H1（¥2.8–3.2万）由甲方直采。","note":"锁死纯软件 75%+ 毛利空间，彻底消除硬件垫资与多头报价风险。"},{"id":"IOT-E7","title":"一期 100% 现金结算、首笔 50%–60% 预付款与进场前 6 项核查清单","file":"corpus/02_industrial_iot_platform/evidence_ref_07.md","location":"商务付款里程碑与进场前置核查门禁","excerpt":"一期坚持100%现金结算（首笔50%–60%预付款到账启动，第10工作日指挥舱亮灯阶段确认，终验结清尾款），不接受一期技术入股抵扣开发费；进场前须完成网络隔离、接口人、SOW边界等6项前置核查。","note":"防止政企联盟项目演变为无限期驻场泥潭的现金流铁闸。"}],"director_walkthrough":{"title":"省物联 2.0 五层利润池与涉密双轨架构 · 4 幕分屏带讲","presenter_name":"项目总架构师","presenter_role":"联合独立风控官拆解政企纯软高毛利卡位与防泥潭铁闸","mode_hint":"默认静音零打扰：按 ← / → 键 20 秒刷完省物联 2.0 五层利润池与涉密双轨底牌；点击「🔊 语音同步带讲」听商务与架构双人攻防。","beats":[{"id":"iot-beat-1","order":1,"beat_type":"hook","label":"只赚纯软高毛利","slide_headline":"单线报备底价 ¥7.8 万，首笔 ≥50% 现金到账进场","focal_kpi":"¥7.8万","focal_caption":"v3.0-Pro 31人天纯软底价（对外锚点 ¥14.8–16.8万，H1硬件甲方直采）","executive_note":"这单不是协会内部考勤OA，而是联盟发起人定调的对外要素协同底座。我们只赚纯软件架构的钱，硬件H1让甲方直采，绝不垫一分钱硬件款，也绝不拿一期开发费换虚无期权。","target_view":"spotlight","spotlight_target":"#l0-verdict-box","anchor_id":"IOT-E6","turn_ids":["iot-t1","iot-t2"]},{"id":"iot-beat-2","order":2,"beat_type":"board","label":"五层利润池卡位","slide_headline":"死守指挥舱与脱敏中枢两层肥肉，拆掉 Meego 死锁","focal_kpi":"78% 毛利","focal_caption":"政企六层时间指挥舱 + 免装 H5 + 存在性脱敏网关，省掉 ¥80/人/月席位费","executive_note":"看右屏利润池阶梯：最高毛利在「六层可信时间指挥舱」和「飞书单租户脱敏中枢」。外网只传红绿灯和哈希指纹、不传涉密图纸，既让领导考察一眼买单，又绕开跨企买席位的死胡同。","target_view":"spotlight","spotlight_target":"#landscape-vc-card","anchor_id":"IOT-E4","turn_ids":["iot-t3","iot-t4","iot-t5"]},{"id":"iot-beat-3","order":3,"beat_type":"risk","label":"涉密与泥潭熔断","slide_headline":"焊死 L0 国家秘密拒收红线 + 语音 5 秒人工确认","focal_kpi":"0 海外API","focal_caption":"严守联盟发起人文档一第 5.4 节：红区物理断网跑本地开源模型，双步验收锁需求","executive_note":"政企联盟最怕两件事：一是院所顺手传了涉密图纸连累我们违规，所以合同和网关双锁死 L0 拒收与零海外 API；二是多头指挥无限改需求，所以拆成 10 天先验薄壳大屏的双步验收。","target_view":"spotlight","spotlight_target":"#l2-objections","anchor_id":"IOT-E5","turn_ids":["iot-t6","iot-t7","iot-t8"]},{"id":"iot-beat-4","order":4,"beat_type":"decision","label":"进场三项铁闸","slide_headline":"单点报渠方、收预付跑完 6 项核查、二期再谈跨界合资","focal_kpi":"≥50% 预付","focal_caption":"一期全现金把三层母版打磨成型，二期零边际成本复制车联网与中医药","executive_note":"右屏三条铁律勾选后即可发出商务口径：全文统一称「联盟发起人」零虚职，单线报备底价，未收预付款前绝不派人驻场。一期收现金练好母版，二期复制时我们才握有最高筹码。","target_view":"spotlight","spotlight_target":"#l0-actions-card","anchor_id":"IOT-E7","turn_ids":["iot-t9","iot-t10"]}]}}},{"archetype":"competitive","label":"3 · 竞品象限","cn_name":"竞品生态位与决胜差异分析","ir":{"schema_version":"1.6","meta":{"title":"AI 潮玩竞品生态位与「国潮桌宠 IP」突围决策简报","subtitle":"2×2 可切轴生态位象限 × Diff-Only 决胜表 × 四把行业杀猪刀排雷｜15,699 字评估原稿 v1.4 压缩版","kind":"decision","archetype":"competitive","schema_hook":"就像咖啡机红海里卖胶囊机：主机只求交个朋友，真正暴利靠99元国潮桌宠换壳复购。","source_words":15699,"generated_at":"2026-12-31","roles":[{"id":"owner","label":"创始人 / 拍板视角","focus":"看清 Eiliko/Fuzozo 结构性死穴、无锂电车载红线与 30 天 ≤¥8,000 有条件立项铁尺"},{"id":"ops","label":"增长与渠道视角","focus":"避开 35% 退货×买量死亡交叉，用货架自然流 + 摩点众筹 + ¥99 换壳打穿复购"}],"source_files":["corpus/03_desktop_ai_companion/source_doc_01.md"]},"glossary":[{"term":"超级电容","aliases":["无锂电"],"plain_explain":"用耐高温 85°C 的电容替代普通锂电池，靠插电运行、断电安全收尾，暴晒不自燃。","why_it_matters":"夏季车内中控台高达 70–85°C，普通锂电池有爆燃索赔一票否决风险。"},{"term":"换壳复购","aliases":["SpinKit","盲盒换壳"],"plain_explain":"买一台带屏电子内胆后，玩家可花 ¥99 反复买不同国潮桌宠外观外壳套着换装。","why_it_matters":"Eiliko 靠成本 ¥15–22、售价 ¥117–215 的换壳拿到 85%–90% 暴利，决定长期现金流。"},{"term":"投流ROI","aliases":["ROI"],"plain_explain":"花 1 元广告费换回几元销售额；ROI=2.0 代表卖 ¥399 主机要先烧掉近 ¥200 广告费。","why_it_matters":"叠加 35% 行业退货率时，ROI=2.0 会让纸面 70% 毛利瞬间变每台倒亏 ¥40。"},{"term":"端侧离线盾","aliases":["离线金句","三层防亏盾"],"plain_explain":"在本地闪存里预存 80–120 条国潮桌宠口播音频，日常拍一拍直接本地播放，不耗云端语音费。","why_it_matters":"常插电若无上限调用云端语音，重度用户一年能聊掉 ¥657，直接聊穿 ¥399 主机。"},{"term":"共享素体模","aliases":["共享素体"],"plain_explain":"多位国潮桌宠共用同一套通用身体模具，只通过磁吸冠冕和法器小配件区分角色。","why_it_matters":"把 4 神独立钢模的 ¥16–20 万巨额开模费狠压到 ¥5–6.5 万。"},{"term":"儿童3C","aliases":["3C强检"],"plain_explain":"14 岁以下儿童玩具必须通过的国家强制性产品安全认证与未成年人语音强监管，周期长、费用高。","why_it_matters":"一旦误入儿童玩具类目，审核周期与合规成本会直接拖垮早期小团队。"},{"term":"14+成人","aliases":["14+"],"plain_explain":"在包装盒与商详页明确界定为「14 岁及以上成人潮玩桌面/车载电子摆件」的合规类目定位。","why_it_matters":"合法避开儿童玩具 3C 强制检测红线，同时精准锚定高客单送礼人群。"},{"term":"舵机","aliases":["无舵机"],"plain_explain":"驱动机器人转头、挥手的微型伺服马达，成本贵、耗电大且跌落极易卡齿损坏。","why_it_matters":"标杆 Eiliko 果断砍掉舵机改用纯动态圆屏表情，保住了 80% 硬件高毛利与极低返修率。"},{"term":"BOM","aliases":["ODM","ESP32-S3","MCU"],"plain_explain":"BOM 是整机全部电子零件与外壳的物料成本清单；ESP32-S3 是成熟的带语音无线微控制芯片；ODM 是包设计代工厂。","why_it_matters":"通用芯片方案已极度成熟，硬件底价能否压进百元内直接决定 550 套能否保本。"}],"l0_pulse":{"verdict":"有条件立项：342亿赛道70%毛利却80%团队亏钱，靠货架自然流+无锂电换壳+≤8千先验突围。","delta":"Eiliko海外众筹434万靠无舵机+88%毛利换壳，但抖音单链仅1,029件；国内切车载必砍锂电并防云算力聊穿。","actions":[{"id":"sx-cmp-1","text":"严守 Gate 1 30天 ≤¥8,000 止损铁尺：必须自然流跑出≥2条10万+、求购≥10%、群粉≥500人才解锁众筹。","urgency":"high","roles":["owner","ops"]},{"id":"sx-cmp-2","text":"锁死差异化楔子：14+成人无锂电超级电容+共享素体模换壳+端侧离线盾（封顶¥18云成本），严禁观音与算命。","urgency":"high","roles":["owner"]},{"id":"sx-cmp-3","text":"首发绕开抖店15天预售陷阱，走摩点众筹承接60–90天开模交期（550套保本、1,000套净赚约10.9万）。","urgency":"medium","roles":["owner","ops"]}],"role_verdicts":{"owner":{"verdict":"有条件立项：用≤8千先测30天内容，打穿Eiliko车载/审美死穴，众筹满550套才开模量产。","delta":"放弃4神独立钢模（18万爆仓），改用共享素体模+无锂电超级电容，严守宗教与儿童3C红线。","focus_tip":"点开 2×2 象限切换两套坐标轴，直观对比我方与 Eiliko/Fuzozo/问童子的生态位空当。"},"ops":{"verdict":"纯买量卖AI玩具必亏（35%退货×ROI 2.0单台亏¥40），必须靠货架自然流+送礼低退货打赢。","delta":"抖店15天预售装不下开模期，首发切摩点6%抽佣+5-3-2放款，二波切微信送礼与¥99换壳复购。","focus_tip":"重点查看 Diff-Only 决胜表，把同质化参数折叠，紧盯决定盈亏的 4 条不对称差异。"}}},"primary_canvas":{"quadrant":{"title":"AI 潮玩 & 国潮财神 2×2 生态位张力象限","description":"可一键切换两套战略坐标轴，点击任意圆点解剖对手的结构性死穴与我方不对称楔子。","axes_presets":[{"id":"emo_repurchase","label":"中式情绪共鸣 × 换壳复购毛利","x_label":"换壳复购与毛利结构","y_label":"中式祈福送礼共鸣","x_low":"一锤子静态/重硬件","x_high":"低成本高频换壳印钞","y_low":"西方科幻/弱礼赠","y_high":"强中式祈福/开业提车送礼"},{"id":"safe_traffic","label":"车载安全耐久 × 抗退货获客力","x_label":"内容自然流与低退货力","y_label":"桌面/车载常通电安全性","x_low":"依赖付费买量/高退货","x_high":"强IP内容/送礼低退货","y_low":"锂电受热/续航焦虑","y_high":"无锂电耐85°C/端侧控本"}],"players":[{"id":"companion_ai","name":"国潮桌宠舱（我方）","is_us":true,"tag":"国潮AI换壳楔子","coords":{"emo_repurchase":[86,90],"safe_traffic":[84,92]},"summary":"14+成人桌面/车载无锂电电子摆件，共享素体+¥99国潮桌宠换壳，端侧离线盾控云成本至¥18，用开源短视频自然流冷启动。","weakness":"品牌尚处 0→1 阶段，自然流起号与 550 套众筹转化需在 Gate 1 30 天内实证。","wedge":"同时吃下「Eiliko 的 88% 换壳盈利结构」+「国潮财神 ¥200–500 高送礼低退货心智」+「车规无锂电安全」。","anchor_id":"MKT-E3"},{"id":"eiliko","name":"Eiliko（标杆）","is_us":false,"tag":"海外众筹¥434万","coords":{"emo_repurchase":[82,24],"safe_traffic":[46,32]},"summary":"Kickstarter 筹 $60.2 万（均单 ¥921）、抖音单链实测 1,029 件（¥399–768）；砍舵机保 80% 硬件毛利，SpinKit 换装壳毛利 85%–90%。","weakness":"西方科幻外星人审美难进国内送礼；带 Wi-Fi 却做包挂脱离热区变砖；400mAh 锂电续航仅 2.5 小时且不能上高温中控台。","wedge":"保留其“无舵机+高毛利换壳”印钞结构，把痛点改造成中式国潮桌宠+桌/车无锂电常通电+离线金句。","anchor_id":"MKT-E1"},{"id":"fuzozo","name":"Fuzozo 芙崽","is_us":false,"tag":"累计近40万台","coords":{"emo_repurchase":[44,52],"safe_traffic":[66,52]},"summary":"¥399 爆款毛绒 AI 挂件，累计销量近 40 万台，日本 Makuake 众筹 ¥344 万，验证 Z 世代百元级 AI 陪伴大盘。","weakness":"纯毛绒挂件形态缺乏“一机多壳”强复购机制，且纯情感闲聊赛道易面临 30%–40% 尝鲜后退货压力。","wedge":"避开软萌毛绒红海，切硬质桌面/车载“开工招财+上岸护体”礼赠刚需，拉低退货率至 ≤12%。","anchor_id":"MKT-E2"},{"id":"bubblepal","name":"BubblePal","is_us":false,"tag":"儿童向破¥1亿","coords":{"emo_repurchase":[38,36],"safe_traffic":[46,36]},"summary":"¥389–449 挂件配件累计 25–30 万台、GMV 破 ¥1 亿，绑定儿童毛绒公仔对话。","weakness":"深陷儿童玩具类目，面临最严苛的儿童3C强检与未成年人 AI 语音合规重担。","wedge":"死守 14+ 成人桌面/车载摆件定位，避开儿童类目与长周期认证泥潭。","anchor_id":"MKT-E5"},{"id":"wentongzi","name":"问童子 / 五爷财神","is_us":false,"tag":"国潮静态爆款","coords":{"emo_repurchase":[28,86],"safe_traffic":[60,84]},"summary":"问童子 ¥200–400 财神断货月销破万；摩点「五爷财神庙」筹 ¥40 万+（8000%+），证明国潮祈福付费极强。","weakness":"纯静态公仔/积木无声音与动态屏幕交互，社交拍视频传播天花板与客单溢价受限。","wedge":"给已验证的国潮财神静态大盘叠上「一拍就嘴替发财语音+动态表情」，客单拉升至 ¥369–499。","anchor_id":"MKT-E2"}]},"diff_table":{"title":"Diff-Only 决胜差异对比表（默认隐藏同质化项）","columns":["对比维度","国潮桌宠舱（我方）","Eiliko（核心标杆）","常规纯对话 AI 玩具"],"rows":[{"dimension":"供电与车载安全","is_decisive":true,"us":"Type-C 直插 + 车规超级电容（耐 85°C 不自燃）","competitors":["400mAh 普通锂电（仅 2.5h、惧高温）","普通锂电池（严禁夏季放车内）"],"insight":"打通汽车中控台百万级送礼场景，同时消灭爆燃索赔一票否决雷。","anchor_id":"MKT-E3"},{"dimension":"云端语音算力控本","is_decisive":true,"us":"端侧离线盾拦 70% + 500分钟封顶 ¥18 + 换壳赠额度","competitors":["靠 2.5h 弱续航被迫限制对话时长","喊无上限免费聊，重度年耗 ¥657 亏穿"],"insight":"把常插电的最大成本黑洞反向做成 ¥99 换壳复购印钞机。","anchor_id":"MKT-E4"},{"dimension":"获客模型与退货率","is_decisive":true,"us":"开源短视频自然流（ROI 4–6）+ 开业/提车送礼（退货 ≤12%）","competitors":["海外众筹强，国内抖音单链仅 1,029 件","纯买量 ROI 1.5–2.0 × 退货 35% = 单台亏 ¥40"],"insight":"决定能否从 80% 亏损团队跃迁到单台净赚 ¥164 的第一胜负手。","anchor_id":"MKT-E4"},{"dimension":"模具投入与首发渠道","is_decisive":true,"us":"共享素体模压至 ¥5.5万 + 摩点众筹 60–90天交付","competitors":["海外 Kickstarter 先收现款 + SpinKit 换壳","硬开多套钢模 ¥18万 + 抖店 15天预售罚款"],"insight":"用众筹现款反推量产，550 套打平、不足 300 套流标原路退款零压货。","anchor_id":"MKT-E6"},{"dimension":"基础屏幕与语音芯片","is_decisive":false,"us":"ESP32-S3 + 1.28寸圆屏通用成熟方案","competitors":["主流低功耗 MCU + 表情圆屏","ESP32 通用语音方案"],"insight":"供应链高度成熟的同质化底座，不构成核心壁垒。","anchor_id":"MKT-E3"},{"dimension":"常规包装礼盒形态","is_decisive":false,"us":"彩盒礼袋配 14+ 成人标识","competitors":["潮流盲盒包装","标准彩盒包装"],"insight":"标配项，唯一重点是必须印死 14+ 成人摆件合规提示。","anchor_id":"MKT-E5"}]}},"mindmap":{"title":"AI 潮玩竞品与防亏突围 · 4-组块多维思维导图","lenses":[{"id":"wedge","label":"按竞品死穴与我方楔子解构","focus":"看懂我们到底拿什么切开 ¥342 亿红海","root":{"id":"mk-w-root","label":"借 Eiliko 盈利结构 × 打中式送礼空当","children":[{"id":"mk-w1","label":"抄作业：Eiliko 三大赚钱密码","scent":"海外筹¥434万","tier":"firsthand_green","polarity":"+","detail":"不卷贵舵机，靠高毛利主机+换壳复购+众筹现款。","children":[{"id":"mk-w1-1","label":"砍舵机保 80% 硬件毛利","scent":"无机械故障","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E1"},{"id":"mk-w1-2","label":"SpinKit 换壳 85%–90% 暴利","scent":"成本¥15–22","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E1"},{"id":"mk-w1-3","label":"海外均单 ¥921 证明多壳连带","scent":"4,707人众筹","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E1"}]},{"id":"mk-w2","label":"打死穴：Eiliko 国内三大硬伤","scent":"抖音仅1,029件","tier":"firsthand_green","polarity":"-","detail":"西方美学水土不服 + 续航短 + 锂电不能上车。","children":[{"id":"mk-w2-1","label":"Wi-Fi 包挂出门断网变砖","scent":"场景错配","tier":"firsthand_green","polarity":"-","anchor_id":"MKT-E1"},{"id":"mk-w2-2","label":"锂电续航仅 2.5h 且惧 85°C 暴晒","scent":"无法车载","tier":"external_amber","polarity":"-","anchor_id":"MKT-E3"}]},{"id":"mk-w3","label":"立楔子：国潮桌宠三大增量","scent":"¥200–500刚需","tier":"external_amber","polarity":"+","detail":"用已验证的国潮财神送礼大盘叠动态语音交互。","children":[{"id":"mk-w3-1","label":"问童子/五爷庙验证祈福高客单","scent":"摩点8000%+","tier":"external_amber","polarity":"+","anchor_id":"MKT-E2"},{"id":"mk-w3-2","label":"无锂电车规超容切入提车/开业礼","scent":"退货压≤12%","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E3"}]}]}},{"id":"killers","label":"按四把行业杀猪刀拆雷解构","focus":"看懂为什么 80% 团队亏钱，以及每把刀的防身盾","root":{"id":"mk-k-root","label":"70% 纸面毛利变巨亏的四把杀猪刀","children":[{"id":"mk-k1","label":"刀 1：退货 35% × 买量 ROI 2.0","scent":"单台实亏-¥40","tier":"firsthand_green","polarity":"-","children":[{"id":"mk-k1-1","label":"盾：货架自然流拉 ROI 至 4–6","scent":"单台净赚+¥164","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E4"},{"id":"mk-k1-2","label":"盾：Gate 1 30天 ≤¥8千先验流量","scent":"不达标即停","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E6"}]},{"id":"mk-k2","label":"刀 2：常插电云端语音黑洞","scent":"年耗¥657/台","tier":"firsthand_green","polarity":"-","children":[{"id":"mk-k2-1","label":"盾：端侧离线盾拦 70% 交互","scent":"80–120金句","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E4"},{"id":"mk-k2-2","label":"盾：500分钟封顶 ¥18 + 换壳赠300分","scent":"成本锁死","tier":"firsthand_green","polarity":"+","anchor_id":"MKT-E4"}]},{"id":"mk-k3","label":"刀 3：重开模与抖店 15 天预售","scent":"4神模¥18万","tier":"assumption_red","polarity":"-","children":[{"id":"mk-k3-1","label":"盾：共享素体模压至 ¥5.5万","scent":"成本待合同核","tier":"assumption_red","polarity":"⚡","anchor_id":"MKT-E3"},{"id":"mk-k3-2","label":"盾：走摩点众筹 550 套盈亏平衡","scent":"1000套赚10.9万","tier":"assumption_red","polarity":"+","anchor_id":"MKT-E7"}]},{"id":"mk-k4","label":"刀 4：车载起火与宗教/儿童红线","scent":"一票否决","tier":"external_amber","polarity":"-","children":[{"id":"mk-k4-1","label":"盾：无锂电超容 + 14+ 成人摆件","scent":"避儿童3C","tier":"external_amber","polarity":"+","anchor_id":"MKT-E5"},{"id":"mk-k4-2","label":"盾：剔除观音/严禁算命 + 借道备案","scent":"合规定生死","tier":"external_amber","polarity":"+","anchor_id":"MKT-E5"}]}]}}]},"director_walkthrough":{"title":"AI 潮玩竞品局势 · 4 幕音画聚光灯路演","presenter_name":"商业战略总监 · 林锐","presenter_role":"联合红队财务风控官拆解竞品死穴","beats":[{"id":"mkt-bt1","order":1,"beat_type":"hook","label":"红海残酷真相","slide_headline":"七成毛利八成亏，先验流量再开模","focal_kpi":"35% 退货","focal_caption":"买量 ROI 2.0 单台实亏 -¥40","executive_note":"别被 342 亿大盘和 70% 纸面毛利骗了：纯对话 AI 玩具电商退货率高达 35%，一旦靠付费投流获客，卖一台 399 主机实亏 40 元，必须先用零投流自然流验真。","target_view":"l0","spotlight_target":"#l0-verdict-box","turn_ids":["mkt-t1","mkt-t2"],"anchor_id":"MKT-E4"},{"id":"mkt-bt2","order":2,"beat_type":"board","label":"吃透标杆楔子","slide_headline":"抄换壳暴利架构，打车载算力死穴","focal_kpi":"88% 换壳毛利","focal_caption":"Eiliko 抖音仅 1,029 件留出本土空当","executive_note":"看右屏象限右上角：我们抄走 Eiliko「砍舵机 + 88% 暴利换壳」的印钞结构，同时用中式财神送礼与端侧离线盾打穿它国内水土不服、不能上车与怕聊穿算力的死穴。","target_view":"canvas","spotlight_target":"#comp-quad-card","turn_ids":["mkt-t3","mkt-t4","mkt-t5"],"anchor_id":"MKT-E1"},{"id":"mkt-bt3","order":3,"beat_type":"risk","label":"安全合规排雷","slide_headline":"无锂电耐85°C，14+避儿童红线","focal_kpi":"0 锂电隐患","focal_caption":"超级电容 + 禁观音算命 + 摩点规避罚款","executive_note":"夏天车内暴晒 85°C 放锂电池就是定时炸弹，主力版必须改用直插供电加车规超级电容；同时剔除观音、严禁算命，写死 14+ 成人摆件绕开儿童 3C 强检。","target_view":"canvas","spotlight_target":"#comp-diff-card","turn_ids":["mkt-t6","mkt-t7","mkt-t8"],"anchor_id":"MKT-E5"},{"id":"mkt-bt4","order":4,"beat_type":"decision","label":"30天拍板铁尺","slide_headline":"八千元30天赛马，550套众筹保本","focal_kpi":"≤¥8,000","focal_caption":"2条10万+ / 500群粉 / 2厂底价缺一即停","executive_note":"立项铁尺只有一条：先批 8 千元做 30 天内容赛马，零投流跑出 2 条 10 万+ 播放、500 预约群粉并拿到 2 家深圳厂书面底价才上摩点众筹，差一项立刻停损。","target_view":"l0","spotlight_target":"#l0-actions-card","turn_ids":["mkt-t9","mkt-t10"],"anchor_id":"MKT-E6"}]},"l2_critic_and_claims":{"objections":[{"id":"mkt-obj-1","title":"行业 35% 高退货率 × 付费买量会瞬间把 70% 纸面毛利打成亏损","severity":"critical","detail":"¥399 主机在 35% 退货率与投流ROI 2.0 买量下，广告 100% 沉没叠加 ¥25 退件折损，单台实亏 -¥40；若自然流未跑通就强行买量，卖得越多亏得越快。","mitigation":"铁律执行 Gate 1 30 天内容赛马，零投流跑出 ≥2 条 10 万+ 播放与 ≥10% 求购率，并主打开业/提车送礼把退货率锁在 ≤12%。","roles":["owner","ops"]},{"id":"mkt-obj-2","title":"桌面/车载常插电失去 Eiliko 续航止损阀，易被高频聊穿云端算力账","severity":"critical","detail":"Eiliko 靠 400mAh 电池 2.5 小时续航天然限制了语音消耗；常通电按 ¥1.8/小时算，重度用户每天聊 1 小时年成本高达 ¥657。","mitigation":"部署端侧离线盾：80–120 条离线金句拦 70% 交互、主机限额 500 分钟封顶 ¥18、复购 ¥99 换壳赠 300 分钟语聊额度。","roles":["owner"]},{"id":"mkt-obj-3","title":"车载 85°C 锂电自燃与宗教/儿童3C合规踩线是一票否决致命雷","severity":"critical","detail":"夏季暴晒中控台达 70–85°C，普通锂电有起火索赔风险；涉及观音、算命或儿童玩具类目会直接触发封号、商标驳回与儿童3C强检。","mitigation":"主力版彻底无锂电改车规超级电容；剔除观音严禁算命，包装写死 14+ 成人桌面/车载摆件；Gate 2 同步走省级 AI 登记。","roles":["owner"]},{"id":"mkt-obj-4","title":"Eiliko 全球流水与 BOM 属行业反推，且 550 套打平高度依赖供应链底价","severity":"high","detail":"Eiliko 全球 1,200–2,500 万流水非审计财报；摩点 5-3-2 放款下若众筹停在 300 套硬开模具将实亏 -¥5.63 万。","mitigation":"众筹不足 300 套果断流标原路退款或切硅胶复模，且 Gate 1 必须拿到 ≥2 家深圳厂书面底价报价。","roles":["owner","ops"]}],"slop_cut_words":11900,"slop_cut_notes":["砍掉赛道背景综述与 5 大竞品长段叙事介绍，提炼为 2×2 生态位张力象限与 Diff-Only 决胜表（约 4,600 字）","压缩 6 大内容爆点与 Week 1–4 逐日执行细节，保留 Gate 1 三项硬指标与生死红线（约 4,100 字）","折叠重复的 SKU 拆表与文字复述，收敛为 4 把杀猪刀拆雷树（约 3,200 字）"],"claims":[{"id":"mkt-c1","tier":"firsthand_green","statement":"2026-12-17 实时抓包核实：Eiliko 抖音单链接（ID 3818677578689020374）定价 ¥399–¥768，实测销量 1,029 件；Kickstarter 筹 4,707 人 / $602,335（约 ¥433.7 万），均单 $127.97（¥921）。","anchor_id":"MKT-E1","challenge":"海外高均单证明换壳复购极强，但国内抖音单链仅千件量级，切勿直接照搬海外热销预期。","roles":["owner","ops"]},{"id":"mkt-c2","tier":"external_amber","statement":"2025 年中国 AI 玩具市场约 ¥290 亿、2026 年增至 ¥342 亿；Fuzozo 近 40 万台、BubblePal 破 ¥1 亿，摩点「五爷财神庙」筹 ¥40 万+（8000%+）。","anchor_id":"MKT-E2","challenge":"静态财神卖得好不自动等于带屏 AI 版低退货，必须靠实机交互视频检验真实买单意愿。","roles":["owner","ops"]},{"id":"mkt-c3","tier":"external_amber","statement":"纯对话 AI 玩具电商退货率普遍达 30%–40%；抖音普通预售上限 15 天装不下 45–60 天开模周期，摩点众筹抽佣 6% 并按 5-3-2 分期放款。","anchor_id":"MKT-E6","challenge":"结项首笔只到手一半资金，必须预留桥接现金并在详情页多留 25 天交期缓冲。","roles":["owner","ops"]},{"id":"mkt-c4","tier":"external_amber","statement":"网信办严查 AI 玩具「一登记、一备案、一公示」；夏季车内暴晒达 70–85°C，消费级锂电 >60°C 有热失控起火风险，须用超级电容并标注 14+ 避儿童3C。","anchor_id":"MKT-E5","challenge":"必须在 Gate 2 启动众筹时即借成熟方案商同步申报备案。","roles":["owner"]},{"id":"mkt-c5","tier":"firsthand_green","statement":"盈亏数学实证：¥399 主机在 35% 退货率 + 投流ROI 2.0 下单台实亏 -¥40；压至 10% 退货率 + 自然流 ROI 6.0 则单台净赚 +¥164。","anchor_id":"MKT-E4","challenge":"一旦退货率反弹到 25%，盈利门槛对自然流的依赖会陡增。","roles":["owner","ops"]},{"id":"mkt-c6","tier":"assumption_red","statement":"报告中 Eiliko 全球保守总流水 ¥1,200 万–¥2,500 万与 BOM ¥80 均系基于公开锚点的行业反推，非审计财报。","anchor_id":"MKT-E1","challenge":"仅作商业模式参考，实际财务底线必须以深圳 ODM 书面报价为准。","roles":["owner"]},{"id":"mkt-c7","tier":"assumption_red","statement":"预设共享素体模将模具压至 ¥5–6.5 万及众筹 550 套打平，均建立在供应链底价与 10% 退货率前提下，尚未签大货合同验证。","anchor_id":"MKT-E7","challenge":"须结合《≤5万合伙人资金测算》中的双神钢模与硅胶复模双退路交叉核定。","roles":["owner"]}]},"l3_evidence_index":[{"id":"MKT-E1","title":"Eiliko 全渠道公开销售与抖音实时抓包数据","file":"corpus/03_desktop_ai_companion/evidence_ref_01.md","location":"第 2.1–2.2 节 L64–L92","excerpt":"Kickstarter 众筹 4,707 名支持者、$602,335（约 ¥433.7 万），均单高达 $127.97（¥921）；台湾啧啧 2,205 名支持者；国内抖音商城单链接实时抓包元数据（ID 3818677578689020374）¥399–¥768、销量 1,029 件；SpinKit 换装壳成本 ¥15–¥22、售 ¥117–¥215、毛利率 85%–90%。","note":"证实 Eiliko 核心盈利靠无舵机高毛利主机 + 换装盲盒壳复购 + 海外众筹现款。"},{"id":"MKT-E2","title":"AI 潮玩 342 亿大盘与国潮财神价格带实证","file":"corpus/03_desktop_ai_companion/evidence_ref_02.md","location":"核心摘要 & 第 1.1 节 L21–L41","excerpt":"中国 AI 玩具市场规模从 2025 年约 ¥290 亿增长至 2026 年约 ¥342 亿；Fuzozo 芙崽累计近 40 万台、BubblePal 破 ¥1 亿；问童子 ¥200–¥400 春节财神断货月销破万；摩点「五爷财神庙」筹 ¥40 万+（800 人，达成率 8000%+）。","note":"支撑 ¥299–¥499 价格带与中式民俗祈福送礼的强市场需求假设。"},{"id":"MKT-E3","title":"共享素体降模与无锂电超级电容安全架构","file":"corpus/03_desktop_ai_companion/evidence_ref_03.md","location":"第 3.2 节 L115–L129","excerpt":"放弃 4 神独立钢模（¥15–¥20 万），改用 1 套共享素体模 + 磁吸冠冕/法器分件模压至 ¥5.5 万；夏季密闭汽车中控台达 70°C–85°C，取消普通三元锂电池，采用 Type-C 直插 + 车规级耐高温超级电容（-40°C~85°C 不燃不爆）。","note":"解决预算约束与车载高温自燃 P0 安全红线。"},{"id":"MKT-E4","title":"退货率×投流 ROI 盈亏矩阵与云端 AI 三层防亏盾","file":"corpus/03_desktop_ai_companion/evidence_ref_04.md","location":"第 1.2 节 L43–L60 & 第 3.3 节 L131–L136","excerpt":"35% 行业均值退货率叠加 ROI=2.0 买量单台实亏 -¥40；10% 退货率 + ROI=6.0 自然流单台净赚 +¥164。常插电按 ¥1.8/小时每天聊 1 小时年云成本达 ¥657，故部署端侧 80–120 条离线金句（拦 70%）+ 500 分钟灵气值（封顶 ¥18）+ 复购 ¥99 换壳赠 300 分钟。","note":"避免高退货买量亏损与常通电聊穿毛利的核心机制。"},{"id":"MKT-E5","title":"五大生死风险与 14+ 成人定位合规避坑","file":"corpus/03_desktop_ai_companion/evidence_ref_05.md","location":"第六章 L211–L222","excerpt":"剔除佛教高危角色观音、严禁算命占卜；网信办严查 AI 玩具一登记、一备案、一公示；包装务必明确标注「14 岁及以上适用 · 成人潮玩桌面/车载电子摆件」，避开儿童玩具 3C 强制检测与未成年人语音强监管。","note":"确立宗教、迷信、AI 备案与 14+ 成人定位四条不可碰红线。"},{"id":"MKT-E6","title":"抖音 15 天预售陷阱、摩点 5-3-2 放款与 Gate 1 止损尺","file":"corpus/03_desktop_ai_companion/evidence_ref_06.md","location":"第 5.3 节 L183–L196 & 第七章 L245–L251","excerpt":"抖音小店普通预售受限于 15 天内，无法覆盖 45–60 天开模；摩点众筹费率 6% 且按 5-3-2 分期放款。Gate 1（30 天 ≤¥8,000）须同时满足：≥2 条自然播放 10 万+、求购占比 ≥10% 且零投流沉淀 ≥500 预约群粉、≥2 家深圳厂书面确认底价。","note":"锁定零库存风险的渠道选择与 Day 30 Go/No-Go 铁尺。"},{"id":"MKT-E7","title":"首波众筹 300/550/1,000 套盈亏生死线测算","file":"corpus/03_desktop_ai_companion/evidence_ref_07.md","location":"第 5.3 节情景表 L198–L206","excerpt":"含约 ¥12.3 万固定模具/NRE/认证成本：300 套实亏 -¥5.63 万须流标或切复模；550 套（GMV ¥20.9 万）为盈亏平衡生死线；1,000 套（GMV ¥39.0 万）首战净赚 +¥10.86 万；2,000 套净赚 +¥37.78 万。","note":"量化首战量产的真实门槛与爆发弹性。"}]}},{"archetype":"feasibility","label":"4 · 证伪漏斗","cn_name":"可行性探索与合规/工程证伪","ir":{"schema_version":"1.6","meta":{"title":"「借道香港赴币安发币」可行性证伪与合规隔离决策简报","subtitle":"五道生死一票否决漏斗 × 3 问话术防坑反测 × 法规行话原位解码｜42,108 字四份原稿 v1.4 压缩版","kind":"knowledge","archetype":"feasibility","schema_hook":"就像中介忽悠把亏损副业挂香港壳去海外印筹码卖散户，但四地监管与刑法已焊死铁门。","source_words":42108,"generated_at":"2026-12-31","roles":[{"id":"owner","label":"决策与风控视角","focus":"看清五重刑事/监管死结、执行红/黄/绿三区隔离，守住不沾币、不接运营、不转介底线"},{"id":"novice","label":"零基础速通视角","focus":"零门槛看懂币圈/监管行话，用 3 问盲区反测识破「3分真+7分假」偷换概念话术"}],"source_files":["corpus/04_crossborder_data_compliance/source_doc_01.md","corpus/04_crossborder_data_compliance/source_doc_02.md","corpus/04_crossborder_data_compliance/source_doc_03.md","corpus/04_crossborder_data_compliance/source_doc_04.md"]},"glossary":[{"term":"42号文","aliases":["银发42号文","1号公告","证监会1号公告","穿透禁令"],"plain_explain":"2026年2月6日中国央行等八部门联合新规及证监会1号公告：只要底层资产在境内或受境内控制，绕道海外发币也必须先过中国事前备案。","why_it_matters":"直接一票否决了对方「转到香港或阿布扎比就脱离国内监管」的核心前提。"},{"term":"Tokenized IPO","aliases":["代币化IPO","ADGM"],"plain_explain":"币安在阿布扎比（ADGM）筹备的「区块链版证券上市」，本质是对齐华尔街投行标准的正规股票发行。","why_it_matters":"截至2026年底仍待监管审批，绝非中介吹嘘的「3个月免审速通、币安包销20%」。"},{"term":"背信损害上市公司利益罪","aliases":["背信罪","关联交易非关联化"],"plain_explain":"私下把 A 股上市公司子公司的赚钱业务、用户和算法转移到外部香港壳公司且不公告，属掏空公众公司的刑事重罪。","why_it_matters":"年报审计关根本过不去，任何接手该「香港供应商运营」的人都面临连坐风险。"},{"term":"SOF审查","aliases":["资金来源审查"],"plain_explain":"香港持牌银行（汇丰/渣打）对大额入账资金追查最初合法商业来源的反洗钱合规核查。","why_it_matters":"没有境内完税与合规备案证明的卖币款一进香港银行就极易触发风控冻户。"},{"term":"PI认证","aliases":["800万港元","HashKey","OSL"],"plain_explain":"香港证券法规定的「专业投资者」门槛（需拥有至少 800 万港元流动金融资产），且 HashKey/OSL 严禁纯内地常住居民开户。","why_it_matters":"直接戳破「拿内地身份证去香港交易所随便换港币」的虚假承诺。"},{"term":"Smurfing","aliases":["化整为零洗钱"],"plain_explain":"故意把一大笔资金拆成几十笔小额转账来躲避银行大额监测，是全球反洗钱系统最优先报警锁定的洗钱特征。","why_it_matters":"发言人鼓吹的「分多笔转回国内银行管不了」恰恰是触发银行风控封卡的头号雷区。"},{"term":"OTC","aliases":["对敲换汇","场外换汇"],"plain_explain":"不走正规银行结售汇，私下在场外找币商把海外加密币换成境内人民币打入个人银行卡。","why_it_matters":"司法实务中大额对敲换汇直接构成非法经营罪，且极易收到电信诈骗黑钱导致冻卡。"},{"term":"RWA","aliases":["现实资产代币化"],"plain_explain":"把现实世界里的债券、房产或企业收益权映射到区块链上发行代币。","why_it_matters":"发言人拿正规金融界的 RWA 概念当包装外衣，掩盖无备案发币向散户转移风险的旧套路。"},{"term":"USDT","aliases":["顾问币","空气币","野鸡所"],"plain_explain":"USDT 是锚定 1 美元的加密稳定币；空气币/野鸡所指无真实合规监管支撑的劣质代币与离岸小交易所。","why_it_matters":"合规发股走不通后草台班子极易滑向野鸡所发空气币，收顾问币等于绑定刑事连坐炸弹。"},{"term":"蒸馏模型","aliases":["数据蒸馏","蒸馏算法"],"plain_explain":"不直接拷走原始用户明细表，而是用成千上万人的健康数据训练浓缩出一套 AI 预测模型参数带出境。","why_it_matters":"从超百万公民敏感健康数据提炼模型出境，同样踩中网信办数据出境强制安全评估红线。"},{"term":"帮信罪","aliases":["非法经营罪"],"plain_explain":"帮助信息网络犯罪活动罪与非法经营罪：账户卷入涉诈黑钱流转或非法跨境买卖外汇所触犯的《刑法》罪名。","why_it_matters":"资金回流环节最直接落到个人头上的刑事红线，绝不能替任何币圈项目经手资金。"},{"term":"GENIUS Act","aliases":["mBridge"],"plain_explain":"美国 2025 年稳定币法案，要求 1:1 现金或 93 天内美债储备；mBridge 是央行与特许银行间的跨境批发通道，不面向民间钱包。","why_it_matters":"帮外行分清真实国际金融趋势与中介故意混搭用来背书的假捷径。"}],"l0_pulse":{"verdict":"本质是借香港壳赴币安发币的估值套利，四地法规已堵死且五连刑事雷，必须坚决物理隔离。","delta":"不是赴港交所IPO！2026央行42号文+证监会1号公告已确立穿透禁令，且币安Tokenized IPO仍待批，绝非3个月免审。","actions":[{"id":"bc-act-1","text":"红区物理隔离：拒绝受访合规顾问点名的「上市公司健康数据出海运营」，不碰发币/顾问币/OTC，不向协会转介。","urgency":"high","roles":["owner","novice"]},{"id":"bc-act-2","text":"绿区吃白肉：与海外顾问合作严限于「工厂ToB新媒体AI获客智能体」单客试点与纯渠道分账，不绑香港孵化器。","urgency":"high","roles":["owner"]},{"id":"bc-act-3","text":"黄区冷静储备：跟踪海外AI Agent稳定币支付（GENIUS Act后合规演进）与证监会1号公告首批备案，只看盘不下场。","urgency":"low","roles":["owner","novice"]}],"role_verdicts":{"owner":{"verdict":"五重法律死结已封死该链路，务必「吃白肉、切毒瘤」，物理隔离发币运营与灰色换汇。","delta":"受访合规顾问在 02:12:50 已当面说「这家上市公司运营板块就需要你」，须提前立边界，只留工业 AI 获客试点。","focus_tip":"点开一票否决漏斗，逐一核验 4 道阻断红灯与唯一可落地的第 5 道绿区白肉边界。"},"novice":{"verdict":"对方在用「3分真风口+7分偷换概念」把老派发币包装成币安IPO，本质是卖筹码给散户。","delta":"7,000万体重秤数据到了迪拜不会变身基因测癌，轻点正文虚线词可随时原位看懂全部行话。","focus_tip":"先花 60 秒做完 3 问盲区反测卡，当场测试自己会不会掉进会议话术坑。"}}},"primary_canvas":{"kill_funnel":{"title":"「借道香港赴币安发币」五道生死闸门一票否决漏斗","description":"按致死率从严到宽排列：前 4 道闸门全部处于「一票否决红灯阻断」状态，仅第 5 道前半场工业 AI 业务为绿灯可做区。","gates":[{"id":"kf-1","order":1,"name":"境内穿透监管闸门（央行 42号文 + 证监会 1号公告）","status":"blocked","fatality":"fatal","reality":"2026-02-06 生效的 42号文与 1号公告明文确立「实质重于形式」长臂管辖：只要底层资产在境内或受境内控制，未经中国证监会事前备案严禁境外发币，香港或 ADGM 牌照绝不能替代境内备案。","workaround":"无任何灰色绕道空间！凡未拿到中国证监会书面事前备案的境内资产发币/RWA 项目，一律红区零接触。","anchor_id":"BC-E5"},{"id":"kf-2","order":2,"name":"上市公司信披与公民健康数据出境闸门","status":"blocked","fatality":"fatal","reality":"某芯片企业（SH688XXX.SH）控股某慢病健康平台 80%，不动股权借香港壳「供应商」转移营收、用户和蒸馏模型，构成背信损害上市公司利益罪且必死于年报审计；3,000万+体征数据出境更触发网信办强制安全评估。","workaround":"严拒受访合规顾问 02:12:50 提及的「上市公司运营板块」邀请，绝不承接任何香港壳导流或数据蒸馏出境技术外包。","anchor_id":"BC-E3"},{"id":"kf-3","order":3,"name":"阿布扎比币安真实上市门槛闸门","status":"blocked","fatality":"fatal","reality":"币安 2026-11 宣布筹备的 Tokenized IPO 是对齐投行标准的证券发行且仍待监管审批，并无「3个月免审、币安包销20%」规则；收了前端 50–100 万美元上不去后极易滑向野鸡所割韭菜连坐。","workaround":"彻底切割所谓「香港币安上市孵化器」，绝不向任何实体老板或行业协会转介此类包装项目。","anchor_id":"BC-E6"},{"id":"kf-4","order":4,"name":"USDT 资金变现与回流刑事闸门","status":"blocked","fatality":"fatal","reality":"香港 HashKey/OSL 严禁纯内地常住居民开户（OSL 交易 USDT 须 800万港元 PI 门槛），大额进汇丰/渣打难过 SOF审查；国内把 USDT 拆多笔走 OTC 换人民币属非法经营罪与 Smurfing 洗钱特征，撞黑钱即冻卡涉帮信罪。","workaround":"不收顾问币、不碰任何 OTC/C2C 换汇，所有正规软件业务只走境内合法人民币公对公结算。","anchor_id":"BC-E7"},{"id":"kf-5","order":5,"name":"唯一绿区白肉：工业 ToB 新媒体 AI 获客智能体","status":"pass","fatality":"medium","reality":"会议前半场与 海外顾问 探讨的工厂 ToB 新媒体 AI 获客智能体属纯实业软件服务，完全不涉及发币、数据出境或境外壳。","workaround":"坚持「吃白肉、切毒瘤」：只做单客户付费试点与纯渠道分账，不绑股权、不混入后半场任何币圈概念。","anchor_id":"BC-E9"}]},"quiz_gate":{"title":"3 问防坑盲区反测卡（检验能否识破「3分真+7分假」话术）","description":"针对会议桌上最具迷惑性的 3 个话术现场盲测：答对自动收起节省认知带宽，答错立即展开纠偏与法规铁证。","questions":[{"id":"bc-q1","q":"把国内子公司的业务和数据先转给香港新设公司，再去阿布扎比发币，就能彻底摆脱中国证监会管辖？","options":["可以，只要发币主体在海外且拿到阿布扎比牌照，国内管不着","绝对不能：2026年2月央行42号文+证监会1号公告确立穿透管辖，海外牌照绝不能替代境内事前备案","只要不在国内公开募资，仅向海外散户发行就完全免备案"],"answer_index":1,"explanation_if_wrong":"2026-02-06 央行等八部门 42号文与证监会 1号公告明文确立「实质重于形式」穿透监管：底层资产在境内或受境内控制，未经中国事前备案严禁境外发币。","explanation_if_right":"精准避坑！2026 新规已彻底封死「借壳出海免审」幻想。","anchor_id":"BC-E5","roles":["owner","novice"]},{"id":"bc-q2","q":"为什么发言人声称「国内不值钱的 7,000 万体重秤数据到了海外就值钱」？其真实商业本质是？","options":["体脂秤数据运到迪拜蒸馏后，即可对标美国百亿美元临床基因测癌公司","本质是流动性套利（给死资产造交易盘）+ 叙事稀缺套利 + 风险转移给二级市场散户","阿布扎比政府会为家用体脂数据提供 20% 财政保底收购"],"answer_index":1,"explanation_if_wrong":"体脂秤电阻抗数据与 Grail/Tempus 的临床基因组测序完全不在同一维度。所谓“海外值钱”只是换上 AI+RWA 马甲的跨市场流动性与风险转移套利，陪跑方靠前端 50–100 万美元旱涝保收。","explanation_if_right":"一针见血！瞬间剥开了 AI+RWA 包装外衣。","anchor_id":"BC-E2","roles":["owner","novice"]},{"id":"bc-q3","q":"关于资金变现，发言人说「内地人可在香港持牌所换港币进汇丰，或把 USDT 分多笔回国内换人民币银行管不了」，真相是？","options":["香港持牌所对内地身份证完全开放，拆笔 OTC 只要没黑钱就合法","HashKey/OSL 严禁纯内地常住居民开户且港银严查 SOF；国内拆笔 OTC 属非法经营罪与 Smurfing，撞黑钱即冻卡涉帮信罪","通过 mBridge 民间钱包就能合法把 USDT 直接点对点换回境内人民币"],"answer_index":1,"explanation_if_wrong":"纯内地居民禁开 HashKey/OSL（OSL 交易 USDT 还需 800万港元 PI），港银严查 SOF审查；国内拆笔 OTC 对敲换汇属非法经营罪与 Smurfing 洗钱重点打击对象；mBridge 仅限央行与特许银行。","explanation_if_right":"完全排雷！资金闭环断裂正是整条链路最直接的个人刑责暗雷。","anchor_id":"BC-E7","roles":["owner","novice"]}]}},"mindmap":{"title":"「借道香港发币」证伪与三区隔离 · 4-组块多维思维导图","lenses":[{"id":"chain","label":"按五步套利链路与死结解构","focus":"逐段看清对方怎么讲故事，以及每一段死在什么法规上","root":{"id":"bc-m-root","label":"3分真风口 + 7分偷换概念的五步死局","children":[{"id":"bc-m1","label":"选标与叙事偷换","scent":"净亏1.06亿","tier":"firsthand_green","polarity":"⚡","detail":"拿亏损 A 股子公司的体脂秤数据强行对标百亿美元基因测癌。","children":[{"id":"bc-m1-1","label":"某芯片企业 2025 亏 1.06亿 / 26Q1-3 亏 7,503万","scent":"财报实证","tier":"firsthand_green","polarity":"·","anchor_id":"BC-E1"},{"id":"bc-m1-2","label":"7,000万会员系单方口述非活跃付费","scent":"三重套利","tier":"assumption_red","polarity":"⚡","anchor_id":"BC-E2"}]},{"id":"bc-m2","label":"香港壳过桥导流","scent":"一票否决","tier":"external_amber","polarity":"-","detail":"企图不动股权靠香港「供应商」把业绩和数据导出去。","children":[{"id":"bc-m2-1","label":"构成背信损害上市公司利益罪","scent":"审计必毙","tier":"external_amber","polarity":"-","anchor_id":"BC-E3"},{"id":"bc-m2-2","label":"3,000万+健康数据触网信办安全评估","scent":"强制红线","tier":"external_amber","polarity":"-","anchor_id":"BC-E4"}]},{"id":"bc-m3","label":"阿布扎比发币谎言","scent":"政策堵死","tier":"external_amber","polarity":"-","detail":"拿币安 2026-11 新闻私自加戏成 3 个月免审包销。","children":[{"id":"bc-m3-1","label":"央行 42号文 + 证监会 1号公告穿透禁令","scent":"海外牌照无效","tier":"external_amber","polarity":"-","anchor_id":"BC-E5"},{"id":"bc-m3-2","label":"币安 Tokenized IPO 仍待批非免审","scent":"易滑向野鸡所","tier":"external_amber","polarity":"-","anchor_id":"BC-E6"}]},{"id":"bc-m4","label":"USDT 变现与回流刑责","scent":"冻卡/刑责","tier":"firsthand_green","polarity":"-","detail":"合法出口堵死，发言人原话已直言拆笔换汇与黑钱封卡。","children":[{"id":"bc-m4-1","label":"HashKey/OSL 禁纯内地 + 港银 SOF审查","scent":"PI 800万港币","tier":"external_amber","polarity":"-","anchor_id":"BC-E7"},{"id":"bc-m4-2","label":"国内拆笔 OTC 涉非法经营罪与 Smurfing","scent":"逐字稿实录","tier":"firsthand_green","polarity":"-","anchor_id":"BC-E8"}]}]}},{"id":"boundary","label":"按红/黄/绿三区实操边界解构","focus":"老板该拒绝什么、该抓什么、该静观什么","root":{"id":"bc-b-root","label":"「吃白肉、切毒瘤」三区行动边界","children":[{"id":"bc-b1","label":"🔴 红区：绝对物理隔离","scent":"零接触","tier":"firsthand_green","polarity":"-","children":[{"id":"bc-b1-1","label":"拒接受访合规顾问 02:12:50 点名的上市公司运营","scent":"提前立边界","tier":"firsthand_green","polarity":"-","anchor_id":"BC-E9"},{"id":"bc-b1-2","label":"不拿顾问币、不碰 OTC、不向协会转介","scent":"防滑坡连坐","tier":"firsthand_green","polarity":"-","anchor_id":"BC-E8"}]},{"id":"bc-b2","label":"🟢 绿区：全力吃白肉","scent":"纯实业现金","tier":"firsthand_green","polarity":"+","children":[{"id":"bc-b2-1","label":"仅限 海外顾问 工厂 ToB AI 获客智能体单客试点","scent":"人民币公对公","tier":"firsthand_green","polarity":"+","anchor_id":"BC-E9"},{"id":"bc-b2-2","label":"采用纯渠道分账，不绑香港孵化器股权","scent":"干净切割","tier":"firsthand_green","polarity":"+","anchor_id":"BC-E9"}]},{"id":"bc-b3","label":"🟡 黄区：纯认知储备不下场","scent":"跟踪趋势","tier":"external_amber","polarity":"·","children":[{"id":"bc-b3-1","label":"观察 GENIUS Act 后 AI Agent 稳定币微支付","scent":"BPI 53.2%首选","tier":"external_amber","polarity":"+","anchor_id":"BC-E10"},{"id":"bc-b3-2","label":"跟踪证监会 1号公告首批官方合规 RWA 案例","scent":"只看不碰灰产","tier":"external_amber","polarity":"·","anchor_id":"BC-E5"}]}]}}]},"director_walkthrough":{"title":"「借道发币」合规排雷 · 4 幕音画聚光灯","presenter_name":"风控战略总监 · 林锐","presenter_role":"联合红队合规风控官硬核拆局","beats":[{"id":"bc-bt1","order":1,"beat_type":"hook","label":"翻底牌与预警","slide_headline":"非港股上市，五连刑雷必须隔离","focal_kpi":"02:12:50","focal_caption":"受访合规顾问已当面点名拉入运营板块","executive_note":"先拉响最高风控警报：对方谈的根本不是正规港交所上市，而是借香港壳去阿布扎比发币。散场时对方已点名想拉我方接手运营板块，必须立刻立规矩物理隔离。","target_view":"l0","spotlight_target":"#l0-verdict-box","turn_ids":["bc-t1","bc-t2"],"anchor_id":"BC-E9"},{"id":"bc-bt2","order":2,"beat_type":"board","label":"戳破海外神话","slide_headline":"体脂数据非测癌，本质三重套利","focal_kpi":"$50–100万","focal_caption":"陪跑方前端保底+后端拿币旱涝保收","executive_note":"家用体脂秤数据运到迪拜也变不成百亿美元临床基因测癌。本质是陪跑方先收 50–100 万美元旱涝保收，把 A 股亏损死资产包装成代币卖给海外二级散户接盘。","target_view":"canvas","spotlight_target":"#feas-quiz-card","quiz_question_id":"bc-q2","turn_ids":["bc-t3","bc-t4"],"anchor_id":"BC-E2"},{"id":"bc-bt3","order":3,"beat_type":"risk","label":"五堵法规死墙","slide_headline":"42号文穿透锁死，回流直通刑责","focal_kpi":"4/4 红灯阻断","focal_caption":"穿透禁令 / 背信罪 / 待批IPO / OTC冻卡","executive_note":"右屏前四道闸门全亮红灯：2026 央行 42号文确立穿透禁令、香港壳转业绩涉上市公司背信罪、币安 Tokenized IPO 仍待批、USDT 拆笔回流直通非法经营罪与冻卡。","target_view":"canvas","spotlight_target":"#gate-kf-1","turn_spotlights":[{"turn_id":"bc-t5","selector":"#gate-kf-1","label":"穿透禁令闸门"},{"turn_id":"bc-t6","selector":"#gate-kf-2","label":"背信与数据出境闸门"},{"turn_id":"bc-t7","selector":"#gate-kf-3","label":"币安真实门槛闸门"},{"turn_id":"bc-t8","selector":"#gate-kf-4","label":"资金回流刑责闸门"}],"turn_ids":["bc-t5","bc-t6","bc-t7","bc-t8"],"anchor_id":"BC-E5"},{"id":"bc-bt4","order":4,"beat_type":"decision","label":"吃白肉切毒瘤","slide_headline":"红区零接触，只做工厂AI单客试点","focal_kpi":"三区硬隔离","focal_caption":"拒接运营不沾币 · 聚焦纯实业分账","executive_note":"拍板六个字「吃白肉、切毒瘤」：坚决拒接发币运营、不拿顾问币、不向协会转介；合作严限于前半场工厂 ToB 新媒体 AI 获客智能体的境内人民币单客试点。","target_view":"l0","spotlight_target":"#l0-actions-card","turn_ids":["bc-t9","bc-t10"],"anchor_id":"BC-E9"}]},"l2_critic_and_claims":{"objections":[{"id":"bc-obj-1","title":"2026「42号文 + 证监会 1号公告」已明文封死借壳出海免审路径","severity":"critical","detail":"发言人核心前提“转到香港公司就脱离中国证监会管辖”与 2026-02-06 穿透式长臂管辖新规正面相撞；未经事前备案的境内资产境外发币一律属非法金融活动。","mitigation":"凡未取得中国证监会书面事前备案的境内资产境外发币/RWA 项目，一律红区零接触。","roles":["owner","novice"]},{"id":"bc-obj-2","title":"借香港「供应商」转移 A 股子公司业绩涉嫌背信损害上市公司利益罪且必死于审计","severity":"critical","detail":"某芯片企业系科创板公众公司，不动股权转移控股 80% 子公司营收、用户与蒸馏模型，同时触犯关联交易非关联化、信披违规、背信罪与网信办数据出境强制评估。","mitigation":"绝不参与任何香港壳运营/流量导入/数据出境技术外包；对受访合规顾问散场邀请礼貌坚决拒绝。","roles":["owner"]},{"id":"bc-obj-3","title":"币安 Tokenized IPO 仍待监管审批，草台孵化器极大概率滑坡向野鸡所割韭菜","severity":"critical","detail":"币安 2026-11 筹备的 Tokenized IPO 对齐专业投行标准，绝不给草台香港壳 3 个月免审放行；收了前端 50 万美元骑虎难下后极易滑向野鸡所发空气币导致顾问团连坐。","mitigation":"彻底切割香港币安孵化器，与 海外顾问 仅做前半场纯实业工厂 ToB AI 获客智能体单客试点。","roles":["owner","novice"]},{"id":"bc-obj-4","title":"资金回流闭环断裂：香港 SOF审查高门槛 + 国内 OTC 拆笔直通刑责","severity":"high","detail":"纯内地常住居民禁开 HashKey/OSL，大额入港银难过 SOF审查；走国内 USDT 拆多笔 OTC 换人民币直接构成非法经营罪与 Smurfing 洗钱特征，撞黑钱即冻卡涉帮信罪。","mitigation":"严禁接受顾问币或经手任何 OTC 换汇，正规软件业务只走境内人民币公对公结算。","roles":["owner","novice"]}],"slop_cut_words":31800,"slop_cut_notes":["剔除 12-29 后半段逐字稿中约 22,500 字口语重复、插话打断、ASR 杂音与散场聚餐寒暄","将科普报告中长段基础概念转化为 7 个原位 Inline X-Ray 悬停/轻点解码胶囊（约 6,800 字）","折叠与本次隔离决策无关的远期宏观畅想，归入 L0 黄区低优先级观察项（约 2,500 字）"],"claims":[{"id":"bc-c1","tier":"firsthand_green","statement":"12-29 散场直接预警：受访合规顾问在 02:12:50 明确对 Lead Architect 说「包括这家上市公司的这块运营板块就需要你」，Lead Architect 婉拒聚餐并追问为何国内不值钱的数据到海外值钱。","anchor_id":"BC-E9","challenge":"已存在被拉入运营板块的现实接触点，必须提前备好坚决隔离话术。","roles":["owner"]},{"id":"bc-c2","tier":"firsthand_green","statement":"逐字稿原话明确提及「买香港壳/设供应商导流水」「前端收 50–100 万美元 + 后端拿币」「USDT 转回国内分多笔换人民币、各种方案洗钱、打有黑钱账户就被封」。","anchor_id":"BC-E8","challenge":"一手原话已坐实业务边界的刑事风险，切勿被金融创新包装迷惑。","roles":["owner","novice"]},{"id":"bc-c3","tier":"firsthand_green","statement":"科创板某芯片企业（SH688XXX.SH，董事长卢国建）持股某慢病健康平台约 80%（OKOK App）；2025 营收 8.49 亿、净亏 1.06 亿，2026 前三季营收 6.64 亿、净亏 7,502.94 万。","anchor_id":"BC-E1","challenge":"财报亏损属实解释了为何在 A 股难变现，但绝不等于其获准境外发币。","roles":["owner","novice"]},{"id":"bc-c4","tier":"external_amber","statement":"2026-02-06 央行等八部门 42号文（废止 237号文）+ 证监会 1号公告正式施行：未经事前备案，境内主体及其控制的境外主体严禁境外发币，境外牌照不可替代境内备案。","anchor_id":"BC-E5","challenge":"后续若跟踪合规 RWA 正门，须以官方首批落地备案案例为准。","roles":["owner","novice"]},{"id":"bc-c5","tier":"external_amber","statement":"币安 2025-12 获阿布扎比 ADGM 牌照（2026.1.5 三实体生效）、2026-06 推 bStocks、2026-11 何一宣布筹备 Tokenized IPO，明确为证券发行且仍待监管审批。","anchor_id":"BC-E6","challenge":"警惕中介拿真实行业新闻私自加戏编造「3个月免审包销20%」。","roles":["owner","novice"]},{"id":"bc-c6","tier":"external_amber","statement":"美国 2025-07-18 GENIUS Act 强制 1:1 现金或 ≤93 天美债储备（Tether 另推 USA₮）；2026-03 BPI 实验显示 AI 日常支付首选稳定币（53.2%）；mBridge 仅限央行与特许商业银行。","anchor_id":"BC-E10","challenge":"可作黄区观察坐标，切勿混同为民间跨境换汇合法通道。","roles":["novice","owner"]},{"id":"bc-c7","tier":"assumption_red","statement":"“某慢病健康平台拥有 7,000 万会员”系单方口述，且强行对标美国百亿美元基因测癌公司，未区分硬件累计激活与付费活跃，更混淆了体脂秤与临床基因数据。","anchor_id":"BC-E2","challenge":"典型叙事稀缺性包装话术，绝不能按百亿美元医疗估值采信。","roles":["owner","novice"]},{"id":"bc-c8","tier":"assumption_red","statement":"宣称“香港供应商导业绩和蒸馏算法不用发公告、3个月速通币安 IPO、包销20%”，经核查均无任何法规或交易所规则依据。","anchor_id":"BC-E3","challenge":"上市公司咨询合规董秘 10 分钟内即会叫停，落地性近乎为零。","roles":["owner","novice"]},{"id":"bc-c9","tier":"assumption_red","statement":"宣称“内地人可直接用香港持牌所换法币进汇丰，或 USDT 分多笔 OTC 换人民币银行管不了”，故意隐去禁开户、PI 800万港元门槛、SOF审查与非法经营罪红线。","anchor_id":"BC-E7","challenge":"对个人参与者风险最直接的致命陷阱，绝不可轻信。","roles":["owner","novice"]}]},"l3_evidence_index":[{"id":"BC-E1","title":"某芯片企业（SH688XXX.SH）与某慢病健康平台公开股权及财报核查","file":"corpus/04_crossborder_data_compliance/evidence_ref_01.md","location":"第二节 第 1 项 L41-L43","excerpt":"董事长确为卢国建；企查查股权穿透显示某芯片企业持有深圳某慢病健康平台约 80% 股权，后者运营配合蓝牙体脂秤/体重秤使用的 OKOK 健康 App。2025 全年营收约 8.49 亿元（+20.82%），归母净利润亏损约 1.06 亿元；2026 年前三季度营收约 6.64 亿元（+7.97%），归母净利润亏损约 7,502.94 万元。","note":"证实标的公司与亏损状态属实，也揭示其在 A 股缺乏估值流动性的真实背景。"},{"id":"BC-E2","title":"「为何国内不值钱的数据海外值钱」三重套利拆解","file":"corpus/04_crossborder_data_compliance/evidence_ref_02.md","location":"第三节 第 2 项 L99-L106","excerpt":"全球估值百亿美元的癌症检测/医疗数据公司（如 Grail、Tempus）靠的是临床基因组测序、病理影像和医院随访数据，体脂秤电阻抗测算数据完全不在同一个科学维度。真正让这套叙事看起来「值钱」的，是流动性套利、叙事稀缺性套利与风险转移套利。","note":"直接回应 Lead Architect 在 02:12:59 的核心拷问，击穿百亿美元对标话术。"},{"id":"BC-E3","title":"香港「供应商」转移 A 股子公司业绩的违法定性","file":"corpus/04_crossborder_data_compliance/evidence_ref_03.md","location":"第四节 Fact-Check 第 4 项 L125 & 原话逐字稿 L108-L110","excerpt":"在 A 股证券法下，把上市公司控股 80% 子公司的核心营收、客户和业务往外部香港壳转移且不披露，构成关联交易非关联化、违规信息披露、掏空上市公司（利益输送）……情节严重直接触发《刑法》背信损害上市公司利益罪。","note":"证明不动股权借香港供应商导流在 A 股体系下 100% 不可行且涉刑责。"},{"id":"BC-E4","title":"百万级以上公民健康数据及蒸馏模型出境红线","file":"corpus/04_crossborder_data_compliance/evidence_ref_04.md","location":"第四节 Fact-Check 第 5 项 L126 & 核查库第一节 L16","excerpt":"3,000 万中国公民的体脂、体征、健康档案属于敏感个人信息，且规模远超 100 万人阈值，依据《数据安全法》《个人信息保护法》《数据出境安全评估办法》必须向国家网信办申报强制安全评估。","note":"封堵“私下搭技术通道或蒸馏成疾病模型出海就合法”的侥幸说法。"},{"id":"BC-E5","title":"2026-02-06 央行「42 号文」+ 证监会〔2026〕1 号公告穿透禁令","file":"corpus/04_crossborder_data_compliance/evidence_ref_05.md","location":"第一节 第 1 项 中国内地 L9-L17","excerpt":"2026 年 2 月 6 日，中国人民银行等八部门联合发布「42 号文」（废止 2021 年 237 号文）；同日中国证监会发布〔2026〕1 号公告。未经相关部门依法依规同意，境内主体及其控制的境外主体不得在境外发币……境外持牌（香港 SFC / 迪拜 VARA / 阿布扎比 ADGM）绝不能替代中国证监会境内事前备案。","note":"一票否决“借道香港/阿布扎比即可脱离中国证监会管辖”的错误前提。"},{"id":"BC-E6","title":"币安阿布扎比 ADGM 牌照与 Tokenized IPO 真实审批状态","file":"corpus/04_crossborder_data_compliance/evidence_ref_06.md","location":"第一节 第 3 项 阿布扎比与币安 L25-L31","excerpt":"2025 年 12 月 ADGM FSRA 向币安发放全面监管牌照（2026.1.5 切入三实体分离架构）；2026 年 6 月上线 bStocks；2026 年 11 月何一宣布计划推出 Tokenized IPO，明确说明这是专业级证券发行流程且截至 2026 年底仍处于等待监管正式审批（Pending Regulatory Approval）状态，尚无「3 个月免审、包销 20%」落地规则。","note":"揭穿发言人将最新真实新闻夸大为“3 个月免审速通”的混搭手法。"},{"id":"BC-E7","title":"香港持牌所 HashKey/OSL 开户边界与银行 SOF 审查","file":"corpus/04_crossborder_data_compliance/evidence_ref_07.md","location":"第一节 第 2 项 中国香港 L18-L24","excerpt":"严禁向纯中国内地常住居民提供开户服务（不接受中国内地身份证、不接受内地居住地址证明）；OSL 普通零售投资者交易 USDT 须通过 800 万港元资产认证的专业投资者（PI）门槛；大额变现资金进入香港持牌银行须通过严格 SOF（资金来源证明）反洗钱审查。","note":"拆穿“内地人可随时在香港持牌所把 USDT 换港币进汇丰/渣打”的话术。"},{"id":"BC-E8","title":"会议原话与 USDT 国内 OTC 对敲换汇刑事红线","file":"corpus/04_crossborder_data_compliance/evidence_ref_08.md","location":"02:07:14-02:08:23 (L390-L412) & 深度分析第 4 节第 7 项","excerpt":"发言人3：我币可以直接转到国内来，我跟任何一个再兑换也行，我可以有各种方案洗钱……我分多笔你也搞不了……打有黑钱，你账户就被封了。（核查定性：利用虚拟货币对敲换汇属非法经营罪，拆笔逃避监测系反洗钱重点打击的 Smurfing，撞涉诈黑钱即冻卡甚至涉帮信罪。）","note":"一手逐字稿原话直接坐实资金回流环节的刑事风险。"},{"id":"BC-E9","title":"前端 50–100 万美元陪跑模式与散场拉拢预警（02:12:50）","file":"corpus/04_crossborder_data_compliance/evidence_ref_09.md","location":"01:48:36-01:49:09 (L165-L173) & 02:12:17-02:13:04 (L470-L485)","excerpt":"发言人4：你说我就收 50 万美金，但是后端我就收点那个币，前端后端嘛……[02:12:17] 发言人1：我就不跟你们去吃了……[02:12:50] 发言人3：包括这家上市公司的这块运营板块就需要你？[02:12:59] 发言人1：7000万数据是这样，我没太理解为什么国内不值钱的数据到外面能值钱？","note":"明确陪跑方旱涝保收结构，并锁定 Lead Architect 需要设防的具体接触点。"},{"id":"BC-E10","title":"美国《GENIUS Act》、BPI 大模型支付实验与 mBridge 真实边界","file":"corpus/04_crossborder_data_compliance/evidence_ref_10.md","location":"第一节第 4 项 & 第二节第 2-4 项 L33-L54","excerpt":"2025-07-18 美国《GENIUS Act》要求 1:1 现金或 93 天以内短债储备，离岸 USDT 面临 2027-01-18/2028-07-18 大限，Tether 另推 USA₮；2026-03 BPI 36 模型实验总体 48.3% 选 BTC（储值 79.1%），日常支付稳定币 53.2% 居首；mBridge 属央行与特许商业银行批发型 CBDC。","note":"将真实宏观趋势与会议夸大佐证精准切分，服务于黄区冷静观察。"}]}},{"archetype":"pitch_budget","label":"5 · 预算沙盘","cn_name":"商业化立项、定价与分期预算案","ir":{"schema_version":"1.6","meta":{"title":"五金厂参数化 2D→3D 与 STEP 工作台商业化立项案","subtitle":"戳破前端预烘焙 Demo 假象 · 放弃纯 SaaS 订阅幻想，锁死垂直品类「小额打样钩子 + 首年买断落地」","kind":"decision","archetype":"pitch_budget","schema_hook":"像卖全屋定制橱柜拆单软件：通用画图外挂只值百元，锁死单一品类报价连下料才能收两万买断。","source_words":10530,"generated_at":"2026-12-31","roles":[{"id":"owner","label":"一号位合伙人 / 投资决策视角","focus":"真伪商机甄别、首年买断定价带、盈亏平衡厂数与反外包止损边界"},{"id":"exec","label":"工业 CAD 架构与 FDE 交付负责人","focus":"OpenCASCADE 后端建模、柏楚 CypCut 折弯 K 因子展开 DXF 闭环与 80% 底座复用"}],"source_files":["corpus/05_sheetmetal_parametric_cad/source_doc_01.md"]},"glossary":[{"term":"STEP","aliases":["STEP 文件","AP214 STEP"],"plain_explain":"工业三维实体模型的国际通用交换格式（水密 B-Rep 几何体），但并非机床可直接开机的 G 代码或激光切割展开图。","why_it_matters":"外行误以为导出 STEP 就能直接进机器，实则钣金激光机吃 2D 展开 DXF，CNC 还需人工 CAM 编刀路。"},{"term":"OpenCASCADE","aliases":["Open CASCADE 7.8","CadQuery","build123d"],"plain_explain":"遵循 LGPL 协议的开源工业级三维几何建模内核（配合 Python build123d/CadQuery 调用），服务端商用无需向达索交数十万 SolidWorks 授权费。","why_it_matters":"这是轻资产团队合法实现零正版 CAD 授权成本、构建 80% 标准参数化底座的核心技术杠杆。"},{"term":"K 因子","aliases":["折弯扣除","折弯补偿"],"plain_explain":"金属板材在折弯机 V 槽挤压变形时的中性层偏移系数，决定平板激光下料展开尺寸差几毫米。","why_it_matters":"不接工厂实测折弯表算准 K 因子，导出的展开图一下料就会切废整张昂贵不锈钢板，工厂绝不敢投产。"},{"term":"柏楚 CypCut","aliases":["展开 DXF","DXF"],"plain_explain":"中国 80% 以上中小钣金厂激光切割机标配的控制系统，核心输入是带上下折弯线图层的 2D 平板展开 DXF 文件。","why_it_matters":"证明钣金参数化工作台必须直出生产级展开 DXF + 报价 BOM，只出 3D STEP 无法形成车间闭环。"},{"term":"B-Rep","aliases":["水密实体","布尔运算"],"plain_explain":"用精确数学曲面与拓扑边界描述三维实体的工业标准；目前通用 AI 看 2D 图转 3D 极易破面或漏公差，仅能出 60%–80% 草稿。","why_it_matters":"直接证伪“全自动任意 2D 图 AI 转 3D 直进机床”幻想，避免团队跳进高赔付废品率的研发深坑。"},{"term":"DriveWorks","aliases":["Paperless Parts"],"plain_explain":"海外成熟参数化与报价标杆：DriveWorks 绑 SolidWorks 卖 $3,600–$10,000+，Paperless Parts 绕开自动建 3D 专做 AI 读图秒级核价（$300–$750+/月）。","why_it_matters":"印证全球头部均聚焦“帮销售快报价抢单”而非替工厂画全品类任意三维图。"}],"l0_pulse":{"verdict":"泛五金 2D→3D 纯 SaaS 必死；锁死单一同质品类推「打样钩子 + ¥6,800–29,800 首年买断 + 按款增购」。","delta":"认知纠偏：样本 HTML 无实时 CAD 内核（4 份 STEP 系离线预烘焙），且钣金激光机吃带 K 因子的展开 DXF 而非裸 STEP。","actions":[{"id":"act-1","text":"用 5 问清单核验首家客户固定款改尺寸占比（≥60% 才接），先收 ¥5,000–8,000 打样费实切 2 件验真。","role_texts":{"owner":"向合作方亮出 5 问清单：确认客户固定款占比 ≥60% 且肯付 ¥5,000–8,000 试切打样费再立项，拒绝免费做 Demo。","exec":"采集首家样板厂 2 个高频钣金/型材件图纸与本厂折弯 V 槽扣除表，跑通车间柏楚 CypCut 实切试折验收。"},"urgency":"high","roles":["owner","exec"]},{"id":"act-2","text":"收敛至单一千厂级同质品类（铝型材机架/304商用厨具/配电箱），按 ¥12,800–29,800 首年买断（入门年费 ¥6,800）批量复制。","role_texts":{"owner":"锁死「销售 10 秒微信 3D 报价 + 车间展开 DXF」买断定价带（主力 ¥12,800–29,800，入门 ¥6,800），杜绝千厂千品沦为苦力外包。","exec":"基于 Python + build123d/CadQuery + OpenCASCADE 搭建 80% 无头几何底座，实现零 SolidWorks 授权费合规交付。"},"urgency":"high","roles":["owner","exec"]},{"id":"act-3","text":"严守契约边界：非同品类散单律按 FDE 工程自动化（¥3万–8万/厂 + ¥2,000–5,000/族增购）独立报价。","urgency":"medium","roles":["owner"]}],"role_verdicts":{"owner":{"verdict":"泛五金纯 SaaS 必死！锁千厂同质品类走「打样钩子 + ¥6.8k–2.98万首年买断」，22 厂净利超 33 万。","delta":"中小五金老板不为“省 6000 元画图员”买月度 SaaS，只为“销售 10 秒报准价抢单 + 不切废不锈钢板”一次性拍板买断。","focus_tip":"千万别为幻想中的“以后能批量卖”给首家非标厂打骨折价；不同品类几何代码复用率为 0%。"},"exec":{"verdict":"前端拉伸只是售前演示；必须用后端 OpenCASCADE + 实测 K 因子直出柏楚 CypCut 展开 DXF 与 BOM。","delta":"样本里鹅颈管（精密铸钢+车铣）与 316L 固定板（循环孔钣金）代码 0% 可复用，工程重心 90% 在防破面与折弯避让校验。","focus_tip":"严禁挂盗版 SolidWorks 跑宏命令交付，统一采用 LGPL 协议的 OpenCASCADE 无头服务端动态生成。"}}},"socratic_reflexes":[{"id":"sr-1","q":"为什么面向中国中小五金厂做纯 SaaS 月度订阅必死？","a":"淘宝插件已卷至百元买断且钣金内卷缺现金；老板拒付持续月费，只肯为“10秒报价抢单+防切废板”付首年买断落地费。","anchor_id":"ev-4"},{"id":"sr-2","q":"这套工作台真能把工厂设计师全部替代炒掉吗？","a":"可替代 70%–90% 初级改图员（4人厂年省20–30万），但资深工艺师校 K 因子、审焊缝与编 CAM 刀路不可替代。","anchor_id":"ev-3"},{"id":"sr-3","q":"朋友那份鹅颈管 HTML 原型离直接卖给车间还差多少内部工作量？","a":"网页无实时内核（仅4份预烘焙Base64 STEP，拖滑块禁导）；补OpenCASCADE与K因子需20倍工程。","anchor_id":"ev-1","internal_only":true}],"primary_canvas":{"dupont_sandbox":{"title":"垂直五金品类「打样钩子 + 首年买断落地 + 按款增购」杜邦单位经济沙盘","description":"拉动首年签约厂数、买断落地均价（覆盖 ¥6,800 入门至 ¥29,800 主力买断带）与单厂 K 因子调校成本，实时验证反外包盈利边界。","primary_metric_id":"net_cash_profit","scenario_presets":[{"id":"sc_cons","label":"保守抗压极限","values":{"buyout_factories":8,"first_year_price":0.98,"addon_rev_per_client":0.2,"delivery_cost_per_client":0.45,"base_rd_cost":8.0},"note":"仅签 8 家低配买断且交付工时上浮，检验最坏亏损封顶敞口（-2.16万）"},{"id":"sc_base","label":"基准推荐剧本","values":{"buyout_factories":22,"first_year_price":1.68,"addon_rev_per_client":0.5,"delivery_cost_per_client":0.3,"base_rd_cost":8.0},"note":"锁死单一品类（如商用厨具/铝型材架）年签 22 家主力买断包，首年净利 +33.36万"},{"id":"sc_opt","label":"乐观放量剧本","values":{"buyout_factories":45,"first_year_price":2.28,"addon_rev_per_client":0.8,"delivery_cost_per_client":0.25,"base_rd_cost":8.0},"note":"打穿佛山/苏州产业带 45 家同类厂，80% 代码直复，首年净利跃升至 +119.35万"}],"driver_tree":{"root_label":"首年净现金利润","formula_display":"净利 = 签约厂数 × (首年买断价 + 打样/增购均收 − 单厂调校成本) − OpenCASCADE底座研发","branches":[{"label":"首年买断与增购总营收","metric_id":"total_revenue","op":"−","desc":"签约厂数 × (首年买断落地费 + 打样钩子/按族增购)"},{"label":"交付调校与底座总成本","metric_id":"total_cost","op":"⇒","desc":"单厂 K 因子调校实施成本 + 8万标准底座研发封顶"},{"label":"首年净现金利润","metric_id":"net_cash_profit","op":"=","desc":"零 CAD 授权费下的真实落袋净现金流"}]},"inputs":[{"id":"buyout_factories","label":"首年同品类买断签约厂数","unit":"家","min":4,"max":60,"step":1,"default":22,"hint":"锁定全国 ≥1,000 家同类厂的产业带（佛山厨具/铝型材、乐清配电箱、苏州货架）"},{"id":"first_year_price","label":"首年买断落地费均价","unit":"万元","min":0.68,"max":2.98,"step":0.1,"default":1.68,"hint":"调研主力成交带：¥6,800 入门年费版 ～ ¥12,800–¥29,800 首年买断包"},{"id":"addon_rev_per_client","label":"打样钩子与按款增购均收","unit":"万元","min":0.0,"max":1.5,"step":0.1,"default":0.5,"hint":"前期打样费冲抵后，每新增 1 个非标零件族按 ¥2,000–¥5,000 增购"},{"id":"delivery_cost_per_client","label":"单厂 K 因子调校交付成本","unit":"万元","min":0.15,"max":1.2,"step":0.05,"default":0.3,"hint":"同品类复用仅需配置本厂折弯表（约 0.3万）；若跨杂品类定制会飙升至 1.0万+"},{"id":"base_rd_cost","label":"OpenCASCADE 标准底座研发","unit":"万元","min":4.0,"max":18.0,"step":0.5,"default":8.0,"hint":"Python + build123d + Three.js 微信报价前端 + DXF/STEP/BOM 导出底座封顶投入"}],"metrics":[{"id":"total_revenue","label":"首年买断与增购总营收","unit":"万元","format":"currency","formula":"round(buyout_factories * (first_year_price + addon_rev_per_client), 2)","highlight":false},{"id":"total_cost","label":"底座研发与交付总成本","unit":"万元","format":"currency","formula":"round(buyout_factories * delivery_cost_per_client + base_rd_cost, 2)","highlight":false},{"id":"gross_margin_pct","label":"边际交付毛利率","unit":"%","format":"percent","formula":"round((total_revenue - buyout_factories * delivery_cost_per_client) / max(total_revenue, 0.01) * 100, 1)","highlight":false},{"id":"net_cash_profit","label":"首年净现金利润","unit":"万元","format":"currency","formula":"round(total_revenue - total_cost, 2)","highlight":true}],"verdict_rules":[{"condition":"net_cash_profit >= 20 and delivery_cost_per_client <= 0.45","status":"go","label":"绿灯高复利标品区 · 同品类边际成本递减成立","message":"锁定单一垂直品类后，80%+ 几何代码跨厂直复，买断+按款增购现金流充沛，可向产业带商会批量铺开。"},{"condition":"net_cash_profit >= 0","status":"warn","label":"黄灯紧平衡区 · 警惕跨品类接单侵蚀毛利","message":"当前处于盈亏平衡附近：若单厂交付成本超过 0.5 万，必须立即切换为 ¥3万–8万/单的 FDE 项目制高报价！"},{"condition":"net_cash_profit < 0","status":"stop","label":"红灯外包泥潭预警 · 千厂千品低价定制必亏","message":"以标品白菜价接了跨品类定制活！必须立即执行 Stage-Gate 锁仓，退回小额打样诊断或提高 FDE 首付款门槛。"}],"role_notes":{"owner":"盈亏平衡点极清晰：在 1.68 万买断均价下，仅需签 5 家同类厂即可收回 8 万底座研发成本，核心纪律是绝不跨杂品类贱卖。","exec":"把单厂交付成本压在 3,000 元以内的唯一秘诀：将折弯扣除 K 因子、孔位循环阵列与板厚单价全部抽成 JSON/YAML 参数表。"}},"stage_gates":[{"id":"sg-1","stage":"Gate 1 · 付费试切打样验真（第 1–3 周）","cash_cap":"≤¥1.0万","cumulative_cap":"累计净敞口 ≤1.0万","unlock_condition":"先收首家样板厂 ¥5,000–¥8,000 打样诊断费，用 OpenCASCADE 动态算出 2 个核心钣金/型材件并经车间激光实切试折零误差验收。","stop_loss_rule":"若目标厂固定款改尺寸订单占比 <60%，或连 5,000 元打样钩子都不愿付，当场终止合作，零代码沉没。","status":"active","anchor_id":"ev-5"},{"id":"sg-2","stage":"Gate 2 · 首家全厂落地与品类定型（第 4–8 周）","cash_cap":"≤¥3.5万","cumulative_cap":"累计净敞口 ≤4.5万","unlock_condition":"打通微信 10 秒 3D 旋转核价页 + 柏楚 CypCut 展开 DXF + Excel BOM，收回首单尾款（标品买断 ¥1.28–2.98万 或 FDE ¥3–8万）。","stop_loss_rule":"若该厂所在细分品类全国同类厂 <300 家，严格按高价 FDE 单厂结案，严禁投入资金做通用 SaaS 推广。","status":"locked","anchor_id":"ev-5"},{"id":"sg-3","stage":"Gate 3 · 产业带同品类批量买断复制（第 3–6 个月）","cash_cap":"≤¥3.5万","cumulative_cap":"总研发封顶 ≤8.0万","unlock_condition":"在铝型材机架 / 304 商用厨具 / 配电箱中锁死 1 个产业带，跨第 2–5 家厂代码直接复用率 ≥80%、单厂实施 ≤3 人天。","stop_loss_rule":"任何要求重做异形铸造/复杂曲面 CAM 的散单厂一律劝退或转高价独立增购包。","status":"locked","anchor_id":"ev-4"}]},"mindmap":{"title":"五金参数化 2D→3D 与 STEP 工作台 · 双切面认知拓扑导图","lenses":[{"id":"lens-biz","label":"按车间真链路与赚钱模式解构","focus":"车间真相 → 替代边界 → 买断定价闭环","root":{"id":"mm-r1","label":"五金参数化工作台商业底牌","children":[{"id":"mm-1","label":"图到机床的真实工业链路","scent":"STEP≠开机代码","weight_pct":92,"tier":"firsthand_green","polarity":"⚡","anchor_id":"ev-3","children":[{"id":"mm-1-1","label":"钣金激光机(80%+柏楚CypCut)吃带K因子2D展开DXF","scent":"核心反常识","weight_pct":95,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-3"},{"id":"mm-1-2","label":"高压铸钢件(如鹅颈管)需缩水率毛坯模与车铣CAM刀路","scent":"禁直出投产","weight_pct":80,"tier":"firsthand_green","polarity":"-","anchor_id":"ev-1"}]},{"id":"mm-2","label":"设计师替代率与老板人力账","scent":"4人厂年省20-30万","weight_pct":88,"tier":"external_amber","polarity":"+","anchor_id":"ev-3","children":[{"id":"mm-2-1","label":"初级改图员(月薪5k-7k)：可替代70%-90%重复画图","scent":"销售3秒自助出图","weight_pct":90,"tier":"external_amber","polarity":"+","anchor_id":"ev-3"},{"id":"mm-2-2","label":"资深工艺/CNC编程(12k-18k+)：0%-10%不可替代","scent":"需其校准K因子审图","weight_pct":84,"tier":"firsthand_green","polarity":"·","anchor_id":"ev-3"}]},{"id":"mm-3","label":"跑通现金流的两条黄金路径","scent":"买断落地+FDE","weight_pct":94,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-5","children":[{"id":"mm-3-1","label":"路径A：千厂同质品类(厨具/铝型材/配电箱)¥6.8k-2.98万买断","scent":"10秒微信3D核价","weight_pct":95,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-5"},{"id":"mm-3-2","label":"路径B：80%开源底座+20%厂标FDE(5k-8k打样→3万-8万落地)","scent":"按族2k-5k增购","weight_pct":86,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-5"},{"id":"mm-3-3","label":"跨厂代码80%直复与3人天极速实施假设待首轮验证","scent":"待验高危假设","weight_pct":65,"tier":"assumption_red","polarity":"⚡","anchor_id":"ev-4","internal_only":true}]}]}},{"id":"lens-trap","label":"按四大必死陷阱与红队排雷重构","focus":"Demo幻觉 → 价格锚击穿 → 外包泥潭防御","root":{"id":"mm-r2","label":"泛五金工具四大必死陷阱","children":[{"id":"mm-t1","label":"原型幻觉：前端预烘焙Base64≠生产级实时CAD内核","scent":"工程量暴涨20倍","weight_pct":90,"tier":"firsthand_green","polarity":"-","anchor_id":"ev-1","internal_only":true,"children":[{"id":"mm-t1-1","label":"拖离预设即禁用STEP导出，未算折弯补偿与公差防干涉","scent":"源码4052行实锤","weight_pct":92,"tier":"firsthand_green","polarity":"-","anchor_id":"ev-1"}]},{"id":"mm-t2","label":"AI看任意2D图转3D进机床：2026技术仅达60%-80%草稿","scent":"破面漏公差切废料","weight_pct":88,"tier":"external_amber","polarity":"-","anchor_id":"ev-2","children":[{"id":"mm-t2-1","label":"Paperless Parts($300-750/月)与Werk24全转向AI读图秒报价","scent":"全球风向佐证","weight_pct":85,"tier":"external_amber","polarity":"+","anchor_id":"ev-2"}]},{"id":"mm-t3","label":"定价夹心层：低端淘宝10-200元外挂 vs 高端DriveWorks万美元","scent":"纯工具SaaS卖不动","weight_pct":91,"tier":"external_amber","polarity":"-","anchor_id":"ev-4","children":[{"id":"mm-t3-1","label":"破局：卖销售微信10秒报价抢单+防切废板，收首年买断费","scent":"直击老板钱袋","weight_pct":93,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-4"}]}]}}]},"director_walkthrough":{"title":"五金参数化工作台 · 20 秒总监分屏带讲","presenter_name":"工业软件商业化总监","presenter_role":"CAD 架构与定价策略幕僚","beats":[{"id":"beat-1","order":1,"beat_type":"hook","label":"戳破Demo幻觉","slide_headline":"纯SaaS必死：锁死单品类买断连报价下料","focal_kpi":"¥6.8k–2.98万","focal_caption":"中小厂当场拍板的主力首年买断落地带","executive_note":"样本网页里的 STEP 是离线预烘焙写死的；真正能收上两万块买断费的，不是画图外挂，而是帮销售 10 秒微信报价并直出激光机展开 DXF。","external_headline":"锁死垂直五金品类：10秒3D核价直通车间下料","external_note":"打通销售端微信 3D 参数选配秒级报价与车间端柏楚 CypCut 展开 DXF 导出，将非标改图报价周期从 2 天压缩至 5 分钟。","target_view":"spotlight","turn_ids":["t1","t2"],"anchor_id":"ev-5"},{"id":"beat-2","order":2,"beat_type":"board","label":"基准盈利模型","slide_headline":"单品类年签 22 家买断厂，首年净利超 33 万","focal_kpi":"+¥33.36万","focal_metric_id":"net_cash_profit","focal_caption":"基准剧本首年净现金利润（零正版CAD授权费）","executive_note":"底层采用 LGPL 协议的 OpenCASCADE 无头引擎，省掉数十万 SolidWorks 授权费；只要锁死铝型材架或不锈钢厨具等单一品类，第 5 家即回本。","target_view":"spotlight","spotlight_target":"#pitch-dupont-card","turn_ids":["t3","t4"],"anchor_id":"ev-5"},{"id":"beat-3","order":3,"beat_type":"risk","label":"外包泥潭压测","slide_headline":"一旦跨杂品类低价接定制，净利瞬间倒亏 6.2 万","focal_kpi":"-¥6.20万","focal_metric_id":"net_cash_profit","focal_caption":"千厂千品定制工时失控压测（单厂成本飙至0.8万）","executive_note":"看右侧沙盘红灯跳变：鹅颈管与固定板代码 0% 复用！若按 9,800 元标品价乱接不同品类非标件，单厂啃图纸调 K 因子成本飙到 8,000 元，做 10 家倒亏 6.2 万。","external_headline":"严控标准化品类边界，保障 3 人天极速高质交付","external_note":"针对标准产品族采用参数化配置快速上线，针对跨品类复杂结构件实行先试切打样验真、分阶段里程碑稳健交付。","target_view":"spotlight","spotlight_target":"#pitch-dupont-card","demo_overrides":{"buyout_factories":10,"first_year_price":0.98,"addon_rev_per_client":0.0,"delivery_cost_per_client":0.8,"base_rd_cost":8.0},"turn_ids":["t5","t6"],"anchor_id":"ev-4"},{"id":"beat-4","order":4,"beat_type":"decision","label":"打样止损拍板","slide_headline":"先收 5–8 千试切 2 件验真，严守三阶放款闸门","focal_kpi":"¥5,000 钩子","focal_caption":"车间激光实切试折零误差后再签买断正单","executive_note":"立刻拿 5 问清单核实客户固定款占比是否超 60%；坚持先收小额打样费实切 2 件，跑通后再推进同品类批量买断复制。","target_view":"spotlight","spotlight_target":"#l0-actions-card","turn_ids":["t7","t8"],"anchor_id":"ev-6"}]},"l2_critic_and_claims":{"claims":[{"id":"cl-1","tier":"firsthand_green","statement":"样本 HTML（4,052 行）网页端零实时 CAD 内核，4 份可下载 STEP 均由离线 Open CASCADE 7.8 预生成并以 Base64 硬编码，拖离预设即禁用导出且自注「工程示意·禁止直接投产」。","anchor_id":"ev-1","challenge":"严禁拿前端 Three.js 顶点拉伸原型向工厂承诺“几天就能上线全自动投产系统”，后端几何内核与防破面校验占 90% 硬工作量。","roles":["owner","exec"],"internal_only":true},{"id":"cl-2","tier":"external_amber","statement":"2026 年前沿 AI 2D 转 3D 模型（如 Zoo/Drawing2CAD）对复杂工程图仅能生成 60%–80% 草稿；海外龙头 Paperless Parts（$300–$750+/月）与 Werk24（€1.25/页）均避开直出机床，转向 AI 读图秒级报价。","anchor_id":"ev-2","challenge":"切勿立项做“任意来图加工厂 2D 全自动转 3D 进机床”，漏一个形位公差或剖面切废毛坯就会引发严重赔付纠纷。","roles":["owner","exec"]},{"id":"cl-3","tier":"firsthand_green","statement":"国内 80% 以上中小钣金厂激光下料使用上海柏楚 CypCut 生态，机床吃的是经实测折弯扣除（K 因子）计算后的 2D 展开 DXF 而非裸 STEP；成熟参数化工作台可帮 4 人绘图厂缩编 2–3 人（年省 20–30 万）并将报价从 2 天压至 5 分钟。","anchor_id":"ev-3","challenge":"交付物必须包含带上下折弯线图层的展开 DXF 与算料报价单，不能只交付一个孤立的三维 STEP 文件。","roles":["owner","exec"]},{"id":"cl-4","tier":"external_amber","statement":"通用桌面插件已被淘宝卷至 ¥10–¥200 永久买断，而垂直细分品类拆单报价软件（对标云熙/门窗算料/配电柜下料）在中小厂的主力成交带为首年买断 ¥12,800–¥29,800（或入门年费 ¥6,800 + 实施费 ¥5,000），FDE 单厂定制为 ¥30,000–¥80,000。","anchor_id":"ev-5","challenge":"必须在签约前分清客户属于“可千厂复制的标准细分品类”还是“单厂独有非标结构”，两者的报价策略绝不可混为一谈。","roles":["owner","exec"]},{"id":"cl-5","tier":"assumption_red","statement":"假设选定单一垂直品类（如不锈钢商用厨具或铝型材机架）后，第 2 家起几何与展开代码直接复用率可达 80% 以上、单厂 K 因子调校成本可控制在 ¥3,000 以内。","anchor_id":"ev-4","challenge":"不同工厂折弯机吨位、下模 V 槽宽度与包边焊缝习惯可能存在非标差异，须在前 3 家付费样板厂实切验证配置化抽象上限。","roles":["owner","exec"],"internal_only":true}],"objections":[{"id":"obj-1","severity":"critical","title":"「千厂千品」伪 SaaS 陷阱：用两万块标品买断价接了零复用的苦力定制外包","detail":"样本中鹅颈管（ZG35CrMo 高压铸钢件）与 316L 固定板（循环孔折弯钣金）几何代码 0% 可复用。若不锁死单一同质品类，每签一家都要重啃图纸重写布尔建模代码，团队会被售后改图活活拖死。","mitigation":"立项硬铁律：标品买断价（¥6,800–¥29,800）仅向全国同类厂 ≥1,000 家且结构 80% 同构的单一选定品类开放；其余非标厂一律走 ¥5,000–8,000 付费试切 + ¥3万–8万 FDE 项目制 + ¥2,000–5,000/族增购。","roles":["owner","exec"]},{"id":"obj-2","severity":"critical","title":"未校准车间实测折弯 K 因子或盗版 SolidWorks 依赖，导致切废板材赔付与法务爆雷","detail":"若图省事在后台挂未授权 SolidWorks 跑二次开发宏，面临厂商巨额维权审计；若不按客户本厂折弯刀模实测 K 因子就直接导出 DXF 切不锈钢厚板，孔位偏移几毫米即整批报废。","mitigation":"技术栈 100% 锁定 LGPL 开源内核（Python + build123d/CadQuery + OpenCASCADE 无头服务）；合同强制约定首件必须经本厂资深工艺师实切试折签字锁板后方可批量下料。","roles":["owner","exec"]},{"id":"obj-3","severity":"high","title":"纯卖“替画图员省钱”在中小五金厂极难成交且续费崩盘","detail":"2025–2026 激光加工内卷严重，老板宁可招廉价实习生顶着也不愿按月订纯绘图 SaaS；没有绑住销售抢单报价环节的工具 3 个月后极易被边缘化。","mitigation":"产品第一入口做成「销售手机微信 10 秒填长宽高 → 秒出 3D 旋转图 + 算料精准报价单 + 车间 DXF」，用“帮老板快报价抢单 + 首年买断制”彻底打穿付费心理防线。","roles":["owner","exec"]}],"slop_cut_words":3850,"slop_cut_notes":["已剔除泛制造业数字化转型套话，100% 保留源码 Base64 资产核验、柏楚 CypCut 车间链路、深莞绘图员真实薪资与竞品价格锚点。"]},"l3_evidence_index":[{"id":"ev-1","title":"鹅颈管与固定板 HTML Demo 源码逐行解剖真相","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_01.md","location":"L9–L36","excerpt":"源码里没有实时 CAD 内核，能下载的 4 份 STEP 文件全部是离线用 Open CASCADE 7.8 预先算好、再 Base64 写死在网页里的；拖动参数离开预设后，“导出 STEP”按钮会直接置灰，且页面已明确标注 工程示意 · 禁止直接投产。","note":"证实前端 3D 演示与生产级无头 CAD 动态建模之间存在 20 倍硬核工程鸿沟。","internal_only":true},{"id":"ev-2","title":"通用 AI 2D 转 3D 进机床的技术天花板与海外龙头转向","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_02.md","location":"L42–L53","excerpt":"一旦遇到真实制造业图纸（多视图/局部剖视、遮挡虚线、引线标错位、形位公差 GD&T），AI 极易产生深度幻觉或 B-Rep 拓扑失效……Paperless Parts 入门版约 $300/月，专业版 $750+/月；Werk24 API 按页收费 €1.25/页，全部转向 AI 读图核价。","note":"支撑坚决不做“通用任意 2D 图全自动转 3D 进机床”的产品红线。"},{"id":"ev-3","title":"柏楚 CypCut 激光吃展开 DXF 真相与深莞设计师薪资替代账","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_03.md","location":"L73–L102","excerpt":"车间激光切割机（国内 80% 以上用上海柏楚 CypCut 生态）根本不吃 STEP 文件，它吃的是经过精确折弯扣除展开后的 2D DXF！初级绘图员 ¥5,000–¥7,000/月可替代 70%–90%；4 人绘图厂一年真实省下 2–3 人、约 ¥20 万–¥30 万人力成本，报价响应从 2 天压到 5 分钟。","note":"明确产品核心交付物与工厂老板真实 ROI 算账基准。"},{"id":"ev-4","title":"泛五金纯工具四大必死陷阱与市场价格锚点对标","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_04.md","location":"L106–L142","excerpt":"淘宝上的 C# 外挂已经卖到 ¥10–¥200 永久买断；DriveWorks Solo 约 $3,600–$4,500，Pro 起步 $10,000+。鹅颈管和固定板几何代码 0% 可以复用……老板唯一愿意掏几万块买单的只有：帮销售更快抢单/自动报价，以及解决拆单出错切废昂贵板材。","note":"解释为何纯 SaaS 通用订阅必死，必须切入报价+拆单买断模式。"},{"id":"ev-5","title":"路径 A 垂直品类买断定价与路径 B 开源内核 FDE 收费模型","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_05.md","location":"L146–L175","excerpt":"路径 A：底层用 Python + build123d / CadQuery + OpenCASCADE (LGPL)，基础标品买断 ¥12,800–¥29,800（或年费 ¥6,800/年 + 实施调教费 ¥5,000）。路径 B：先收诊断/打样费（¥5,000–¥8,000）跑通 2 个核心件车间实切试折验收，再签 FDE 正式落地单 ¥30,000–¥80,000，新增零件族按 ¥2,000–¥5,000/族增购。","note":"沙盘全部定价区间、LGPL 零授权成本与 Stage-Gate 止损钩子的一手依据。"},{"id":"ev-6","title":"立项前甄别真假商机的 5 个灵魂核实问题","file":"corpus/05_sheetmetal_parametric_cad/evidence_ref_06.md","location":"L180–L195","excerpt":"1. 客户订单里“固定款改尺寸”到底占几成？（超过 60% 才是真刚需） 2. 车间开机吃 STEP 还是 2D 展开 DXF？ 3. 后端用 CadQuery/build123d 还是挂 SolidWorks？ 4. 客户最痛省绘图员还是报价快？ 5. 全国同类工厂是否有几千家？","note":"支撑待拍板清单第一条的售前排雷执行标准。"}]}},{"archetype":"tradeoff_decision","label":"6 · 权衡赛马","cn_name":"多路径/多架构动态权重比选赛马","ir":{"schema_version":"1.6","meta":{"title":"亚马逊中东站智能客服技术架构选型与 FDE 商业化决策简报","subtitle":"Amazon.ae/.sa 3D 打印机售后 × 四大架构动态权重赛马 × 三抽屉零串型与三段式试点报价｜52,535 字源稿 v1.4 压缩版","kind":"decision","archetype":"tradeoff_decision","schema_hook":"就像给跨国急诊室配熟背机型手册的副手：先查清病历拟双语处方，医生签字才发药。","source_words":52535,"generated_at":"2026-12-31","roles":[{"id":"fde_lead","label":"FDE 架构与商业操盘视角","focus":"规避恒洁重度驻场与 RPA/按条计价巨坑，用三抽屉策略 Skill + 代码硬闸门吃下 ¥3,000 诊断与 ¥15,000 试点高毛利闭环"},{"id":"seller_ops","label":"卖家老板与客服主管视角","focus":"守住账号 0 封店红线与 24h SLA，杜绝 3D 打印机跨代串型号误退，让 15+ 客服浏览器零安装高效审稿"}],"source_files":["corpus/06_ecommerce_ai_support/source_doc_01.md","corpus/06_ecommerce_ai_support/source_doc_02.md","corpus/06_ecommerce_ai_support/source_doc_03.md","corpus/06_ecommerce_ai_support/source_doc_04.md","corpus/06_ecommerce_ai_support/source_doc_05.md","corpus/06_ecommerce_ai_support/source_doc_06.md"]},"glossary":[{"term":"SP-API","aliases":["Messaging API","Messaging Automations API"],"plain_explain":"亚马逊官方卖家伙伴接口：Messaging API 仅能按订单主动发少数规定模板，完全没有读取买家入站来信收件箱的接口。","why_it_matters":"直接证伪了“纯靠官方 API 自研收件箱”的幻想，入站消息必须走亚马逊官方匿名邮件中继或现成 ERP 工具。"},{"term":"邮件中继","aliases":["匿名邮件中继","amazonses"],"plain_explain":"亚马逊把买家站内信通过 @marketplace.amazon.com 匿名别名转发至卖家授权客服邮箱，原链回信自动同步回后台。","why_it_matters":"Demo 第 1 页已实测跑通 Amazon.ae 真实买家来信，完整带出订单号、ASIN、品名与买家正文。"},{"term":"24h SLA","aliases":["A-to-z","ODR"],"plain_explain":"亚马逊强制要求含周末节假日在内 24 小时实质回复买家（自动应答“已收到”不计入），超 48 小时买家可发起 A-to-z 索赔拉高订单缺陷率 ODR。","why_it_matters":"AI 客服的核心价值不是无人秒回，而是缩短人工查资料拟稿耗时并配合 12h/18h/22h 三级倒计时防漏单。"},{"term":"SMA","aliases":["Seller Messaging Assistant","CSBA"],"plain_explain":"亚马逊后台免费的原生自动应答助手（买家点联系卖家时按 ASIN 先弹常见问答）；CSBA 则是官方自发货代管客服。","why_it_matters":"第 0 步应先免费配好 SMA 拦掉固定问答，剩余 ≥300–1,600 会话/月的高客单复杂售后才是 FDE 真正该切的价值区。"},{"term":"三抽屉知识库","aliases":["策略Skill","三抽屉"],"plain_explain":"60% 机型参数走 JSON 按 ASIN 精确查表、30% 售后流程走 Markdown 策略 Skill 整篇注入、仅 10% 厚维修手册走按型号硬过滤的轻量检索。","why_it_matters":"彻底根治纯向量 RAG 把 CFS 与 CFS 2 两代 3D 打印机配件参数张冠李戴的致命幻觉，同时吃满前缀缓存降本提速。"},{"term":"代码合规闸门","aliases":["硬合规闸门","L3永远人工"],"plain_explain":"发信前由确定性正则与独立校验模型硬拦截站外链接、联系方式、Emoji、索评改评词与无授权退款承诺；涉退款/冒烟触电/差评一律 L3 推飞书转主管。","why_it_matters":"亚马逊对站内信内容违规零容忍（重则禁言封店），绝不能把店铺生死押在 Prompt 软约束上。"},{"term":"DPP","aliases":["数据保护政策","渗透测试"],"plain_explain":"亚马逊 SP-API 数据保护政策：要求买家 PII 最长留存不超过 30 天、全程加密，且第三方多租户服务商须承受高昂的年度渗透测试合规重担。","why_it_matters":"决定对外商业化绝不做大而全多租户 SaaS，而走「单客户 Docker 私有化轻量工作台 + 品类策略 Skill 包」，入模前本地脱敏。"},{"term":"FastGPT","aliases":["Eureka工作台"],"plain_explain":"国内开源团队 Labring 开发的 RAG 与可视化工作流平台（与 OpenAI 无血缘关系）；业务合作方已用 Codex + FastGPT 跑通本机 18765 端口Eureka演示台。","why_it_matters":"做 0→1 演示极快，但生产环境应将其降级为长说明书外挂检索器，主回复大脑改由代码精确查表 + 策略 Skill 接管，且严禁用单机 Codex 账号跑生产并发。"}],"l0_pulse":{"verdict":"拍板「授权邮件中继+只读查单+三抽屉Skill+代码硬闸门+人工审核」架构，走¥3千诊断+¥1.5万试点。","delta":"SP-API无收信接口且Amazon.ae邮件中继带全正文已实测跑通；禁碰RPA抓屏与全自动直发，用精确查表消灭3D打印机跨代串型号。","actions":[{"id":"acs-act-1","text":"收到老板反馈后先开 45 分钟业务复盘并签 2 天诊断包（¥3,000 可抵试点）：拉近 30 天脱敏会话量基线、老板最不满的 3 条案例与只读订单接口权限。","urgency":"high","roles":["fde_lead","seller_ops"]},{"id":"acs-act-2","text":"用 2 周补齐 Eureka Demo 上线 5 大缺口：切通真实 HTML 邮件解析与回执过滤、接只读订单状态、建三抽屉知识库、加中文回译与代码硬拦截、上 2C4G Docker 多人防撞车锁。","urgency":"high","roles":["fde_lead","seller_ops"]},{"id":"acs-act-3","text":"锁死三段式商业与风控铁律：3 周试点 ¥15,000（1 站 1 店 ≤5 款 SKU，全程人工审核不自动直发）+ 运维 ¥2,500/月封顶（月更 ≤10 条，客户直付 ¥300–1,000 API 费）。","urgency":"medium","roles":["fde_lead"]}],"role_verdicts":{"fde_lead":{"verdict":"拒做重型多租户SaaS与按UV计价！主推「单店私有化轻工作台+3D打印策略Skill+代码闸门」收项目费+封顶运维。","delta":"复盘恒洁卫浴关停教训：Token每会话仅¥0.07–0.8根本不决定盈亏，真正亏钱元凶是RPA维护、按条拼低价与无上限驻场改话术。","focus_tip":"拖动帕累托滑块验证：只要账号安全与参数准确权重占主导，轻集成+策略Skill方案稳居第一，全面碾压纯向量RAG与RPA。"},"seller_ops":{"verdict":"不开全自动秒回、不交主账号密码！用官方授权邮箱+AI拟阿/英双语草稿附中文回译，人工10秒核验发送最稳。","delta":"自动回复“已收到”不计入亚马逊24h有效响应，发错外链或串型号反而封店赔钱；先配免费SMA，复杂售后用三抽屉精准止损。","focus_tip":"重点查看思维导图第二切面「Demo 距生产上线 5 大缺口」与 3 周试点四大硬验收指标（覆盖率≥80%、实质改写≤20%）。"}}},"primary_canvas":{"pareto_arena":{"title":"亚马逊站内信智能客服 · 四大技术与交付架构动态权重帕累托赛马台","description":"严格对齐 6 份调研与 Demo 诊断实证：围绕 Amazon.ae/.sa 高客单 3D 打印机售后场景，拉动左侧 4 项核心权重滑块实时测算架构稳健度与反超临界条件。","criteria":[{"id":"acct_safe","label":"账号零封号与数据合规度","default_weight":9,"desc":"严守亚马逊 AUP/DPP 与站内信内容红线，不抓屏、不越权承诺退款、不出境泄露买家 PII"},{"id":"param_acc","label":"多代机型参数零幻觉准确度","default_weight":8,"desc":"同款不同代（如 CFS vs CFS 2 线盘尺寸）精确匹配不串台，且实时感知签收与 FBA 履约状态"},{"id":"ship_speed","label":"轻量化上线速度与低运维负担","default_weight":6,"desc":"2–3 周快速上线支撑 15+ 客服浏览器协作，飞书表格改知识免工程师驻场"},{"id":"fde_margin","label":"客户 ROI 与 FDE 商业毛利健康度","default_weight":5,"desc":"避开 ¥8–12 万重研发与第三方年度渗透测试重税，在 300–2,000 会话/月区间双方算得过账"}],"options":[{"id":"opt-relay-skill","name":"方案 A · 授权邮件中继 + 只读查单 + 三抽屉策略 Skill + 代码硬闸门 + 人工审发（榜首推荐）","tagline":"复用邮件中继/现成工单 + 60% JSON 按 ASIN 精确查表 + 30% Markdown 售后决策树 + 正则硬拦截 + 2C4G Docker 共享工作台。","scores":{"acct_safe":9.6,"param_acc":9.4,"ship_speed":8.6,"fde_margin":8.8},"pros":"100% 合规零封店风险、ASIN 硬匹配零串型号、双语草稿附中文回译、2–3 周 ¥1.5 万轻试点即可跑通 15+ 客服并发","cons":"保留人工最终点击发送（非 0 人力无人值守），上线前须逐店实测邮件中继 HTML 解析与回执过滤","anchor_id":"ACS-E3"},{"id":"opt-erp-native","name":"方案 B · 亚马逊原生 SMA + 现成 ERP 客服模块（领星 Shulex / eDesk 仅做轻配置）","tagline":"不写自定义策略大脑，直接使用后台免费 SMA 自动应答叠加领星/Nextop/eDesk 自带通用 AI 拟稿。","scores":{"acct_safe":8.5,"param_acc":5.2,"ship_speed":9.2,"fde_margin":6.4},"pros":"月会话 <300 时最具性价比，开箱即用无需额外部署容器","cons":"难以处理 3D 打印机跨代配件兼容与二次退货受阻多轮追问；领星自动开关作用于全企业店铺易误触，eDesk 席位+API 高达 $414/月","anchor_id":"ACS-E2"},{"id":"opt-heavy-rag","name":"方案 C · 重型自研多租户收件箱 + 纯向量库切片 RAG 直连大脑（FastGPT 全托管回复）","tagline":"从零自研多卖家 SaaS 收件箱，把全部 PDF 说明书塞进向量库切片检索并由工作流直接拍板生成话术。","scores":{"acct_safe":6.2,"param_acc":5.4,"ship_speed":3.5,"fde_margin":3.8},"pros":"多租户形态表面看起来像标准化 SaaS 产品","cons":"研发需 6–10 周烧 ¥8–12 万且对外服务须过 SP-API DPP 年度渗透测试；纯向量切片会把售后条件逻辑打碎并导致相似机型参数串台","anchor_id":"ACS-E4"},{"id":"opt-rpa-auto","name":"方案 D · 紫鸟/浏览器 RPA 抓屏模拟登录 + AI 全自动秒回直发（恒洁式高危禁区）","tagline":"用桌面 RPA 机器人轮询抓取 Seller Central 网页并跳过人工审核直接由 Prompt 驱动秒回买家。","scores":{"acct_safe":1.0,"param_acc":3.8,"ship_speed":3.0,"fde_margin":1.6},"pros":"表面迎合“完全不用人工点发送”的幻想","cons":"直接违反亚马逊 AUP 自动代理条款触发验证码与关联封店；一旦 Prompt 漏拦外链/索评或乱答应退款即酿成重大经营事故","anchor_id":"ACS-E1"}]}},"mindmap":{"title":"亚马逊智能客服技术架构与商业防线 · 4-组块多维思维导图","lenses":[{"id":"arch_loop","label":"按三抽屉大脑与六步闭环解构","focus":"看清一封中东站买家来信如何零幻觉、零违规变成高质量双语回复","root":{"id":"acs-r1","label":"亚马逊 Buy Message 轻集成生产架构","children":[{"id":"acs-b1","label":"官方合规收发通道","scent":"Amazon.ae已通","weight_pct":92,"tier":"firsthand_green","polarity":"+","detail":"绕开 SP-API 无收信接口限制，严禁触碰浏览器 RPA。","children":[{"id":"acs-b1-1","label":"前置免费 SMA 拦固定问答 + CSBA/FBA 平台分流","scent":"先扣免费量","tier":"external_amber","polarity":"+","anchor_id":"ACS-E1"},{"id":"acs-b1-2","label":"授权邮件中继收发（Demo 实测带齐订单号/ASIN/正文）","scent":"P01实证","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E3"},{"id":"acs-b1-3","label":"只读 ERP / SP-API Orders 补全签收与 FBA 履约状态","scent":"禁模型猜状态","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E4"}]},{"id":"acs-b2","label":"三抽屉防串型知识库","scent":"60/30/10配比","weight_pct":95,"tier":"firsthand_green","polarity":"+","detail":"精确查表管参数、策略 Skill 管决策树、轻量检索仅兜底厚手册。","children":[{"id":"acs-b2-1","label":"抽屉1（60%）：JSON/表格按 ASIN 硬匹配，CFS/CFS2 零串台","scent":"100%不串型","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E3"},{"id":"acs-b2-2","label":"抽屉2（30%）：6 大售后场景 Markdown Skill 命中缓存","scent":"逻辑不切碎","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E3"},{"id":"acs-b2-3","label":"抽屉3（10%）：厚维修手册按型号过滤检索 + 飞书表同步 Git","scent":"免驻场改词","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E3"}]},{"id":"acs-b3","label":"三级风控与代码硬闸门","scent":"0违规封店","weight_pct":96,"tier":"external_amber","polarity":"+","detail":"确定性代码拦违规词，高危诉求 1 小时内飞书卡片转主管。","children":[{"id":"acs-b3-1","label":"正则+独立复核硬拦外链/电话/Emoji/索评/无据退款承诺","scent":"确定性拦截","tier":"external_amber","polarity":"+","anchor_id":"ACS-E1"},{"id":"acs-b3-2","label":"L3 退款/冒烟触电/差评/二次受阻永转主管 + L2 附中文回译","scent":"10秒速审","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E4"}]},{"id":"acs-b4","label":"2C4G 私有化并发底座","scent":"支撑15+客服","weight_pct":84,"tier":"firsthand_green","polarity":"+","detail":"单台轻量主机 Docker 一键拉起，严禁用个人 Codex 账号跑生产。","children":[{"id":"acs-b4-1","label":"Docker Compose 共享会话防撞车锁 + 12h/18h/22h SLA 告警","scent":"浏览器零安装","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E3"},{"id":"acs-b4-2","label":"接商用 API 分层调用：3,000 会话/月 Token 费仅 ¥200–800","scent":"¥0.07–0.8/单","tier":"external_amber","polarity":"+","anchor_id":"ACS-E5"}]}]}},{"id":"pitfalls_pricing","label":"按 Demo 五大缺口与商业止损线解构","focus":"拆解从本机演示走向生产交付的必补工程缺口与恒洁反面教材","root":{"id":"acs-r2","label":"生产上线排雷与 FDE 商业护城河","children":[{"id":"acs-p1","label":"Eureka Demo 五大上线缺口","scent":"2周补齐","weight_pct":90,"tier":"firsthand_green","polarity":"-","detail":"当前 127.0.0.1 演示版已通链路，但直接上生产会撞单与空承诺。","children":[{"id":"acs-p1-1","label":"缺真实 HTML 表格邮件解析 & 平台发信回执自动过滤","scent":"防死循环","tier":"firsthand_green","polarity":"-","anchor_id":"ACS-E3"},{"id":"acs-p1-2","label":"缺实时订单签收状态 + 草稿写转人工却未联动飞书工单","scent":"防空头支票","tier":"firsthand_green","polarity":"-","anchor_id":"ACS-E3"},{"id":"acs-p1-3","label":"单机无多客服会话锁与 Seller Central 后台已回对账","scent":"防重复回信","tier":"firsthand_green","polarity":"-","anchor_id":"ACS-E4"}]},{"id":"acs-p2","label":"恒洁卫浴关停三大血泪教训","scent":"严禁重演","weight_pct":94,"tier":"firsthand_green","polarity":"-","detail":"亏损根源从来不是大模型 Token，而是接入形态与计价模式错误。","children":[{"id":"acs-p2-1","label":"禁桌面 RPA 外挂、禁按 UV/条数与通用工具拼地板价","scent":"收项目+封顶费","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E5"},{"id":"acs-p2-2","label":"合同锁定客户方知识维护责任人，运维月更 ≤10 条封顶","scent":"拒驻场代班","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E6"}]},{"id":"acs-p3","label":"会话量 ROI 分水岭与报价锚点","scent":"≥284/1600单","weight_pct":86,"tier":"external_amber","polarity":"⚡","detail":"先算清扣除平台代管后的真实人工会话量，不硬推无效定制。","children":[{"id":"acs-p3-1","label":"<300单/月仅配原生；300–2,000单或高客单防误退主推¥1.5万试点","scent":"免¥600/月误退即平","tier":"external_amber","polarity":"+","anchor_id":"ACS-E5"},{"id":"acs-p3-2","label":"3周试点硬验收：草拟≥80% · 实质改写≤20% · 高危0漏转","scent":"≥30单真实样本","tier":"firsthand_green","polarity":"+","anchor_id":"ACS-E6"}]}]}}]},"director_walkthrough":{"title":"亚马逊智能客服架构与报价拍板 · 4 幕分屏聚光灯汇报","presenter_name":"AI 落地总架构师","presenter_role":"联合跨境合规与商业风控官同台审校","beats":[{"id":"acs-bt1","order":1,"beat_type":"hook","label":"通道真相与定调","slide_headline":"SP-API无收信接口，Amazon.ae邮件中继带全正文已跑通","focal_kpi":"0 封号红线","focal_caption":"授权邮件中继 + AI只写双语草稿 + 人工核验发送","executive_note":"先破除两个技术迷思：亚马逊官方 SP-API 根本读不到买家来信，但中东站邮件中继已实测完整带出订单号、ASIN 与正文；而且自动回复不算有效 SLA，AI 拟稿配人工点发送才是零封号最优解。","target_view":"l0","spotlight_target":"#l0-verdict-box","turn_ids":["acs-t1","acs-t2"],"anchor_id":"ACS-E1"},{"id":"acs-bt2","order":2,"beat_type":"board","label":"四架构权重赛马","slide_headline":"三抽屉Skill+代码闸门完胜纯向量RAG与浏览器RPA","focal_kpi":"60/30/10 查表","focal_caption":"ASIN 精确查表杜绝 3D 打印机跨代配件张冠李戴","executive_note":"看右屏四方案赛马：RPA 抓屏有封店死穴；纯向量 RAG 会把两代 3D 打印机线盘参数搞混并带来 8–12 万重研发。60% JSON 查表加 30% 策略 Skill 既 100% 不串型号，又能在 3 周内轻装上线。","target_view":"canvas","spotlight_target":"#pareto-arena-card","turn_ids":["acs-t3","acs-t4","acs-t5"],"anchor_id":"ACS-E3"},{"id":"acs-bt3","order":3,"beat_type":"risk","label":"补齐Demo五大缺口","slide_headline":"补齐只读订单与硬合规拦截，吸取恒洁教训拒按条计价","focal_kpi":"¥0.07–0.8/单","focal_caption":"Token 成本极低 · 真正防亏损靠封顶运维与防空头支票","executive_note":"业务合作方的本地 Demo 起步很棒，但上生产前必须补齐真实 HTML 解析、只读订单状态、转人工飞书告警、代码硬拦外链索评词和 Docker 多人防撞车锁；商务上严禁按条数计价，锁死封顶运维。","target_view":"l2","spotlight_target":"#view-l2","turn_ids":["acs-t6","acs-t7","acs-t8"],"anchor_id":"ACS-E5"},{"id":"acs-bt4","order":4,"beat_type":"decision","label":"三周试点报价拍板","slide_headline":"先签3千诊断核清会话基线，再推1.5万三周闭环试点","focal_kpi":"¥15,000 试点","focal_caption":"覆盖率 ≥80% · 实质改写 ≤20% · 高危来信 100% 转主管","executive_note":"等老板反馈后第一步先约 45 分钟复盘并走 3 千元 2 天诊断（可抵试点款）：若扣除 FBA 后月会话不足 300 就只做轻配置；300 单以上或高客单防误退直接进 1.5 万三周试点，按硬指标交卷。","target_view":"l0","spotlight_target":"#l0-actions-card","turn_ids":["acs-t9","acs-t10"],"anchor_id":"ACS-E6"}]},"l2_critic_and_claims":{"objections":[{"id":"acs-obj-1","title":"Demo 缺乏真实订单履约状态与飞书升级联动，直接上线会开出“空头支票”或答错开票/退货资格","severity":"critical","detail":"真实买家只问“能否开 VAT 发票”或“为什么退不了”，不会自报是否已签收、是否 FBA；且当前 Eureka Demo 草稿写了“已标记人工跟进”却未自动触发任何待办卡片，极易超 24h/48h 酿成 A-to-z 索赔。","mitigation":"强制接入只读 ERP 或自授权 SP-API Orders 补全履约与签收状态（未知项严禁模型瞎猜）；凡命中 L3 风险或承诺人工跟进，代码自动向飞书/企微群推卡片 @主管并启动 12h/18h/22h 倒计时。","roles":["fde_lead","seller_ops"]},{"id":"acs-obj-2","title":"纯靠 Prompt 软约束防不住站内信禁令，且单机 Codex 账号或本机 127.0.0.1 无法合法支撑 15+ 客服并发","severity":"critical","detail":"亚马逊站内信一旦混入外链、邮箱电话、Emoji、诱导好评或无授权退款承诺即面临限制消息权限乃至封店；同时多个客服用本机草稿会互相撞车重复发信，用个人 Codex 账号跑生产更存在封号断供风险。","mitigation":"上线确定性正则 + 独立校验模型双层代码硬合规闸门，全程关闭自动外发；生产统一部署至 1 台 2C4G 云主机 Docker Compose 共享会话锁，改接商用大模型 API（3,000 封/月仅 ¥200–800）。","roles":["fde_lead","seller_ops"]},{"id":"acs-obj-3","title":"扣除 FBA 与免费 SMA 后若月人工会话过低会导致客户 ROI 倒挂，且无边界改话术会重蹈恒洁亏损覆辙","severity":"high","detail":"FBA 配送退货多由亚马逊官方客服代管；情景测算表明月人工会话 <300 时买重服务很难一年回本。此外若未限定 SKU 数与每月知识更新条数，极易陷入无休止驻场改策略的泥潭。","mitigation":"前置 ¥3,000（2 人日）诊断包先扣减免费 SMA 量并量化高客单 3D 打印机防误退收益；合同锁死 1 站 1 店 ≤5 款商品、客户指定知识负责人、转正运维 ¥2,500/月封顶（月抽检 ≤20 条、更新 ≤10 条，不含代班）。","roles":["fde_lead"]}],"slop_cut_words":41800,"slop_cut_notes":["合并三份前期重叠的 Buyer-Message 调研长文，剔除重复 API 端点罗列，浓缩为 5 条生死技术判断与三级自动化边界（约 18,400 字）","折叠十余家国内外 ERP/工单厂商冗长功能清单，提炼为四大技术交付架构帕累托赛马矩阵与会话量 ROI 临界表（约 14,600 字）","将 7 页 Demo 截图逐页流水账与架构答疑合并为生产上线 5 大必补工程缺口与三抽屉知识库规范（约 8,800 字）"],"claims":[{"id":"acs-c1","tier":"external_amber","statement":"亚马逊 SP-API Messaging API v1 与 2026-10 发布的 Messaging Automations API 均无读取买家入站来信接口；平台要求含周末 24 小时内实质回复（自动应答不计入），超 48 小时可触发 A-to-z 索赔；严禁 RPA 抓屏及站内信发外链、联系方式、Emoji 与索评。","anchor_id":"ACS-E1","challenge":"各站点 SMA 原生自动应答的开通细则与阿语展示效果仍须在诊断期逐店实测。","roles":["fde_lead","seller_ops"]},{"id":"acs-c2","tier":"external_amber","statement":"主流现成工具定价：亚马逊原生 SMA 免费（CSBA ≤3% 联系率免费）；Nextop 沙特站约 SAR 169/月起；ChannelReply $39–$199/月；eDesk 单席含拟稿+翻译约 $115/月、加 API 至少 $414/月；领星自动开关作用于企业全部店铺。","anchor_id":"ACS-E2","challenge":"厂商原币公开价仅供参考，若复用客户现成领星/ERP 须在诊断期现场核验单店手动草稿隔离能力。","roles":["fde_lead","seller_ops"]},{"id":"acs-c3","tier":"firsthand_green","statement":"业务合作方 Eureka Demo P01 已实测证实 Amazon.ae 真实买家来信（1.75mm PLA 耗材开票咨询）经邮件中继完整包含订单编号、ASIN、品名与买家正文，且发信回执链路跑通；但距生产上线仍差 HTML 解析与回执过滤、只读订单状态、工单告警联动、代码硬闸门、多人防撞车锁 5 项缺口。","anchor_id":"ACS-E3","challenge":"须防收件箱中的“您发送至买家的电子邮件”回执与退信触发自动解析死循环。","roles":["fde_lead","seller_ops"]},{"id":"acs-c4","tier":"firsthand_green","statement":"三抽屉知识库按「60% JSON 参数按 ASIN 精确匹配 + 30% Markdown 策略 Skill 整篇加载 + 10% 厚维修手册按型号过滤检索」分工，可避免纯向量 RAG 将 Creality CFS 与 CFS 2 两代相反线盘尺寸兼容结论串台；且 15 客服并发仅 ~0.08 次/秒，命中缓存比 RAG 更快更省。","anchor_id":"ACS-E4","challenge":"对外复制给多家卖家时切忌做成多租户收件箱 SaaS，以规避 SP-API DPP 年度第三方渗透测试高昂合规成本。","roles":["fde_lead"]},{"id":"acs-c5","tier":"external_amber","statement":"每会话 2 次拟稿+复核的模型 Token 成本在经济档仅约 ¥0.07、旗舰档约 ¥0.8（3,000 会话/月分层调用仅几百元），对比人工每会话 ¥6 节省 ¥3–4；情景测算显示成品工具一年回本门槛约 284 会话/月，定制相对成品约 1,600 会话/月（或高客单每月少亏 ¥600 误退即打平）。","anchor_id":"ACS-E5","challenge":"上述 ROI 基于每会话 6 分钟、时薪 ¥60 情景假设，尚未拿到业务合作方店铺近 30 天真实人工会话量与误退损失账单。","roles":["fde_lead","seller_ops"]},{"id":"acs-c6","tier":"assumption_red","statement":"具体目标站点（阿联酋/沙特等）、店铺数量、月人工独立会话数及是“自家店铺自用”还是“对外售卖复制”均待老板审阅 7 页 Demo PDF 后正式反馈确认；试点建议报价为诊断 ¥3,000（可抵扣）+ 3 周试点 ¥15,000 + 可选运维 ¥2,500/月。","anchor_id":"ACS-E6","challenge":"若真实常规会话样本在试点第 2–3 周不足 30 个，验收指标（草拟覆盖率 ≥80%、实质改写率 ≤20%、首响缩短 ≥30%）须诚实标注待补测。","roles":["fde_lead","seller_ops"]}]},"l3_evidence_index":[{"id":"ACS-E1","title":"SP-API 入站读取限制、24h SLA 与站内信合规红线矩阵","file":"corpus/06_ecommerce_ai_support/evidence_ref_01.md","location":"第 0 节 & 第 1.1–1.4 节 L11–L70","excerpt":"SP-API 读不到买家来信。Messaging API 只能按订单发送几类规定消息……消息流只能走亚马逊匿名邮件中继或已接好中继的现成工具。所有买家消息在 24 小时内实质回复（含周末），自动回复不计入；超过 48 小时未回买家可发起 A-to-z 索赔。RPA/抓屏/模拟登录 Seller Central 违反服务商协议，不做。L3 退款、补寄、赔付、安全事故、差评或 A-to-z 永远人工。","note":"确立技术接入通道边界与三级人工审核铁律。"},{"id":"ACS-E2","title":"主流现成客服工具原币定价与自研 vs 轻集成投入对比","file":"corpus/06_ecommerce_ai_support/evidence_ref_02.md","location":"第 2.1–2.2 节 L74–L104","excerpt":"亚马逊原生 SMA 免费；领星 ERP + Shulex 自动开关作用于企业全部店铺，邮件约 20 分钟同步一次；Nextop 沙特站约 SAR 169/月起；ChannelReply $39–$199/月；eDesk 单席加拟稿加翻译约 $115/月，再加 API 至少 $414/月。自研上线需 6–10 周、投入约 ¥8–12 万且对外服务须做 SP-API 资质与 DPP 年度第三方渗透测试；轻集成仅需 2–3 周、¥1.5 万试点。","note":"帕累托竞技场方案 B 与方案 C 成本周期评分依据。"},{"id":"ACS-E3","title":"Eureka 7 页 Demo 实测利好、5 大生产缺口与三抽屉私有化蓝图","file":"corpus/06_ecommerce_ai_support/evidence_ref_03.md","location":"第二章 & 第三章 L18–L50","excerpt":"Demo 第 1 页展示了 Amazon.ae 真实买家来信（3D 打印耗材，开票咨询），邮件中完整包含订单编号、ASIN、商品名称及买家正文……距真实生产上线的 5 个核心缺口：1. 真实 HTML 解析与系统回执过滤未切通；2. 缺真实订单实时状态；3. 空头支票隐患；4. 缺中文回译与代码层硬拦截；5. 单机 127.0.0.1 无法多人协作。三抽屉：60% 精确参数 JSON 按 ASIN 匹配、30% 策略 Skill、10% 维修手册；1 台 2 核 4G 云主机 Docker Compose 部署，严禁用单机 Codex 账号驱动生产。","note":"一手工程诊断结论与三抽屉私有化部署核心依据。"},{"id":"ACS-E4","title":"RAG vs 策略 Skill 防幻觉本质对比、六步工程要点与 CFS/CFS2 盲测题","file":"corpus/06_ecommerce_ai_support/evidence_ref_04.md","location":"第二章 Q1–Q4 L24–L50 & 调研报告 3.2–3.4 节","excerpt":"15 个客服 × 20 封/小时 = 300 封/小时（仅约 0.08 次/秒），Skill + 精确查表省去向量化、检索、重排且命中 Prompt Caching。纯向量 RAG 在高客单硬件售后中易出现跨型号串台与条件逻辑被切片打碎（例如直径 200mm、厚 45mm 线盘在 Creality CFS 与 CFS 2 两代配件答案完全相反）；数据过期或未知时不让模型补状态；发送前重读会话防撞车。","note":"证明三抽屉策略 Skill 在硬件技术售后中准确度显著优于纯向量 RAG。"},{"id":"ACS-E5","title":"Token 成本测算、恒洁卫浴关停复盘与月会话量 ROI 临界表","file":"corpus/06_ecommerce_ai_support/evidence_ref_05.md","location":"第 4.1–4.3 节 L156–L198","excerpt":"每会话模型费经济档 ≈ ¥0.07、旗舰档 ≈ ¥0.8（3,000 会话/月经济档 ≈ ¥200/月），对比人工 ¥6/会话省 ¥3–4，Token 不是决定盈亏的变量。恒洁卫浴亏损原因是 RPA 席位、按 UV 计价及每月重度驻场改促销策略。成品工具一年回本门槛约 284 会话/月，定制相对成品约 1,600 会话/月；高客单若每月多避免 ¥600 误退报废净损失一年即可打平。","note":"支撑商业计价防坑原则与诊断期 ROI 诚实退出机制。"},{"id":"ACS-E6","title":"三段式对外建议报价与 3 周试点四大硬验收目标","file":"corpus/06_ecommerce_ai_support/evidence_ref_06.md","location":"费用明细 & 双方验收目标 L12–L40（同步推进手册第四章）","excerpt":"诊断包 ¥3,000（2 人日，可抵试点款）；试点实施 ¥15,000 一次性（1 站点·1 店铺·最多 5 款商品·1 买家语言+中文回译）；第三方工具与模型 ¥300–1,000/月客户直付；转正后运维 ¥2,500/月可选（月复盘 1 次、抽检 ≤20 条、更新 ≤10 条，不含代班）。验收目标：自动草拟覆盖率 ≥80%、人工实质改写率 ≤20%、首次响应时长中位数缩短 ≥30%、差评或索赔来信 100% 在 1 小时内转交主管。","note":"客户版标准商业报价边界与可量化交付 DoD。"}]}},{"archetype":"progress_pulse","label":"7 · 进展脉冲","cn_name":"多项目阶段进展与异常差分汇报","ir":{"schema_version":"1.6","meta":{"title":"跨项目 CEO 早会异常差分看板 · 四大业务板块周度脉搏与红线批复","subtitle":"省物联 2.0 × 国潮桌宠舱 AI 潮玩 × 跨境美元微 SaaS × 区块链合规储备｜125,812 字四大主案一手事实 v1.5 统合版","kind":"decision","archetype":"progress_pulse","schema_hook":"就像早班机长看异常告警屏：绿灯巡航全静音，只亮三处航向跃迁与两道红线。","source_words":125812,"generated_at":"2026-12-31","roles":[{"id":"ceo","label":"创始人 / 早会 60 秒集中批复视角","focus":"静音略过 4 项已封板稳态绿灯，1 分钟内审阅本周 3 项实质性航向跃迁（Delta）并批复 2 道防垫资/防抢跑现金红线"},{"id":"cos","label":"幕僚长 / 跨项目资源调度视角","focus":"统筹 FDE 工程算力与 ≤10 万总风险敞口分配，监督各线严格按 Stage-Gate 验证尺推进，零越界偷跑"}],"source_files":["corpus/07_multi_project_portfolio/source_doc_01.md","corpus/07_multi_project_portfolio/source_doc_02.md","corpus/07_multi_project_portfolio/source_doc_03.md","corpus/07_multi_project_portfolio/source_doc_04.md","corpus/07_multi_project_portfolio/source_doc_05.md","corpus/07_multi_project_portfolio/source_doc_06.md","corpus/07_multi_project_portfolio/source_doc_07.md","corpus/07_multi_project_portfolio/source_doc_08.md"]},"glossary":[{"term":"异常差分管理","aliases":["Management by Exception","绿灯静音"],"plain_explain":"高管早会只消费「偏离预期的风险阻塞」与「改变赔率的关键跃迁（Delta）」，按计划稳态推进的绿灯项一律折叠静音。","why_it_matters":"将跨 4 个项目近 28 万字周报压缩为 60 秒批复动作，把创始人工作记忆 100% 留给生死闸门。"},{"term":"Stage-Gate现金锁仓","aliases":["分期止损闸门","零抢跑禁令"],"plain_explain":"所有新业务首阶段均锁死极小验证敞口（国潮桌宠 Gate 1 ≤¥1.2 万、跨境池 1 ≤¥8,000），未拿真数据/真回款前严禁解锁重资产池。","why_it_matters":"即便两条创新线同时试错失败，合计最大现金回撤亦严格封顶在 2 万元以内。"},{"term":"v3.0-Pro双步验收","aliases":["省物联v3.0-Pro"],"plain_explain":"省物联 2.0 主力纯软交付包（31 人天，单线报备底价 ¥7.8 万）：前 10 工作日先验高感知指挥舱，再验红区离线底座。","why_it_matters":"是当前四条线中唯一能最快带来确定性政企大额正向现金流的 B 端压舱石业务。"},{"term":"架构B2双厂解耦","aliases":["架构B2","深莞双厂拆单"],"plain_explain":"国潮桌宠舱定型的 1.28\" 真圆屏头核 + 85°C 超容底座（深圳厂 ¥97.5）与无源透传皮肤（东莞厂 ¥21.5）拆单制造方案。","why_it_matters":"砍掉 30%–45% 转包加价并备好 300 套硅胶复模退路，使硬件试错从高危赌博变为可控期权。"},{"term":"跨店履约黑名单","aliases":["路径2B微SaaS","防骗样插件"],"plain_explain":"跨境赛道 Arena 83 分夺冠方向：切 $49–$129/月 Shopify/TTS 达人寄样防白嫖与签收催稿，沉淀跨百店脱敏信用数据。","why_it_matters":"既吃 Shopify 前 $100 万 0% 抽成红利，又防住海外技术店主用 Claude Code 自写脚本替代。"},{"term":"双红线物理隔离","aliases":["发币与L0双隔离"],"plain_explain":"区块链线严守银发〔2026〕42 号文境内零发币/零做市；省物联线严守联盟发起人文档一第 5.4 节 L0 国家秘密拒收与零海外 API。","why_it_matters":"两条刑事与保密高压线已前置封板，确保全盘创新绝不触碰底线系统性风险。"},{"term":"真钱验证尺","aliases":["Day 30三店付费","自然流求购尺"],"plain_explain":"严禁用免费点赞自嗨代替商业验证：跨境看 Day 30 是否收齐 ≥3 家海外店主美元付款；潮玩看 4 集零投流完播与求购私信。","why_it_matters":"用最冷酷的真金白银信号决定是加注还是无伤止损切换退路。"},{"term":"甲方直采H1","aliases":["零硬件过账"],"plain_explain":"省物联红区推理主机 H1（¥2.8–3.2 万）强制由甲方直接采购，我方不垫资、不过账硬件低毛利流水。","why_it_matters":"保护公司有限现金池不被 B 端硬件采购占压。"}],"l0_pulse":{"verdict":"四线一盘棋：省物联收预付赚现金压舱，潮玩与跨境微SaaS严守首关≤2万轻验尺，区块链红区封存。","delta":"本周完成省物联¥7.8万双步案、潮玩架构B2(¥121)与跨境83分防骗样插件三大收敛；拦截无预付进场与提前开模注册两处抢跑隐患。","actions":[{"id":"fp-act-1","text":"批复省物联 2.0 进场铁闸：单线报备 ¥7.8 万底价，未收齐 ≥50%–60% 现金预付款及未跑完 6 项核查前严禁驻场，H1 主机一律甲方直采。","urgency":"high","roles":["ceo","cos"]},{"id":"fp-act-2","text":"批复双创新线零重资产禁令：潮玩 Gate 1（≤¥1.2 万）仅放行 4 集短视频+5 厂零成本 RFQ+商标盲查；跨境池 1（≤¥8,000）未满 3 付费店禁注册海外公司。","urgency":"high","roles":["ceo","cos"]},{"id":"fp-act-3","text":"锁定 FDE 研发排期优先级：优先保障省物联预付到账后的 10 天指挥舱亮灯，并行复用既有达人搜寻器底座在 20 天内搭出防骗样 MVP。","urgency":"medium","roles":["cos"]}],"role_verdicts":{"ceo":{"verdict":"B端靠省物联¥7.8万纯软现金单造血；C端/出海双期权首月合计风险敞口锁死≤2万，不达真钱尺绝不追加一分重资产。","delta":"4项合规与内容底盘已稳态绿灯归档；今天早会只需在下方2张红色边界预警卡上拍板签字即可收工。","focus_tip":"顶部 4 项绿灯稳态已为您静音折叠，直接审阅主舞台 3 项周度 Delta 与 2 项红色防抢跑阻塞点。"},"cos":{"verdict":"算力按「现金压舱（省物联）> 美元复利（跨境2B）> 内容期权（潮玩Gate1）> 封存（区块链）」四级调度。","delta":"三大工程死角（飞书Meego席位死锁、潮玩1.54寸方屏与锂电上车、跨境铺货与纯UI插件被AI自建替代）本周已全部完成技术拆雷。","focus_tip":"点击「一键批示同意执行」后可直接导出 8 行微信早会决议发至各业务线主理人。"}}},"primary_canvas":{"delta_board":{"title":"四大业务板块周度异常差分看板（125,812 字核心主案实时收敛）","description":"严格遵循异常管理原则：无偏差绿灯项全部折叠入顶部静音舱，主舞台仅呈现改变商业赔率的 3 项实质跃迁与 2 道红线批示。","green_items":[{"label":"【区块链出海线】42 号文刑事红区物理隔离已封板","note":"境内团队 100% 剥离发币/ICO/做市/资金归集 5 条红线，仅保留纯境外主体 B2B RWA 技术服务合规预案作远期储备，本周零人力消耗。"},{"label":"【国潮桌宠舱】首发 4 神人物圣经 V2.0 与去迷信红线词库就绪","note":"确立纯国潮职场解压文创定位，禁绝算命/开光/保发财词条，AI 算力包统一命名「灵气值/元气语聊包」。"},{"label":"【省物联 2.0】称谓纪律与 L0 国家秘密拒收条款全员对齐","note":"定稿全文统一称「联盟发起人」、零虚职头衔，合同明确写入文档一第 5.4 节 L0 国家秘密拒收与零海外大模型 API。"},{"label":"【跨境知识库】0→1 四道墙与 $100 订单剥皮模型标准化入库","note":"海关清关/跨洋物流/外汇结汇/TRO 冻结四大认知脚手架与五大灰产劝退清单已完成团队对齐。"}],"deltas":[{"metric":"省物联 2.0 · 协同架构与报价模型定型","before":"Meego跨企死锁+单步重交付","after":"v3.0-Pro双步案(底价¥7.8万)","direction":"up","magnitude_pct":86,"impact":"拆穿 ¥80/人/月席位死锁，改用单租户脱敏网关+免装 H5；剥离 H1 主机由甲方直采，锁定 75%+ 纯软高毛利现金流。"},{"metric":"国潮桌宠舱 · 硬件堆叠纠偏与开模敞口砍半","before":"1.54\"方屏大头+四神模¥12万","after":"架构B2真圆屏+整机¥121","direction":"up","magnitude_pct":79,"impact":"下移 85°C 2S 超容至底座留足 4cc 音腔，深莞双厂拆单压住内胆 ¥97.5，并备妥 300 套 ≤¥8,000 硅胶复模免钢模退路。"},{"metric":"跨境出海 · 六路径 Arena 赛马收敛至唯一主刀","before":"6条路径发散(代发仅15分)","after":"2B防骗样微SaaS(83分夺冠)","direction":"up","magnitude_pct":83,"impact":"淘汰一件代发与国内 RMB 工具，切 $49–$129/月达人寄样防白嫖+跨店履约黑名单，吃 Shopify 前 $100 万 0% 抽成红利。"}],"blockers":[{"id":"fp-blk-1","title":"省物联 2.0 防“无预付提前驻场 / 垫买硬件 / 期权抵开发费”红线闸门","owner":"商务与交付总负责（架构与战略组）","severity":"critical","deviation":"政企联盟推进中极易面临“先派人免费搭环境买服务器演示、合同走完再补款或拿一期股权抵扣”的口头施压，一旦松口将锁死 31 人天与 3 万现金。","decision_needed":"创始人批示焊死：只对渠方单点报 ¥7.8 万底价；未收齐 ≥50%–60% 首笔现金且未闭环 6 项前置核查前严禁进场开发；H1 主机必须甲方直采。","anchor_id":"FP-E1"},{"id":"fp-blk-2","title":"潮玩与跨境双创新线防“未过真钱/自然流验证尺提前投重资产”抢跑禁令","owner":"增长与产品主理人（运营总监/内容总监/总架构师）","severity":"critical","deviation":"供应链与选品方案成型后，执行端易产生惯性冲动：在首批 4 集短视频自然流未达标前急付打样模具费，或在未收 3 家海外店真钱前先花 ¥1.2 万办美国公司。","decision_needed":"创始人批示双线锁仓：国潮桌宠 Gate 1 锁 ≤¥1.2 万（本周仅发零成本 RFQ 与商标盲查）；跨境池 1 锁 ≤¥8,000（Day 30 不满 3 家付费店立停切路径 1B）。","anchor_id":"FP-E3"}]}},"mindmap":{"title":"跨项目投资组合治理 · 双切面空间思维导图（点击展开 · Cowan ≤4 分支）","lenses":[{"id":"lens-capital","label":"按现金造血与风险敞口分配解构","focus":"看清 B 端现金牛如何护航两条 ≤1 万首关成本的高赔率增长期权","root":{"id":"mm-fp-r1","label":"四业务板块组合治理棋盘","children":[{"id":"fc-1","label":"现金压舱石：省物联2.0纯软交付(底价¥7.8万)","polarity":"+","scent":"首笔≥50%预付 · 零垫资","tier":"firsthand_green","weight_pct":90,"anchor_id":"FP-E1","children":[{"id":"fc-1-1","label":"31人天三层解耦双步验收，对外撑起¥14.8–16.8万总包锚点","polarity":"+","scent":"10工作日先亮灯指挥舱","tier":"firsthand_green","anchor_id":"FP-E1"},{"id":"fc-1-2","label":"甲方直采H1主机(¥2.8-3.2万)，二期向车联网/中医药复制","polarity":"+","scent":"纯软毛利75%+","tier":"firsthand_green","anchor_id":"FP-E1"}]},{"id":"fc-2","label":"美元复利主刀：跨境Shopify/TTS防骗样微SaaS(83分)","polarity":"+","scent":"池1锁≤¥8,000 · 85%毛利","tier":"firsthand_green","weight_pct":88,"anchor_id":"FP-E3","children":[{"id":"fc-2-1","label":"切$49-$129/月寄样防白嫖+跨店黑名单，吃百万美元0%抽成","polarity":"+","scent":"防Claude Code自建替代","tier":"external_amber","anchor_id":"FP-E3"},{"id":"fc-2-2","label":"Day 30不满3家真钱付费店立停，无伤切73分路径1B保84%本金","polarity":"+","scent":"未收钱禁办¥1.2万海外主体","tier":"firsthand_green","anchor_id":"FP-E3"}]},{"id":"fc-3","label":"爆款消费期权：国潮桌宠舱AI潮玩(Gate1锁≤¥1.2万)","polarity":"+","scent":"1K整机¥121 · 毛利67.2%","tier":"firsthand_green","weight_pct":82,"anchor_id":"FP-E2","children":[{"id":"fc-3-1","label":"先发4集零投流视频验完播与求购尺，本周仅发零成本5厂RFQ","polarity":"+","scent":"不达标绝不付打样开模费","tier":"firsthand_green","anchor_id":"FP-E2"},{"id":"fc-3-2","label":"架构B2车规85°C零锂电+深莞双厂拆单+300套硅胶复模退路","polarity":"+","scent":"总风险敞口锁死≤10万","tier":"firsthand_green","anchor_id":"FP-E2"}]},{"id":"fc-4","label":"合规封存储备：区块链数据出海B2B技术隔离案","polarity":"·","scent":"零人力占用 · 红线封板","tier":"firsthand_green","weight_pct":45,"anchor_id":"FP-E4","children":[{"id":"fc-4-1","label":"严守42号文境内禁碰发币/做市/归集，仅留纯境外合规框架备查","polarity":"+","scent":"刑事风险清零","tier":"firsthand_green","anchor_id":"FP-E4"}]}]}},{"id":"lens-guardrail","label":"按创始人红线闸门与防失控机制重构","focus":"任何一条业务线踩中即刻熔断的 4 道公司级安全护栏","root":{"id":"mm-fp-r2","label":"公司级四大熔断护栏","children":[{"id":"fg-1","label":"现金流护栏：B端禁无预付驻场，C端禁越关投重资产","polarity":"⚡","scent":"最大回撤硬封顶","tier":"assumption_red","weight_pct":95,"anchor_id":"FP-E1","children":[{"id":"fg-1-1","label":"省物联未见50%-60%首付款绝不进场、绝不代垫H1硬件款","polarity":"-","scent":"拒一期股权抵开发费","tier":"firsthand_green","anchor_id":"FP-E1"},{"id":"fg-1-2","label":"潮玩未过自然流尺不开模，跨境未见3店真钱不设海外主体","polarity":"-","scent":"首月双线试错上限≤2万","tier":"firsthand_green","anchor_id":"FP-E3"}]},{"id":"fg-2","label":"法律与保密护栏：刑事发币与L0国家秘密双物理熔断","polarity":"-","scent":"底线风险零容忍","tier":"firsthand_green","weight_pct":96,"anchor_id":"FP-E4","children":[{"id":"fg-2-1","label":"严守银发42号文与九部委通知，境内团队零触币零做市","polarity":"-","scent":"穿透式管辖红线","tier":"firsthand_green","anchor_id":"FP-E4"},{"id":"fg-2-2","label":"省物联严守文档一5.4节L0拒收与零海外API，潮玩前置AI登记","polarity":"+","scent":"全栈合规留痕","tier":"firsthand_green","anchor_id":"FP-E1"}]},{"id":"fg-3","label":"供应链与产品护栏：禁锂电上车与禁碰高法责HTS报关","polarity":"-","scent":"消灭无限连带赔偿","tier":"firsthand_green","weight_pct":85,"anchor_id":"FP-E2","children":[{"id":"fg-3-1","label":"潮玩锁死85°C 2S车规超容四重保护+14+成人电子摆件定位","polarity":"+","scent":"零起火与零童玩3C卡壳","tier":"firsthand_green","anchor_id":"FP-E2"},{"id":"fg-3-2","label":"跨境SaaS禁碰HTS海关编码自动申报与实物囤货代发","polarity":"-","scent":"避开CBP罚单与压货爆仓","tier":"external_amber","anchor_id":"FP-E3"}]},{"id":"fg-4","label":"商务与组织护栏：单点报价纪律与工程算力聚焦","polarity":"+","scent":"拒绝多线失焦","tier":"firsthand_green","weight_pct":80,"anchor_id":"FP-E1","children":[{"id":"fg-4-1","label":"省物联统一称「联盟发起人」零虚职，单线报备¥7.8万底价","polarity":"+","scent":"严防渠道串价","tier":"firsthand_green","anchor_id":"FP-E1"},{"id":"fg-4-2","label":"FDE研发同一窗口只攻坚1个核心交付面，杜绝四线平均撒胡椒面","polarity":"+","scent":"先保现金单再跑MVP","tier":"firsthand_green","anchor_id":"FP-E3"}]}]}}]},"l2_critic_and_claims":{"objections":[{"id":"fp-obj-1","title":"四线并行下的 FDE 核心研发注意力稀释与排期撞车风险","severity":"critical","detail":"团队核心工程与内容战力高度精干，若省物联 2.0 进场开发、跨境 Shopify 防骗样插件冷启与潮玩固件打样在同一周并发抢算力，极易导致 B 端现金单延期、C 端验证半途而废。","mitigation":"严格实行硬触发顺序排期：① 区块链线封存零排期；② 潮玩线当前仅走内容发布与零成本商务发单（总架构师仅在自然流或原型获批后介入 3 天）；③ 工程主力聚焦省物联预付到账后的 10 天指挥舱交付与复用既有达人搜寻底座搭跨境 MVP。","roles":["ceo","cos"],"anchor_id":"FP-E1"},{"id":"fp-obj-2","title":"执行惯性导致跳过首关真钱/自然流验证尺提前沉淀固定成本","severity":"critical","detail":"方案打磨越精细，团队越容易产生“肯定能成”的乐观错觉，从而在未收齐省物联首付款前先驻场，或在未收 3 家海外店主美元月费前先花 ¥1.2 万注册美国主体、未验短视频求购率前先付打样费。","mitigation":"把所有重资产支出设为财务物理锁：无渠方通道首笔 ≥50% 到账水单不派驻场；无首批 4 集自然流达标数据不批一分模具打样款；无 3 家种子店真实收款截图不解锁跨境池 2 公司注册费。","roles":["ceo","cos"],"anchor_id":"FP-E3"}],"slop_cut_words":108400,"slop_cut_notes":["将 4 条业务线已按计划封板的常规绿灯周报折叠为单行静音胶囊，不再占用早会讨论时长（约 46,200 字）","剥离各分报告中独立的底层技术参数与竞品铺垫，仅提取跨项目现金敞口与研发排期耦合界面（约 38,500 字）","把散落在 8 份主案里的财务风控条款收敛为 2 张可一键签批的创始人防抢跑红线卡（约 23,700 字）"],"claims":[{"id":"fp-c1","statement":"省物联 2.0 已收敛为 31 人天 v3.0-Pro 三层解耦双步验收案（单线报备底价 ¥7.8 万，对外锚点 ¥14.8–16.8 万），一期 100% 现金且 H1 主机由甲方直采。","challenge":"未收齐 ≥50%–60% 首笔现金且未闭环 6 项前置核查前，任何人员不得提前驻场或代垫硬件采购款。","tier":"firsthand_green","roles":["ceo","cos"],"anchor_id":"FP-E1"},{"id":"fp-c2","statement":"国潮桌宠舱定型架构 B2（1.28\" 真圆屏头核 + 85°C 2S 超容底座 + 东莞无源皮肤），1K 整机 BOM ¥121（毛利 67.2%），Gate 1 现金锁死 ≤¥1.2 万且备有 300 套硅胶复模退路。","challenge":"首批 4 集零投流短视频未验证完播与求购私信尺之前，严禁签署任何模具或大额样机付款单。","tier":"firsthand_green","roles":["ceo","cos"],"anchor_id":"FP-E2"},{"id":"fp-c3","statement":"跨境出海六路径 Arena 盲评由路径 2B（美元 Shopify/TTS 达人寄样防骗样+跨店黑名单微 SaaS）以 83 分夺冠，Shopify 前 $100 万 0% 抽成，首月池 1 止损上限锁死 ≤¥8,000。","challenge":"Day 30 未收到 ≥3 家海外店主真实付费到账前，严禁动用池 2（¥1.2 万）注册美国或香港主体。","tier":"external_amber","roles":["ceo","cos"],"anchor_id":"FP-E3"},{"id":"fp-c4","statement":"依据银发〔2026〕42 号文穿透式监管，境内团队涉发币/做市/资金池属刑事红线，区块链业务已完成物理隔离封存归档。","challenge":"保持零境内人力投入封存态，绝不为短期快钱触碰刑事穿透红线。","tier":"firsthand_green","roles":["ceo","cos"],"anchor_id":"FP-E4"},{"id":"fp-c5","statement":"核心组合风险假设：若在未建立严格先后触发闸门的情况下允许两项以上重工程任务同周抢占核心开发人力，或松动预付款与首关验证尺，将击穿轻资产安全垫。","challenge":"由幕僚长每周按现金水单与验证尺数据执行硬触发排期，杜绝四线平均撒胡椒面。","tier":"assumption_red","roles":["ceo","cos"],"anchor_id":"FP-E3"}]},"l3_evidence_index":[{"id":"FP-E1","title":"省物联 2.0 v3.0-Pro 双步现金验收、单点报渠方底价与 L0 拒收铁律","file":"corpus/07_multi_project_portfolio/evidence_ref_01.md","location":"三层解耦架构总览、阶段报价与进场前置核查门禁","excerpt":"统一使用「联盟发起人」称谓，严守文档一第5.4节L0国家秘密拒收与零海外API；主推v3.0-Pro双步验收版（31人天，单线报备底价¥7.8万，对外¥14.8–16.8万），一期100%现金且首笔50%–60%预付到账进场，H1主机甲方直采。","note":"公司近期最确定的 B 端高毛利正向现金流支点。"},{"id":"FP-E2","title":"国潮桌宠舱 Gate 1 零投流验证总案、架构 B2 ¥121 整机锚点与硅胶复模退路","file":"corpus/07_multi_project_portfolio/evidence_ref_02.md","location":"Gate 1 预算锁仓与供应链 RFQ 协同章节（联动硬件 BOM 与 ODM 询盘包）","excerpt":"Gate 1硬锁≤¥1.2万先发4集零投流视频验完播与求购率，未达标不开模不打样；工程定型架构B2（1.28\"真圆屏+85°C 2S超容底座+东莞无源皮肤），1K整机¥121（毛利67.2%），300套可退守≤¥8,000硅胶复模。","note":"将消费硬件试错敞口拆解为步步可退的轻量化期权。"},{"id":"FP-E3","title":"跨境六路径 Arena 赛马（路径 2B 83 分夺冠）与五万四池 Day 30 真钱闸门","file":"corpus/07_multi_project_portfolio/evidence_ref_03.md","location":"第 6.1 节 Arena 量化盲评 & 第 7–9 节缝隙③主刀与四池止损","excerpt":"路径2B海外美元微SaaS以83分夺冠（路径1B 73分作退路，一件代发15分淘汰）；聚焦$49–$129/月达人寄样防骗样与跨店履约黑名单，Day 0–30锁死池1≤¥8,000，未收齐≥3家真实付费店前绝不动用¥1.2万注册海外公司。","note":"与团队强 AI/FDE 底牌最契合的零库存美元经常性收入增长极。"},{"id":"FP-E4","title":"区块链与数据出海 42 号文穿透式监管 5 红 2 绿物理隔离档案","file":"corpus/07_multi_project_portfolio/evidence_ref_04.md","location":"银发〔2026〕42 号文核心红线与纯境外技术服务边界","excerpt":"境内团队参与境外发币、公募融资、做市护盘、二级分润及资金归集实行穿透式刑事追责（5红一票否决）；仅纯境外独立主体提供无币化B2B技术开发且全链隔离具有可探讨绿区，当前列为封存合规储备。","note":"前置排清刑事地雷，零试错损耗保护主业团队安全。"}],"director_walkthrough":{"title":"跨项目 CEO 早会异常差分看板 · 4 幕分屏快报","presenter_name":"幕僚长","presenter_role":"联合财务风控官呈报本周 3 项实质跃迁与 2 道防抢跑现金铁闸","mode_hint":"默认静音零打扰：4 项稳态绿灯已自动折叠，按 ← / → 键 20 秒刷完本周 3 大跃迁与 2 道待批红线；点「🔊 语音同步带讲」听 2.5 分钟晨会快报。","beats":[{"id":"fp-beat-1","order":1,"beat_type":"hook","label":"四线组合底牌","slide_headline":"B端收预付造血，双创新线首月总敞口死锁 ≤2 万","focal_kpi":"≤¥2.0万","focal_caption":"潮玩 Gate 1 (≤¥1.2万) + 跨境池 1 (≤¥8k) 首关总风险封顶；4 项绿灯静音归档","executive_note":"早上好！近 28 万字的全仓周报已经替您滤掉了所有常规绿灯废话：区块链红区封存零消耗，省物联负责赚确定性纯软现金，潮玩和跨境微 SaaS 全部锁在两万块以内的极轻首关里验证。","target_view":"spotlight","spotlight_target":"#l0-verdict-box","anchor_id":"FP-E3","turn_ids":["fp-t1","fp-t2"]},{"id":"fp-beat-2","order":2,"beat_type":"board","label":"本周三大Delta","slide_headline":"省物联 ¥7.8万双步案、潮玩架构 B2 与跨境 83 分主刀定型","focal_kpi":"3 项跃迁","focal_caption":"拆掉 Meego 死锁、纠偏 1.54\" 方屏压至整机 ¥121、锁定防骗样美元插件","executive_note":"看右屏本周三项实质突破：省物联用存在性脱敏网关拆了跨企买席位的死结；国潮桌宠硬件定型架构 B2 并备好 300 套硅胶复模退路；跨境淘汰铺货，锁定 83 分达人寄样防骗样美元插件。","target_view":"spotlight","spotlight_target":"#progress-delta-card","anchor_id":"FP-E1","turn_ids":["fp-t3","fp-t4"]},{"id":"fp-beat-3","order":3,"beat_type":"risk","label":"两道抢跑熔断","slide_headline":"严禁无预付驻场垫硬件，严禁未过验证尺提前开模设公司","focal_kpi":"2 道红线","focal_caption":"省物联首笔 ≥50% 现金到账才进场；潮玩看求购尺、跨境看 3 店真钱到账","executive_note":"越是方案顺畅越要防团队抢跑：第一，省物联没见到五成以上预付款绝不派人驻场、绝不代买三万块主机；第二，潮玩没跑通自然流不开模，跨境没收到三家海外店主真钱绝不花一万二注册公司。","target_view":"spotlight","spotlight_target":"#l2-objections","anchor_id":"FP-E3","turn_ids":["fp-t5","fp-t6"]},{"id":"fp-beat-4","order":4,"beat_type":"decision","label":"早会60秒批复","slide_headline":"签发两道现金锁仓令 + 按触发顺序集中调度 FDE 算力","focal_kpi":"60秒拍板","focal_caption":"勾选右屏 3 条决议一键导出 8 行微信早会口信，即刻派发各业务线","executive_note":"今天早会只需您在右屏确认这三条纪律并一键发出老板口信：工程研发拒绝撒胡椒面，优先保省物联预付到账后的十天亮灯交付，同时复用现成达人搜寻代码二十天搭出防骗样最小原型。","target_view":"spotlight","spotlight_target":"#l0-actions-card","anchor_id":"FP-E1","turn_ids":["fp-t7","fp-t8"]}]}}},{"archetype":"meeting_debrief","label":"8 · 会谈解码","cn_name":"高噪会谈潜台词解码与球权归属舱","ir":{"schema_version":"1.6","meta":{"title":"骨科创伤手术 AI 跟台提效 · 高噪饭局妙记潜台词解码与重启球权案","subtitle":"穿透飞书 ASR「配台→黑产」致命误听 × 盲配 20 套减配与 00 后护面子双切口 × 元旦后唤醒球权舱｜25,236 字一手语料 v1.6 压缩版","kind":"decision","archetype":"meeting_debrief","schema_hook":"像老护士长给实习生塞口袋小抄并检查器械车：少背十几箱废铁上台，还不挨主刀冷脸。","source_words":25236,"generated_at":"2026-12-31","roles":[{"id":"owner","label":"创始人 / 商务球权与风控视角","focus":"守住元旦前封存零抢跑纪律、与渠道对齐实施费归属防免费搭台，现场视规模落锤 4 周付费试点"},{"id":"fde","label":"医疗 FDE 架构与现场演示视角","focus":"用虚构「创伤骨科示范」10 分钟真机 Demo 击穿“豆包不懂骨科深水区”质疑，焊死医疗合规四不碰边界"}],"source_files":["corpus/08_medtech_clinical_interview/source_doc_01.md","corpus/08_medtech_clinical_interview/source_doc_02.md","corpus/08_medtech_clinical_interview/source_doc_03.md","corpus/08_medtech_clinical_interview/source_doc_04.md","corpus/08_medtech_clinical_interview/source_doc_05.md"]},"glossary":[{"term":"配台","aliases":["手术配台","盲配20套"],"plain_explain":"骨科手术前，跟台员根据患者骨折部位与主刀习惯，将接骨板、螺钉及专用手术工具盒打包送入医院消毒灭菌并带上手术台的备货动作（飞书 ASR 误听为「黑产」）。","why_it_matters":"数据不准时单台手术盲配高达 20 套工具与板子，在集采微利时代造成沉重的压货、物流与灭菌纯失血。"},{"term":"骨科创伤集采","aliases":["高值耗材集采","集采降价"],"plain_explain":"国家与省际联盟对骨科创伤接骨板、螺钉等高值耗材实施集中带量采购，终端中选价普遍大幅下降 70%–80%。","why_it_matters":"过去靠高毛利掩盖的多备货与堆人模式彻底失效，人效与工具盒周转率直接决定经销商生死。"},{"term":"创伤骨科示范","aliases":["GA-LCP-35","GA-TEN-PED"],"plain_explain":"为现场 10 分钟演示专门设计的零侵权虚构器械品牌，包含 GA-LCP-35 四肢 3.5mm 锁定板与 GA-TEN-PED 儿童弹性髓内钉两条虚构产品线。","why_it_matters":"既不用真实品牌资料避免侵权泄密，又能真刀真枪演示骨科黑话问答、防漏提醒与临床问题合规拒答。"},{"term":"弹性髓内钉","aliases":["儿童弹性钉","锁定接骨板"],"plain_explain":"儿童四肢长骨骨折常用的微创内固定耗材（直径 2.0–4.0mm 梯度），不损伤儿童生长骨骺，与锁定钢板分属不同术式体系。","why_it_matters":"印证光靠客户设想的“年龄+身高”算不出钉板：不同主刀对弹性钉与锁定板偏好迥异，必须引入规则+历史相似台次。"},{"term":"医疗统方红线","aliases":["医生统方","九项准则"],"plain_explain":"《医疗机构工作人员廉洁从业九项准则》严禁为商业目的统计医师个人耗材用量并与费用或激励挂钩。","why_it_matters":"AI 台账只能按医院、术式、产品维度统计补货，严禁做“医生用量排行榜”，现场主动亮出可瞬间赢得合规信任。"},{"term":"医疗器械软件注册","aliases":["临床决策红线","739号令"],"plain_explain":"依国务院令第 739 号《医疗器械监督管理条例》，任何用于临床诊断或治疗选型建议的软件均须按医疗器械申请注册证。","why_it_matters":"系统必须焊死在“企业内部员工备货与说明书速查工具”，遇临床选型提问强制拒答，绝不替医生定唯一钢板。"},{"term":"UDI唯一标识","aliases":["UDI","赋码追溯"],"plain_explain":"医疗器械唯一标识（Unique Device Identification），三类及部分二类集采耗材已强制赋码，覆盖入库、上台与计费扫码全链路。","why_it_matters":"术后 1 分钟语音复盘配合批号/条码核对（避开病历患者姓名），能把 25 分钟填单压至 5 分钟并加速回款对账。"},{"term":"SPD院内物流","aliases":["SPD","寄售库存"],"plain_explain":"医院耗材供应链统一托管模式（Supply-Processing-Distribution），推行寄售制“手术实际用多少才结算多少”。","why_it_matters":"医院零库存压力全部转移给供应商寄售仓，把盲配 20 套缩减为核心 3–5 套直接帮客户释放大量占压现金。"},{"term":"CSSD消毒灭菌","aliases":["CSSD","清洗灭菌"],"plain_explain":"医院消毒供应中心（Central Sterile Supply Department）：所有外来骨科手术器械包上台前必须送交清洗、包装与高温高压灭菌。","why_it_matters":"多带十几套无用工具盒进院不仅多付灭菌与物流费，还导致主力工具盒压在灭菌室周转不过来而丢台。"},{"term":"FDE前线部署","aliases":["FDE"],"plain_explain":"前线部署工程师（Forward Deployed Engineer）：把老跟台脑子里的配台防漏暗语和历史消耗单翻译成飞书知识库与豆包垂直工作流的人。","why_it_matters":"正面击穿客户“豆包做办公行、进工业/骨科深水区两眼一摸黑”的核心顾虑，确立不可替代的高毛利实施价值。"}],"socratic_reflexes":[{"id":"sr-1","q":"客户想只输儿童年龄性别身高就算出唯一钢板，能直接接吗？","a":"绝不能接！缺骨折分型、髓腔直径与主刀术式偏好必算错，且越界医疗器械软件红线；只能做核心3-5套+应急备货缩包。","anchor_id":"ev-2"},{"id":"sr-2","q":"为什么客户说豆包飞书做办公行、进业务深水区就两眼一摸黑？","a":"通用模型不懂3.5锁定板配几号空心钻与工具盒防漏；这正是纯渠道搞不定、必须由我方FDE萃取老跟台规则的收费切口。","anchor_id":"ev-3"},{"id":"sr-3","q":"现在离元旦后拜访还有空档，要不要先把飞书Demo搭出来？","a":"严禁提前派单！客户公司名与新排期球权在渠道伙伴手里，且需先对齐实施费归属防免费帮搭台；定档前2天0.5天即可搭完。","anchor_id":"ev-6","internal_only":true}],"l0_pulse":{"verdict":"锁死骨科创伤「00后护面子双件套+20套减配4套」轻量试点；当前封存等元旦后渠道伙伴拿公司名再唤醒Demo。","delta":"妙记勘误揭破飞书ASR将「配台」误听为「黑产」；客户痛在集采后盲配20套工具失血与00后挨冷脸秒辞，且直言豆包不懂工业深水区。","actions":[{"id":"act-1","text":"封存停表守住球权：在渠道方（渠道伙伴）确认 2027 元旦后新拜访排期并拿回客户公司全称前，零算力抢跑开发。","urgency":"high","roles":["owner","fde"]},{"id":"act-2","text":"拜访前 T-2 天拍板「创伤骨科示范」双保险 Demo（飞书真底座 + 离线 HTML），并与渠道白纸黑字锁死实施费分账边界。","urgency":"high","roles":["owner","fde"]},{"id":"act-3","text":"现场严守医疗四不碰红线（不替医生选型/不录患者隐私/不做医生统方/不动老 ERP），首期仅推 1 条创伤线 2–4 周付费试点。","urgency":"medium","roles":["owner","fde"]}],"role_verdicts":{"owner":{"verdict":"球在渠道伙伴手：拿到公司全称与分账共识前零投入封存；现场用10分钟骨科Demo锁2–4周预付50%轻量试点。","delta":"把散乱饭局寒暄提纯为“集采盲配20套失血+00后挨骂离职”双账本，切忌接成重造老ERP的无底洞定制。","focus_tip":"会前务必与 渠道伙伴 明确“我方收实施费、渠道收账号费，各签各的或透明分账”，内部参考基线 ¥3–5 万/4 周（预付 50%），拒绝免费帮搭台。"},"fde":{"verdict":"温柔纠偏“仅靠身高年龄算唯一钢板”幻觉，改用「硬规则防漏+相似台次缩包」与「00后护面子双件套」破局。","delta":"客户认可飞书底座但怀疑豆包不懂工业深水区，虚构「创伤骨科示范」真机演示说明书页码溯源与临床拒答即可一锤定音。","focus_tip":"现场严禁承诺“AI 帮医生选型号”或引用未经官方证实的同行案例数字，所有问答强制附注册证与说明书页码出处。"}}},"primary_canvas":{"subtext_decoder":{"title":"深圳饭局 13 分钟妙记 · 表面原话 vs 潜台词真意破译矩阵","subtitle":"先纠偏飞书 ASR 同音误听，再穿透席间客套话，直击骨科创伤集采后的资金失血点、00 后管理痛点与技术信任卡点。","asr_errata":[{"asr_wrong":"黑产（让跟台跟单都懂黑产）","actual_term":"配台（骨科术前钉板与工具盒备货）","impact":"直接导致飞书自带 AI 纪要全盘跑偏，漏掉骨科创伤配台核心主线"},{"asr_wrong":"淡淡后的蛋（解决淡淡后的蛋卡点）","actual_term":"00后 / 蛋蛋后（04年刚毕业22岁新人）","impact":"掩盖了老板最揪心的“年轻跟台怕挨医生冷脸秒辞职”组织留存账"},{"asr_wrong":"基数的前端 / 长厅","actual_term":"技术的前端 / 华南医疗产业带","impact":"还原客户期望在老 ERP 前端做轻量共享及与会 78 年生客家干系人背景"}],"items":[{"id":"sd-1","speaker_tag":"客户核心决策人 · 妙记 00:00:12 – 00:01:15","surface_quote":"明天是个小孩子的创伤手术，把年龄、性别、身高输进去，用什么钉什么板就算出来了；数据不准我一台手术要配 20 套工具、20 套板子进去！","subtext":"骨科创伤集采降价 70%–80% 后毛利极薄，盲配 20 套压资金、耗 CSSD 灭菌费且卡死工具盒周转；但客户低估了骨折分型复杂度，误以为靠 3 个简单变量就能算出唯一钢板。","counter_play":"温柔纠偏“单靠年龄身高必算错且触碰 739 号令医疗器械软件红线”，改推「硬规则防漏 + 历史相似台次分布」把盲配 20 套安全缩至【核心 3–5 套 + 应急 1–2 套 + 易漏钻头红牌】。","signal":"opportunity","anchor_id":"ev-1"},{"id":"sd-2","speaker_tag":"客户核心决策人 · 妙记 00:02:05 – 00:02:35","surface_quote":"解决这些 00 后的卡点就是解决他的面子问题！你之所以丢面子是因为不够专业，别人给你个冷脸你就受不了，明天给我辞职吧。","subtext":"团队主力是 00 后甚至 04 年应届生，骨科器械盒配件极其繁杂，新人术中答不上主刀或器械护士追问挨冷脸直接引发高离职率，这是无需历史旧数据就能立刻止痛的第一买单点！","counter_play":"首期零数据门槛直接交付「00 后护面子双件套」：① 带《官方说明书》精确页码的手机口袋速查（遇临床选型强制拒答）+ ② 30 个急躁主刀/严厉护士高频冷脸场景 AI 陪练。","signal":"opportunity","anchor_id":"ev-2"},{"id":"sd-3","speaker_tag":"78年生供应链/工业观察干系人 · 妙记 00:03:51 – 00:06:18","surface_quote":"企业办公 AI 用豆包、飞书没问题，钉钉底座已没法跟飞书比；但一到工业智能深水区他们就两眼一摸黑了，反而百度吭哧吭哧干了很多事。","subtext":"客户已认可飞书协同底座（无需再费口舌对比钉钉），但极度怀疑纯平台销售只会卖通用聊天账号、根本不懂骨科器械规格与配台潜规则。","counter_play":"现场不讲空泛 PPT，直接演示虚构「创伤骨科示范（GA-LCP-35 / GA-TEN-PED）」10 分钟真机闭环 + 出手术室 40 秒语音落飞书多维表补货台账，立住 FDE 懂行权威。","signal":"objection","anchor_id":"ev-3"},{"id":"sd-4","speaker_tag":"客户海外供应链背景发言 · 妙记 00:00:24 & 00:01:51","surface_quote":"原来我在海外学供应链的，这东西就是定制化的企业 ERP，全面把各个部门的数据共享起来。","subtext":"客户有把需求发散成“全公司多部门定制 ERP 重构”的倾向；一旦按几万块试点价接成重造 GSP 医疗 ERP 或强接医院 SPD/HIS，项目必陷泥潭亏穿。","counter_play":"顺势赞同“前端知识共享”理念，但焊死架构边界：坚决不推翻老 ERP、试点期不接医院 HIS/SPD，仅在老 ERP 前端挂载手机即用的轻量飞书+豆包 AI 业务协同层。","signal":"trap","anchor_id":"ev-1"}]},"consensus_boundary":{"title":"本次会谈已锁死硬边界 vs 悬而未决灰区对照","locked_consensus":[{"id":"lc-1","title":"医疗合规四不碰铁律（现场主动亮牌赢信任）","detail":"① 不替医生选型或看影像（避开医疗器械软件注册）；② 不录患者姓名/住院号（守个保法）；③ 不做挂钩费用的医生统方（守九项准则）；④ 手术室内不拍照录音，出室后 1 分钟语音复盘。","anchor_id":"ev-4"},{"id":"lc-2","title":"虚构「创伤骨科示范」零侵权 10 分钟真机演示蓝图","detail":"已定型 GA-LCP-35 锁定板与 GA-TEN-PED 儿童弹性钉两条虚构产品线及 30–50 条脱敏台账，现场演练减配防漏、说明书页码问答+临床拒答、40 秒术后语音落台账。","anchor_id":"ev-5"},{"id":"lc-3","title":"首期 2–4 周轻量付费 MVP 范围与量化验收尺","detail":"锁定 1 条最痛创伤线 × 1 个区域 × 5–10 名种子跟台；验收硬指标：50 题人工抽检问答准确率 ≥90%（100% 带出处）、术后台账填报耗时下降 ≥50%（25 分钟→5 分钟）。","anchor_id":"ev-4"},{"id":"lc-4","title":"项目当前封存停表状态（2026-12-29 一号位拍板）","detail":"原定 12-30 拜访已延期至 2027 元旦后，全套调研、妙记解码与 8 问诊断剧本已封存归档；在拿到新排期前不向研发派发 Demo 工单。","anchor_id":"ev-6"}],"open_gray_zones":[{"id":"gz-1","title":"客户企业全称、准确跟台规模与历史单据底数未知","risk_note":"13 分钟尾声录音仅知桌上三位核心高管及海外供应链背景，尚未拿到公司全称、跟台人数（中性测算假设 20 跟台+15 销售月释 450 小时≈¥5.2 万）及历史出库单在金蝶/用友还是微信群。","severity":"critical","anchor_id":"ev-3"},{"id":"gz-2","title":"与渠道方（渠道伙伴）的签单主体与实施费分账未书面锁死","risk_note":"必须在见客户前与 渠道伙伴 白纸黑字对齐：我方收 FDE 业务梳理与实施陪跑费（内部参考基线 ¥3–5 万/4 周（预付 50%）），渠道收飞书/豆包账号许可费，绝不做免费帮搭台。","severity":"critical","internal_only":true,"anchor_id":"ev-6"},{"id":"gz-3","title":"老跟台业务骨干（SME）访谈配合度与官方手册完整度","risk_note":"若客户为多品牌经销商，各厂家说明书与工具盒清单往往散乱缺页；首期试点必须卡死“只挑资料最全的 1 条产品线 + 1–2 位老跟台配合半天访谈”。","severity":"warn","anchor_id":"ev-4"},{"id":"gz-4","title":"重启后 Demo 载体双保险与 V2 专属报告升级二选一","risk_note":"元旦后定档前 T-2 天需快速拍板：推荐采用「飞书+豆包真底座 + 离线高保真交互 HTML 保底页」防现场断网，并决定是否将 V1 通用报告升级为骨科创伤专属 V2 版。","severity":"warn","anchor_id":"ev-5"}]},"ball_in_court":{"title":"下一步球权归属与元旦后 3 分钟满血重启触发器","current_holder":"partner","status_banner":"项目已按拍板干净封存：当前唤醒首球在渠道方（渠道伙伴），待元旦后拿回客户新排期与公司全称即刻点火，杜绝空转消耗。","moves":[{"id":"mv-1","holder":"partner","owner_label":"渠道合作方 · 渠道伙伴","action":"敲定 2027 元旦后新拜访排期，并索取客户公司全称与参会拍板人职级","unlock_trigger":"客户节后恢复排期（拿到公司全称当日即触发企业注册证、集采中选与在投项目画像检索）","window":"2027 元旦后 · T+0 唤醒首球","is_blocking":true,"anchor_id":"ev-6"},{"id":"mv-2","holder":"us","owner_label":"我方 · 商业顾问 & FDE 工程组","action":"对齐渠道实施费/账号费分账口径，按拍板载体用 0.5–1 天搭好「创伤骨科示范」三场景真机 Demo","unlock_trigger":"新拜访日期确认且距见面 T-2 天（同步备妥现场 8 问诊断清单与 ROI 速算表）","window":"拜访前 T-2 天（耗时 ≤1 天）","is_blocking":false,"anchor_id":"ev-5"},{"id":"mv-3","holder":"client","owner_label":"终端客户 · 骨科业务拍板人","action":"选定首批试点 1 条创伤产品线，指派 1–2 名老跟台 SME 与 5–10 名 00 后种子用户并走首期预付","unlock_trigger":"现场 60–90 分钟诊断+Demo 演示命中痛点后，我方 48 小时内递交一页纸试点方案与资料清单","window":"正式拜访后 48 小时内","is_blocking":false,"anchor_id":"ev-4"}]}},"mindmap":{"title":"骨科创伤手术 AI 跟台提效 · 会谈解码与边界拓扑导图","lenses":[{"id":"lens-subtext","label":"按饭局底牌与三层落地边界解构","focus":"ASR勘误 → 双核痛点 → 三层交付边界","root":{"id":"mm-r1","label":"骨科创伤 AI 跟台破局底牌","children":[{"id":"mm-1","label":"饭局妙记两大真实出血痛点","scent":"ASR误听黑产→配台","weight_pct":95,"tier":"firsthand_green","polarity":"⚡","anchor_id":"ev-1","children":[{"id":"mm-1-1","label":"业务成本账：集采薄利下盲配20套工具压资金与CSSD灭菌损耗","scent":"缩至核心3-5套","weight_pct":94,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-1"},{"id":"mm-1-2","label":"组织留存账：00后/04年新人不够专业挨主刀冷脸次日秒辞","scent":"护面子止流失","weight_pct":92,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-2"}]},{"id":"mm-2","label":"第一层立竿见影（2–4周零旧数据门槛）","scent":"试点主力交付包","weight_pct":92,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-4","children":[{"id":"mm-2-1","label":"骨科口袋配台导师（钉板钻头配套秒查，100%附说明书页码）","scent":"准确率≥90%","weight_pct":93,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-5"},{"id":"mm-2-2","label":"30个手术室高频冷脸场景AI陪练 + 出室1分钟语音转飞书台账","scent":"填单省时≥50%","weight_pct":90,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-4"}]},{"id":"mm-3","label":"第二层数据飞轮（1–3个月兑现减配）","scent":"需300-500历史单","weight_pct":84,"tier":"external_amber","polarity":"+","anchor_id":"ev-5","children":[{"id":"mm-3-1","label":"硬规则层：按部位×儿童/成人×术式锁死必带工具盒与易漏钻头","scent":"老跟台SME萃取","weight_pct":88,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-5"},{"id":"mm-3-2","label":"相似台次层：匹配同部位与主刀习惯输出覆盖95%消耗的3-5套","scent":"释放寄售库存","weight_pct":82,"tier":"assumption_red","polarity":"⚡","anchor_id":"ev-4","internal_only":true}]},{"id":"mm-4","label":"中性ROI测算（20跟台+15销售+3投标假设）","scent":"月释450h≈¥5.2万","weight_pct":80,"tier":"external_amber","polarity":"+","anchor_id":"ev-4","children":[{"id":"mm-4-1","label":"跟台日省40分钟(月释290h) + 销售/投标减负 + 少废标一次回本","scent":"多跟台不裁员","weight_pct":82,"tier":"external_amber","polarity":"+","anchor_id":"ev-4"}]}]}},{"id":"lens-risk","label":"按医疗合规死线与商务球权重构","focus":"四不碰红线 → 防ERP泥潭 → 球权唤醒链","root":{"id":"mm-r2","label":"医疗合规隔离与反白干防线","children":[{"id":"mm-r2-1","label":"医疗监管四条高压电线（坚决不碰）","scent":"739号令+九项准则","weight_pct":98,"tier":"external_amber","polarity":"-","anchor_id":"ev-4","children":[{"id":"mm-r2-1a","label":"禁替医生定唯一植入物/看片，遇临床选型强制拒答防踩器械软件注册","scent":"仅内部备货参考","weight_pct":98,"tier":"external_amber","polarity":"-","anchor_id":"ev-4"},{"id":"mm-r2-1b","label":"禁录患者姓名住院号、禁手术室内录音拍照、禁做挂钩费用的医生统方","scent":"脱敏台次号管理","weight_pct":96,"tier":"external_amber","polarity":"-","anchor_id":"ev-4"}]},{"id":"mm-r2-2","label":"防范围膨胀与大ERP重构陷阱","scent":"轻前端挂接","weight_pct":90,"tier":"firsthand_green","polarity":"-","anchor_id":"ev-1","children":[{"id":"mm-r2-2a","label":"首期不动金蝶/用友/GSP老ERP，试点期不接入医院HIS/SPD系统","scent":"2-4周极速闭环","weight_pct":90,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-4"}]},{"id":"mm-r2-3","label":"元旦后重启球权与商务铁三角边界","scent":"首球在渠道伙伴","weight_pct":94,"tier":"firsthand_green","polarity":"⚡","anchor_id":"ev-6","children":[{"id":"mm-r2-3a","label":"渠道伙伴拿客户公司全称与排期 → 提前2天搭创科Demo（0.5-1天）","scent":"零提前空转","weight_pct":94,"tier":"firsthand_green","polarity":"+","anchor_id":"ev-6"},{"id":"mm-r2-3b","label":"实施费(参考¥3-5万预付50%)与账号许可费权责切清，拒免费搭台","scent":"内部商务底线","weight_pct":92,"tier":"assumption_red","polarity":"⚡","anchor_id":"ev-6","internal_only":true}]}]}}]},"director_walkthrough":{"title":"骨科创伤 AI 跟台会谈解码 · 20 秒静音分屏总监汇报","presenter_name":"医疗 FDE 方案总监","presenter_role":"联合商业风控官拆解深圳饭局妙记潜台词与重启球权","beats":[{"id":"beat-1","order":1,"beat_type":"hook","label":"勘误亮底牌","slide_headline":"纠偏ASR「黑产→配台」：锁死减配与00后护面子双切口","focal_kpi":"20套 → 4套","focal_caption":"单台创伤手术盲配冗余安全缩包目标（当前封存待元旦后唤醒）","executive_note":"飞书自带纪要把「配台」听成「黑产」全盘跑偏；精读原音后真相极清晰：集采薄利下盲配 20 套工具纯失血，00 后新人挨冷脸秒辞职，这正是 FDE 的黄金切口。","target_view":"spotlight","spotlight_target":"#l0-verdict-box","turn_ids":["t1","t2"],"anchor_id":"ev-1"},{"id":"beat-2","order":2,"beat_type":"board","label":"破译潜台词","slide_headline":"击穿“豆包不懂工业深水区”质疑，温柔纠偏3变量算板幻觉","focal_kpi":"4 大原话破译","focal_caption":"右屏并列对照饭局原话、未明说商业顾虑与创科 Demo 破法","executive_note":"客户认可飞书底座但直言通用 AI 进深水区两眼一摸黑；现场用虚构「创伤骨科示范」演示说明书精确页码问答与防漏红牌，同时挡回“只靠身高算唯一钢板”的越界陷阱。","target_view":"spotlight","spotlight_target":"#debrief-subtext-card","turn_ids":["t3","t4"],"anchor_id":"ev-3"},{"id":"beat-3","order":3,"beat_type":"risk","label":"合规与灰区","slide_headline":"焊死医疗四不碰红线，摸清公司底数与分账前绝不重度定制","external_headline":"严守医疗合规四不碰边界，分两阶段稳健推进单产品线试点","focal_kpi":"4 红线 · 0 越界","focal_caption":"不替医生选型 / 不录患者信息 / 不做医生统方 / 不动老 ERP","executive_note":"右屏左绿右黄清晰划线：绝不碰 739 号令临床决策与九项准则统方红线，绝不接成重造老 ERP；见面前必须先拿回客户公司全称并与渠道切清实施费归属。","external_note":"方案严格限定在企业内部员工知识速查与脱敏备货台账协同，所有回答强制附官方注册证与说明书页码出处，不触碰临床诊疗与医院内网。","target_view":"spotlight","spotlight_target":"#debrief-consensus-card","turn_ids":["t5","t6"],"anchor_id":"ev-4"},{"id":"beat-4","order":4,"beat_type":"decision","label":"球权与唤醒","slide_headline":"当前首球在渠道方：元旦后定档 T-2 天再花 1 天搭 Demo","focal_kpi":"T-2 天唤醒","focal_caption":"球在 渠道伙伴（拿公司名+排期）→ 我方 0.5–1 天搭双保险 Demo","executive_note":"会后最怕球权不清或瞎忙空转。现在项目干净封存，等元旦后渠道拿回客户公司名与新排期，提前两天即可满血搭好演示环境，直奔 2–4 周付费试点！","target_view":"spotlight","spotlight_target":"#debrief-ball-card","turn_ids":["t7","t8"],"anchor_id":"ev-6"}]},"l2_critic_and_claims":{"claims":[{"id":"cl-1","tier":"firsthand_green","statement":"12-24 深圳饭局 13 分钟妙记证实：飞书 ASR 将核心词「配台」误听为「黑产」、将「00后」误听为「淡淡后的蛋」；真实痛点是数据不准时单台创伤手术盲配 20 套工具/板子及 00 后跟台怕挨冷脸辞职。","anchor_id":"ev-1","challenge":"严禁采信未经人工校对的通用 ASR 自动会议总结，一切现场提问必须锚定骨科创伤（接骨板/螺钉/儿童弹性钉）真实配台场景。","roles":["owner","fde"]},{"id":"cl-2","tier":"firsthand_green","statement":"与会干系人高度认可飞书底座（直言钉钉底座已无法与飞书相比），但尖锐质疑“豆包/飞书一到工业业务深水区就两眼一摸黑”，为我方垂直 FDE 介入提供了不可替代的收费支点。","anchor_id":"ev-3","challenge":"若现场仍拿通用办公聊天或未经证实的同行网传数字吹牛，会瞬间坐实客户顾虑；必须用虚构「创伤骨科示范」骨科专业问答与防漏红牌真机服人。","roles":["owner","fde"]},{"id":"cl-3","tier":"external_amber","statement":"依国务院令第 739 号《医疗器械监督管理条例》、国卫办〔2025〕30 号文与《九项准则》，内部员工提效工具严禁替医生推荐唯一植入物型号、严禁录入患者身份影像、严禁做挂钩费用的医生统方。","anchor_id":"ev-4","challenge":"现场演示必须专门设计一题“9 岁男孩能否改用成人 3.5mm 锁定板”，当场展示 AI 合规拒答并提示由执业医师决策。","roles":["owner","fde"]},{"id":"cl-4","tier":"external_amber","statement":"公开可信标杆显示头部械企（如迈瑞 2024-12 发布的“启元”重症大模型）重心在临床与设备侧，一线跟台与投标防废标提效仍属中型械企差异化空白；第三批集采二类耗材已于 2024-06-01 起强制实施 UDI 赋码。","anchor_id":"ev-4","challenge":"引用联影×飞书案例时须由渠道方携带飞书官方案例页，严禁口头编造未核实的同行效率百分比。","roles":["owner","fde"]},{"id":"cl-5","tier":"assumption_red","statement":"中性 ROI 测算（假设 20 名跟台 + 15 名销售 + 3 名投标、综合人力成本 ¥2 万/月）预计每月可释放约 450 小时（折合 ¥5.2 万/月），且 4 周试点可按 ¥3–5 万（预付 50%）成交。","anchor_id":"ev-6","challenge":"客户真实公司规模、历史出库单电子化程度与渠道分账比例均尚未核实，现场必须先用 8 问摸清真实人数当场重算，严禁把假设值当承诺写进合同。","roles":["owner","fde"],"internal_only":true}],"objections":[{"id":"obj-1","severity":"critical","title":"顺着客户“输年龄性别身高算钢板”接单，必触发术中缺钉挨骂与医疗器械软件违规双爆雷","detail":"同身高儿童的骨折 AO 分型、骨骺累及情况、髓腔直径及主刀术式偏好（弹性髓内钉 vs 锁定板）差异极大；只靠 3 个变量必算错，且直接替医生选型违反 739 号令。","mitigation":"产品焊死为「内部物流备货缩包参考」：第一阶段零旧数据先上说明书速查+高压陪练+术后语音台账；第二阶段基于 300–500 单历史记录输出【核心 3–5 套 + 应急 1–2 套 + 防漏清单】。","roles":["owner","fde"]},{"id":"obj-2","severity":"critical","title":"被客户“企业 ERP 全全面共享”带偏成重型定制改造，或未切清渠道分账沦为免费帮搭台","detail":"客户有海外供应链背景易要求打通底层老 ERP；同时若会前未与渠道锁死“谁签实施合同、实施费归谁”，极易变成无偿帮渠道卖账号的苦力售前。","mitigation":"架构锁死“不动老 ERP、试点期不接医院 HIS/SPD，仅做 1 条产品线 2–4 周飞书轻量协同前端”；商务坚持我方收 FDE 实施费（预付 50%）、渠道收账号许可费，各签各的或会前书面定分账。","roles":["owner","fde"]}],"slop_cut_words":18600,"slop_cut_notes":["已剔除饭局逐字稿中刘氏家谱、梅州双胞胎基因与五指毛桃河水、上海老龄化闲聊及买单开票寒暄（约占录音后半段 65% 篇幅），并清洗通用医械宏观铺垫套话，100% 提纯骨科配台业务真相。"]},"l3_evidence_index":[{"id":"ev-1","title":"飞书妙记一手原音：ASR「黑产→配台」勘误与盲配 20 套工具/板子出血痛点","file":"corpus/08_medtech_clinical_interview/evidence_ref_01.md","location":"L5–L17","excerpt":"注：ASR将「配台」误识别为「黑产」，将「00后/蛋蛋后」误识别为「淡淡后的蛋」……比如说今天医生说我明天这个是个小孩子的手术，男孩女孩，个子身高，那正常我就应该能算出来他明天用这个板。如果这个数据不准的情况下，我一台手术要配 20 套工具、20 套板子进去，它的数据是基于以往的记录的算法来预估出来的。","note":"锁定目标真实细分赛道为骨科创伤耗材（含儿童创伤）及减配降耗核心业务账。"},{"id":"ev-2","title":"飞书妙记一手原音：00 后/04 年跟台新人“丢面子挨冷脸即辞职”组织痛点","file":"corpus/08_medtech_clinical_interview/evidence_ref_02.md","location":"L25–L27 & L192–L198","excerpt":"如果这个问题能解决的话，就能解决这些淡淡后的蛋（00后）卡点。就是让他解决他的面子的问题。你之所以丢面子，是因为你不够专业。那别人给你个冷脸，你就受不了，明天给我辞职吧……00 后都已经 26 岁了呀，我觉得 04，刚大学毕业，22。","note":"确立无需历史数据即可在 2–4 周立竿见影的「00 后护面子双件套」切入点。"},{"id":"ev-3","title":"飞书妙记一手原音：认可飞书底座但尖锐质疑“豆包进工业深水区两眼一摸黑”","file":"corpus/08_medtech_clinical_interview/evidence_ref_03.md","location":"L63–L65 & L79–L81","excerpt":"我现在发现豆包，比如说企业办公 AI 用豆包、用你们没问题，用飞书这一套；但是到工业智能里面他们就两眼一摸黑了，坦白讲这是我发现的毛病，反而百度在工业 AI 智能体上干了很多事情……阿里弄了个钉钉，其实它现在底座上已经是没办法来跟你们飞书对比。","note":"揭示为何纯卖通用账号推不动，必须靠 FDE 骨科垂直规则与真机 Demo 破局。"},{"id":"ev-4","title":"医疗合规四不碰法规依据、4 周付费 MVP 验收指标与中性 ROI 估算模型","file":"corpus/08_medtech_clinical_interview/evidence_ref_04.md","location":"L88–L105 & L161–L249","excerpt":"国卫办规划发〔2025〕30号强调赋能而不替代；国务院令第739号用于诊断治疗的软件按医疗器械注册；《九项准则》不做按医生统计用量并和费用激励挂钩的看板（统方）；《个保法》台账不出现患者姓名住院号……假设20名跟台、15名销售、3名投标，每月释放约450小时≈¥5.2万/月；验收目标问答准确率≥90%且带出处、填报时间下降≥50%。","note":"支撑现场合规亮牌话术、ROI 现场套表算账模型与首期 MVP 验收红线。"},{"id":"ev-5","title":"虚构「创伤骨科示范」双产品线设定与现场 10 分钟三大演示剧本","file":"corpus/08_medtech_clinical_interview/evidence_ref_05.md","location":"L7–L39","excerpt":"虚构公司：华创骨科耗材示范有限公司；核心产品线：GA-LCP-35 四肢 3.5mm 解剖锁定接骨板系统（易漏件 2.8mm 空心钻头 & 锁定导向套筒）、GA-TEN-PED 儿童弹性髓内钉系统（2.0–4.0mm，工具盒 #P01）。场景1：盲配20套→核心3套+应急1套+防漏红牌；场景2：说明书第14页速查+9岁男孩临床问题坚决拒答+30秒急躁护士陪练；场景3：出室40秒语音落飞书多维表。","note":"支撑零侵权现场真机演示方案与载体双保险选型。"},{"id":"ev-6","title":"2026-12-29 暂缓封存拍板、铁三角商务分账底线与元旦后重启球权清单","file":"corpus/08_medtech_clinical_interview/evidence_ref_06.md","location":"L3–L20 & L99–L122","excerpt":"状态：暂缓至 2027 年元旦后，关闭临时规划，暂未向开发团队派发 Demo 单。报价原则：4 周试点实施费现场看客户规模再定（内部参考基线：¥3–5 万/4 周，预付 50%；账号许可费由 渠道伙伴 单独报价；与 渠道伙伴 建议各签各的或会前白纸黑字对齐分账，绝不做免费白干的帮搭台）。重启第一步：向 渠道伙伴 确认新拜访时间与客户公司全称。","note":"锁定当前阻塞首球归属与内部商务风控底线。","internal_only":true}]}}]}</script>
+  <script>
+    (function () {
+      "use strict";
+      const DATA = JSON.parse(document.getElementById("playground-payload").textContent);
+      const PRESETS = DATA.presets || [];
+
+      const ARCH_NAMES = {
+        domain_onboarding: "行业全景入门",
+        landscape: "行业利润池调研",
+        competitive: "竞品生态位分析",
+        feasibility: "可行性与合规证伪",
+        pitch_budget: "预算与分期注资案",
+        tradeoff_decision: "多方案权衡赛马",
+        progress_pulse: "阶段进展异常汇报",
+        meeting_debrief: "会谈潜台词解码",
+      };
+
+      const state = {
+        presetIdx: 0,
+        previewLensIdx: 0,
+      };
+
+      const editorEl = document.getElementById("ir-editor");
+      const gutterEl = document.getElementById("line-gutter");
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function countNonWs(s) {
+        return String(s || "").replace(/\s+/g, "").length;
+      }
+
+      function updateLineNumbers() {
+        const lines = (editorEl.value || "").split("\n").length;
+        const nums = [];
+        const cap = Math.min(lines, 1800);
+        for (let i = 1; i <= cap; i++) nums.push(i);
+        gutterEl.textContent = nums.join("\n");
+      }
+
+      editorEl.addEventListener("scroll", () => {
+        gutterEl.scrollTop = editorEl.scrollTop;
+      });
+
+      function renderPresetPills() {
+        const host = document.getElementById("preset-pills-row");
+        host.innerHTML = PRESETS.map((p, idx) => `
+          <button type="button" class="preset-pill ${idx === state.presetIdx ? "active" : ""}" data-preset-idx="${idx}" data-preset-arch="${esc(p.archetype)}" title="${esc(p.cn_name)}">
+            <span>${esc(p.label)}</span>
+          </button>
+        `).join("");
+      }
+
+      function loadPreset(idx) {
+        if (!PRESETS[idx]) return;
+        state.presetIdx = idx;
+        state.previewLensIdx = 0;
+        renderPresetPills();
+        editorEl.value = JSON.stringify(PRESETS[idx].ir, null, 2);
+        updateLineNumbers();
+        evaluateAndRender();
+      }
+
+      /* ===== 浏览器端原生 JS 6 维认知负荷 Linter（与 compile_brief.py 同构门禁） ===== */
+      function lintBriefIrInBrowser(ir) {
+        const errors = [];
+        const dims = [
+          { id: "budget", name: "首屏字数预算", score: 20, max: 20 },
+          { id: "ttfi", name: "生活锚点与行话护盾", score: 15, max: 15 },
+          { id: "cowan", name: "Cowan 4±1 导图树", score: 20, max: 20 },
+          { id: "redteam", name: "独立红队反自嗨", score: 15, max: 15 },
+          { id: "grounding", name: "100% 实名证据溯源", score: 15, max: 15 },
+          { id: "mayer", name: "Mayer 分镜与母型匹配", score: 15, max: 15 },
+        ];
+        const deduct = (dimId, pts, code, path, msg) => {
+          errors.push({ code, path, msg });
+          const d = dims.find((x) => x.id === dimId);
+          if (d) d.score = Math.max(0, d.score - pts);
+        };
+
+        if (!ir || typeof ir !== "object" || Array.isArray(ir)) {
+          deduct("budget", 20, "SCHEMA_ROOT", "$", "根节点必须是 JSON 对象");
+          return { ok: false, total: 0, dims, errors, stats: { l0Words: 0, sourceWords: 0 } };
+        }
+
+        const meta = ir.meta || {};
+        const isClean = Boolean(meta.external_clean_edition);
+        const arch = meta.archetype || "";
+        if (!ARCH_NAMES[arch]) {
+          deduct("mayer", 10, "SCHEMA_ARCHETYPE", "$.meta.archetype", `meta.archetype 必须是 8 大母型之一（当前: ${arch || "空"}）`);
+        }
+
+        // 1) 首屏字数闸门
+        const l0 = ir.l0_pulse || {};
+        const vLen = countNonWs(l0.verdict);
+        const dLen = countNonWs(l0.delta);
+        const acts = Array.isArray(l0.actions) ? l0.actions : [];
+        if (!vLen) deduct("budget", 10, "SCHEMA_L0", "$.l0_pulse.verdict", "核心裁决 verdict 不能为空");
+        else if (vLen > 60) deduct("budget", 12, "LINT_BUDGET_VERDICT", "$.l0_pulse.verdict", `字数闸门拦截：verdict 去空白为 ${vLen} 字，超过硬上限 60 字`);
+
+        if (!dLen) deduct("budget", 8, "SCHEMA_L0", "$.l0_pulse.delta", "关键变化 delta 不能为空");
+        else if (dLen > 80) deduct("budget", 8, "LINT_BUDGET_DELTA", "$.l0_pulse.delta", `字数闸门拦截：delta 去空白为 ${dLen} 字，超过硬上限 80 字`);
+
+        if (!acts.length) deduct("budget", 8, "SCHEMA_L0", "$.l0_pulse.actions", "待拍板动作 actions 至少需 1 条");
+        else if (acts.length > 3) deduct("budget", 10, "LINT_BUDGET_ACTIONS", "$.l0_pulse.actions", `字数闸门拦截：actions 共 ${acts.length} 条，超过硬上限 3 条`);
+
+        // 2) 先行组织者与行话护盾
+        const hookLen = countNonWs(meta.schema_hook);
+        if (!hookLen) deduct("ttfi", 8, "SCHEMA_HOOK", "$.meta.schema_hook", "一句话日常类比 schema_hook 不能为空");
+        else if (hookLen > 45) deduct("ttfi", 9, "LINT_TTFI_HOOK", "$.meta.schema_hook", `TTFI 门禁拦截：schema_hook 为 ${hookLen} 字，超过硬上限 45 字`);
+
+        const gls = Array.isArray(ir.glossary) ? ir.glossary : [];
+        if (gls.length < 3) deduct("ttfi", 7, "LINT_JARGON_SHIELD", "$.glossary", `行话护盾至少需 3 条领域术语（当前 ${gls.length} 条）`);
+
+        // 3) L3 证据池与全链路锚点溯源
+        const evs = Array.isArray(ir.l3_evidence_index) ? ir.l3_evidence_index : [];
+        const evSet = new Set();
+        evs.forEach((ev) => { if (ev && ev.id) evSet.add(ev.id); });
+        if (!evs.length) deduct("grounding", 15, "SCHEMA_L3", "$.l3_evidence_index", "底层原始证据库 l3_evidence_index 不能为空");
+
+        const checkAid = (aid, path) => {
+          if (!aid || !evSet.has(aid)) {
+            deduct("grounding", 6, "LINT_GROUNDING_MISSING", path, `悬空锚点拦截：anchor_id "${aid || ""}" 在 l3_evidence_index 中不存在`);
+          }
+        };
+
+        // 4) Cowan 4±1 思维导图门禁
+        const mm = ir.mindmap || {};
+        const lenses = Array.isArray(mm.lenses) ? mm.lenses : [];
+        const minLenses = isClean ? 1 : 2;
+        if (lenses.length < minLenses) {
+          deduct("cowan", 10, "LINT_COWAN_LENSES", "$.mindmap.lenses", `多维导图至少需要 ${minLenses} 套视角切面`);
+        }
+        const walkMm = (node, npath) => {
+          if (!node || typeof node !== "object") return;
+          if (node.anchor_id) checkAid(node.anchor_id, npath + ".anchor_id");
+          if (Array.isArray(node.children)) {
+            if (node.children.length > 4) {
+              deduct("cowan", 14, "LINT_COWAN_CHUNK", npath + ".children", `Cowan 4-组块拦截：节点「${node.label || "?"}」直属子项达 ${node.children.length} 个（硬上限 4 个）`);
+            }
+            node.children.forEach((ch, ci) => walkMm(ch, `${npath}.children[${ci}]`));
+          }
+        };
+        lenses.forEach((l, li) => { if (l && l.root) walkMm(l.root, `$.mindmap.lenses[${li}].root`); });
+
+        // 5) 独立红队门禁
+        const l2 = ir.l2_critic_and_claims || {};
+        const claims = Array.isArray(l2.claims) ? l2.claims : [];
+        const objs = Array.isArray(l2.objections) ? l2.objections : [];
+        if (!isClean && objs.length < 2) {
+          deduct("redteam", 10, "LINT_REDTEAM_OBJECTIONS", "$.l2_critic_and_claims.objections", `独立红队至少需揭示 2 项致命漏洞（当前 ${objs.length} 项）`);
+        }
+        if (!claims.length) {
+          deduct("redteam", 8, "SCHEMA_L2", "$.l2_critic_and_claims.claims", "三色论断 claims 不能为空");
+        } else {
+          const allGreen = claims.length >= 2 && claims.every((c) => c && c.tier === "firsthand_green");
+          if (!isClean && allGreen) {
+            deduct("redteam", 9, "LINT_REDTEAM_ALL_GREEN", "$.l2_critic_and_claims.claims", "反自嗨拦截：严禁所有论断 100% 标为绿灯一手实证");
+          }
+          claims.forEach((c, ci) => { if (c) checkAid(c.anchor_id, `$.l2_critic_and_claims.claims[${ci}].anchor_id`); });
+        }
+
+        if (Array.isArray(ir.socratic_reflexes)) {
+          ir.socratic_reflexes.forEach((sr, si) => {
+            if (!sr) return;
+            if (countNonWs(sr.a) > 60) {
+              deduct("ttfi", 5, "LINT_SOCRATIC_LEN", `$.socratic_reflexes[${si}].a`, `灵魂追问直答超过 60 字上限`);
+            }
+            checkAid(sr.anchor_id, `$.socratic_reflexes[${si}].anchor_id`);
+          });
+        }
+
+        // 6) Mayer 分镜与母型主画布匹配
+        const dw = ir.director_walkthrough || {};
+        const beats = Array.isArray(dw.beats) ? dw.beats : [];
+        if (beats.length < 4 || beats.length > 5) {
+          deduct("mayer", 7, "SCHEMA_DIRECTOR", "$.director_walkthrough.beats", `总监分镜需为 4–5 幕（当前 ${beats.length} 幕）`);
+        } else {
+          beats.forEach((b, bi) => {
+            if (countNonWs(b.slide_headline) > 45) {
+              deduct("mayer", 5, "LINT_MAYER_HEADLINE", `$.director_walkthrough.beats[${bi}].slide_headline`, "分镜大字标题超过 45 字上限");
+            }
+            if (!countNonWs(b.executive_note)) {
+              deduct("mayer", 5, "SCHEMA_DIRECTOR", `$.director_walkthrough.beats[${bi}].executive_note`, "缺少静音速刷手记 executive_note");
+            }
+            checkAid(b.anchor_id, `$.director_walkthrough.beats[${bi}].anchor_id`);
+          });
+        }
+
+        const pc = ir.primary_canvas || {};
+        const reqCanvasKey = {
+          domain_onboarding: "known_unknown_bridge",
+          landscape: "value_chain",
+          competitive: "quadrant",
+          feasibility: "kill_funnel",
+          pitch_budget: "dupont_sandbox",
+          tradeoff_decision: "pareto_arena",
+          progress_pulse: "delta_board",
+          meeting_debrief: "subtext_decoder",
+        }[arch];
+        if (reqCanvasKey && !pc[reqCanvasKey]) {
+          deduct("mayer", 10, "SCHEMA_CANVAS", `$.primary_canvas.${reqCanvasKey}`, `母型 ${arch} 缺少专属画布主键 ${reqCanvasKey}`);
+        }
+
+        let rawScore = dims.reduce((acc, d) => acc + d.score, 0);
+        // 保持与生产体检一致的微调扣分观感（满合规约 96-98 分）
+        if (errors.length === 0 && vLen > 48) rawScore -= 2;
+        if (errors.length === 0 && hookLen > 36) rawScore -= 1;
+
+        const actWords = acts.reduce((s, a) => s + countNonWs(a && a.text), 0);
+        const l0Words = vLen + dLen + actWords;
+        const sourceWords = Number(meta.source_words) || 10000;
+        return {
+          ok: errors.length === 0,
+          total: Math.max(0, Math.min(100, rawScore)),
+          dims,
+          errors,
+          stats: {
+            l0Words,
+            sourceWords,
+            compRatio: Math.max(0, Math.min(99.9, (1 - l0Words / Math.max(sourceWords, 1)) * 100)).toFixed(2),
+          },
+        };
+      }
+
+      /* ===== 右栏 8 大母型专属可视化预览渲染 ===== */
+      function renderArchetypeMiniCanvas(ir) {
+        const arch = (ir.meta && ir.meta.archetype) || "";
+        const pc = ir.primary_canvas || {};
+
+        if (arch === "meeting_debrief" && pc.subtext_decoder) {
+          const sd = pc.subtext_decoder;
+          const bic = pc.ball_in_court || {};
+          const errata = (sd.asr_errata || []).map((e) => `<span class="badge badge-amber"><del>${esc(e.asr_wrong)}</del> → <strong>${esc(e.actual_term)}</strong></span>`).join(" ");
+          const rows = (sd.items || []).slice(0, 3).map((it) => `
+            <div style="padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);margin-top:8px;font-size:12.5px;">
+              <div style="font-weight:750;margin-bottom:4px;">${esc(it.speaker_tag)} <span class="badge" style="margin-left:4px;">${esc(it.anchor_id)}</span></div>
+              <div style="color:var(--text-muted);margin-bottom:4px;">原话：「${esc(it.surface_quote)}」</div>
+              <div style="color:var(--accent);margin-bottom:3px;"><strong>潜台词：</strong>${esc(it.subtext)}</div>
+              <div style="color:var(--green);"><strong>破法：</strong>${esc(it.counter_play)}</div>
+            </div>
+          `).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 会谈潜台词解码与球权舱</span><span class="badge badge-accent">meeting_debrief</span></div>
+              ${errata ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">${errata}</div>` : ""}
+              ${rows}
+              ${bic.status_banner ? `<div style="margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12.5px;font-weight:650;">球权状态：${esc(bic.status_banner)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        if (arch === "domain_onboarding" && pc.unit_anatomy) {
+          const slices = pc.unit_anatomy.slices || [];
+          const palette = ["#2563EB", "#D97706", "#7C3AED", "#DC2626", "#0891B2", "#059669"];
+          const bar = slices.map((s, i) => `<div style="flex:${Math.max(8, Number(s.share_pct)||10)} 1 0%;background:${s.kind === "profit" ? "#059669" : palette[i % palette.length]};color:#fff;font-size:11px;font-weight:700;padding:6px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;" title="${esc(s.label)} ${s.share_pct}%">${esc(s.label)} ${s.share_pct}%</div>`).join("");
+          const sects = ((pc.sect_compass && pc.sect_compass.sects) || []).slice(0, 4).map((st) => `<span class="badge">${esc(st.name)}</span>`).join(" ");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · ${esc(pc.unit_anatomy.unit_label || "单笔瀑布与门派罗盘")}</span><span class="badge badge-accent">domain_onboarding</span></div>
+              <div class="wf-mini-bar">${bar}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${sects}</div>
+            </div>
+          `;
+        }
+
+        if (arch === "competitive" && pc.quadrant) {
+          const q = pc.quadrant;
+          const preset = (q.axes_presets && q.axes_presets[0]) || { x_label: "X", y_label: "Y" };
+          const pts = (q.players || []).map((p) => {
+            const cx = 36 + (Math.min(100, Math.max(0, Number(p.x)||50)) / 100) * 340;
+            const cy = 176 - (Math.min(100, Math.max(0, Number(p.y)||50)) / 100) * 144;
+            const anchor = cx > 280 ? "end" : "start";
+            const dx = cx > 280 ? -10 : 10;
+            return `<g><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.is_us ? 7.5 : 5.5}" fill="${p.is_us ? "var(--green)" : "var(--accent)"}" /><text x="${(cx + dx).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="${p.is_us ? "800" : "600"}" fill="var(--text)">${esc(p.name)}</text></g>`;
+          }).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 2×2 生态位象限（${esc(preset.x_label)} × ${esc(preset.y_label)}）</span><span class="badge badge-accent">competitive</span></div>
+              <svg viewBox="0 0 420 200" style="width:100%;height:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+                <line x1="206" y1="18" x2="206" y2="182" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+                <line x1="26" y1="104" x2="394" y2="104" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+                ${pts}
+              </svg>
+            </div>
+          `;
+        }
+
+        if (arch === "landscape" && pc.value_chain) {
+          const stages = (pc.value_chain.stages || []).map((s) => `
+            <div style="flex:${Math.max(12, Number(s.pool_weight)||18)} 1 110px;padding:9px 10px;border-radius:8px;border:1px solid ${s.highlight ? "var(--green)" : "var(--border)"};background:${s.highlight ? "var(--green-bg)" : "var(--surface)"};font-size:12px;">
+              <div style="font-weight:750;">${s.highlight ? "★ " : ""}${esc(s.name)}</div>
+              <div class="num" style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">毛利 ${s.margin_pct}% · 池宽 ${s.pool_weight}%</div>
+            </div>
+          `).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 价值链利润池阶梯</span><span class="badge badge-accent">landscape</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">${stages}</div>
+            </div>
+          `;
+        }
+
+        if (arch === "feasibility" && pc.kill_funnel) {
+          const gates = (pc.kill_funnel.gates || []).slice(0, 5).map((g, gi) => {
+            const wPct = Math.max(68, 100 - gi * 7);
+            const cls = g.status === "blocked" ? "badge-red" : g.status === "conditional" ? "badge-amber" : "badge-green";
+            return `<div style="width:${wPct}%;margin:0 auto 6px;padding:7px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;"><strong>G${g.order} · ${esc(g.name)}</strong><span class="badge ${cls}">${esc(g.status)}</span></div>`;
+          }).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 一票否决生死漏斗</span><span class="badge badge-accent">feasibility</span></div>
+              ${gates}
+            </div>
+          `;
+        }
+
+        if (arch === "pitch_budget" && pc.dupont_sandbox) {
+          const sb = pc.dupont_sandbox;
+          const inps = (sb.inputs || []).map((i) => `<span class="badge num">${esc(i.label)}: ${i.default}${esc(i.unit)}</span>`).join(" ");
+          const gates = (pc.stage_gates || []).slice(0, 3).map((g) => `<div style="padding:7px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--border);font-size:12px;"><strong>${esc(g.stage)}</strong> · <span class="num" style="color:var(--accent);">${esc(g.cash_cap)}</span></div>`).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 杜邦驱动树与 Stage-Gate 锁仓</span><span class="badge badge-accent">pitch_budget</span></div>
+              <div style="font-size:12px;font-family:var(--font-mono);margin-bottom:8px;color:var(--accent);">${esc((sb.driver_tree && sb.driver_tree.formula_display) || sb.title)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">${inps}</div>
+              <div style="display:grid;gap:6px;">${gates}</div>
+            </div>
+          `;
+        }
+
+        if (arch === "tradeoff_decision" && pc.pareto_arena) {
+          const pa = pc.pareto_arena;
+          const crits = pa.criteria || [];
+          let wSum = 0;
+          crits.forEach((c) => { wSum += Number(c.default_weight || 1); });
+          const ranked = (pa.options || []).map((o) => {
+            let sc = 0;
+            crits.forEach((c) => { sc += (Number((o.scores || {})[c.id] || 0) * Number(c.default_weight || 1)) / Math.max(wSum, 1); });
+            return { name: o.name, pts: (sc * 10).toFixed(1) };
+          }).sort((a, b) => Number(b.pts) - Number(a.pts));
+          const rows = ranked.slice(0, 4).map((r, ri) => `
+            <div style="margin-bottom:7px;font-size:12.5px;">
+              <div style="display:flex;justify-content:space-between;"><strong>${ri === 0 ? "★ #1 " : "#" + (ri + 1) + " "}${esc(r.name)}</strong><span class="num" style="font-weight:750;">${r.pts} 分</span></div>
+              <div class="dim-bar" style="height:7px;"><div class="dim-fill" style="width:${Math.min(100, Number(r.pts))}%;background:${ri === 0 ? "var(--green)" : "var(--accent)"};"></div></div>
+            </div>
+          `).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 动态权重帕累托赛马榜</span><span class="badge badge-accent">tradeoff_decision</span></div>
+              ${rows}
+            </div>
+          `;
+        }
+
+        if (arch === "progress_pulse" && pc.delta_board) {
+          const db = pc.delta_board;
+          const ds = (db.deltas || []).slice(0, 3).map((d) => `<div style="padding:8px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--border);font-size:12px;"><strong>${esc(d.metric)}</strong>：<span style="color:var(--text-muted);">${esc(d.before)}</span> → <span style="color:var(--accent);font-weight:700;">${esc(d.after)}</span></div>`).join("");
+          return `
+            <div class="pv-section">
+              <div class="pv-sec-title"><span>母型专属画布 · 异常差分看板（已静音 ${(db.green_items||[]).length} 项绿灯）</span><span class="badge badge-accent">progress_pulse</span></div>
+              <div style="display:grid;gap:6px;">${ds}</div>
+            </div>
+          `;
+        }
+
+        return "";
+      }
+
+      function renderLivePreview(ir, lintRes) {
+        const root = document.getElementById("live-preview-root");
+        const meta = ir.meta || {};
+        const l0 = ir.l0_pulse || {};
+        const arch = meta.archetype || "pitch_budget";
+        const actsHtml = (l0.actions || []).map((a) => `
+          <li style="margin-bottom:5px;font-size:13px;">
+            <span class="badge ${a.urgency === "high" ? "badge-red" : ""}" style="margin-right:5px;">${a.urgency === "high" ? "立即拍板" : "跟踪"}</span>
+            ${esc(a.text)}
+          </li>
+        `).join("");
+
+        const lenses = (ir.mindmap && ir.mindmap.lenses) || [];
+        const curLens = lenses[state.previewLensIdx] || lenses[0];
+        const mmBranches = (curLens && curLens.root && curLens.root.children)
+          ? curLens.root.children.map((br) => {
+              const kidCnt = Array.isArray(br.children) ? br.children.length : 0;
+              const overCowan = kidCnt > 4;
+              return `
+                <div style="padding:8px 11px;border-radius:8px;background:var(--surface);border:1px solid ${overCowan ? "var(--red)" : "var(--border)"};font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span><strong>${esc(br.label)}</strong> ${br.scent ? `<span style="color:var(--text-muted);font-size:11.5px;">(${esc(br.scent)})</span>` : ""}</span>
+                  <span class="badge ${overCowan ? "badge-red" : ""} num">${kidCnt} 子项</span>
+                </div>
+              `;
+            }).join("")
+          : '<div style="font-size:12.5px;color:var(--text-muted);">未配置思维导图分支</div>';
+
+        const lensSwitchBtns = lenses.map((l, idx) => `<button type="button" class="btn-ghost" data-pv-lens="${idx}" style="min-height:44px;padding:0 12px;font-size:12px;${idx === state.previewLensIdx ? "border-color:var(--accent);color:var(--accent);" : ""}">${esc(l.label)}</button>`).join("");
+
+        root.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-accent">${esc(ARCH_NAMES[arch] || arch)}</span>
+              <span class="badge num">Brief IR v${esc(ir.schema_version || "1.6")}</span>
+            </div>
+            <span class="badge ${lintRes.ok ? "badge-green" : "badge-red"} num">首屏 ${lintRes.stats.l0Words} 字 · 压缩率 ${lintRes.stats.compRatio}%</span>
+          </div>
+
+          <h2 style="margin:4px 0 0;font-size:19px;line-height:1.3;">${esc(meta.title || "未命名简报")}</h2>
+          <div class="pv-hook"><strong>生活锚点（${countNonWs(meta.schema_hook)}/45字）：</strong>${esc(meta.schema_hook || "")}</div>
+
+          <div class="pv-verdict-card">
+            <div style="font-size:11.5px;font-weight:750;color:var(--accent);">定海神针裁决 · VERDICT（${countNonWs(l0.verdict)}/60字）</div>
+            <p class="pv-verdict-txt">${esc(l0.verdict || "")}</p>
+            <div style="font-size:13px;color:var(--text-secondary);padding-top:8px;border-top:1px dashed var(--border);">
+              <strong style="color:var(--amber);">唯一关键变化（${countNonWs(l0.delta)}/80字）：</strong>${esc(l0.delta || "")}
+            </div>
+          </div>
+
+          ${renderArchetypeMiniCanvas(ir)}
+
+          <div class="pv-section">
+            <div class="pv-sec-title">
+              <span>Cowan 4±1 思维导图骨架预览</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">${lensSwitchBtns}</div>
+            </div>
+            <div style="display:grid;gap:6px;">${mmBranches}</div>
+          </div>
+
+          <div class="pv-section">
+            <div class="pv-sec-title"><span>待拍板动作清单（${(l0.actions || []).length}/3条）</span></div>
+            <ul style="margin:0;padding-left:18px;">${actsHtml}</ul>
+          </div>
+
+          <div class="pv-section" style="margin-bottom:0;">
+            <div class="pv-sec-title">
+              <span>本地一键生产编译命令（纯 Python 标准库）</span>
+              <button type="button" class="btn-ghost" id="copy-cli-btn" style="min-height:44px;padding:0 12px;font-size:12px;">复制 CLI 命令</button>
+            </div>
+            <div class="cli-box" id="cli-cmd-text">python3 compiler/compile_brief.py --input custom_brief.ir.json --output custom_brief.html --strict</div>
+          </div>
+        `;
+      }
+
+      function evaluateAndRender() {
+        const raw = editorEl.value;
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (err) {
+          document.getElementById("lint-score-val").textContent = "0";
+          document.getElementById("lint-score-val").style.color = "var(--red)";
+          const sb = document.getElementById("lint-status-badge");
+          sb.className = "badge badge-red";
+          sb.textContent = "JSON 语法错误";
+          document.getElementById("lint-issues-box").innerHTML = `<div class="issue-row issue-err"><strong>JSON_PARSE_ERROR：</strong>${esc(err.message)}</div>`;
+          return;
+        }
+
+        const res = lintBriefIrInBrowser(parsed);
+        const scoreEl = document.getElementById("lint-score-val");
+        scoreEl.textContent = String(res.total);
+        scoreEl.style.color = res.ok ? "var(--green)" : "var(--red)";
+
+        const badgeEl = document.getElementById("lint-status-badge");
+        if (res.ok) {
+          badgeEl.className = "badge badge-green";
+          badgeEl.textContent = "LINT PASS · 符合 10x 出版门禁";
+        } else {
+          badgeEl.className = "badge badge-red";
+          badgeEl.textContent = `LINT BLOCKED · ${res.errors.length} 项硬门禁拦截`;
+        }
+
+        document.getElementById("lint-meta-summary").innerHTML = `原稿 <strong class="num">${res.stats.sourceWords.toLocaleString("zh-CN")}</strong> 字<br/>L0 <strong class="num">${res.stats.l0Words}</strong> 字`;
+
+        document.getElementById("lint-dims-grid").innerHTML = res.dims.map((d) => {
+          const pct = Math.round((d.score / d.max) * 100);
+          const col = pct === 100 ? "var(--green)" : pct >= 60 ? "var(--amber)" : "var(--red)";
+          return `
+            <div class="dim-item">
+              <div style="display:flex;justify-content:space-between;font-weight:650;">
+                <span>${esc(d.name)}</span>
+                <span class="num" style="color:${col};">${d.score}/${d.max}</span>
+              </div>
+              <div class="dim-bar"><div class="dim-fill" style="width:${pct}%;background:${col};"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("lint-issues-box").innerHTML = res.ok
+          ? `<div class="issue-row issue-ok">✓ 全部 6 大认知负荷硬门禁校验通过（0 阻断错误 · 100% 锚点溯源闭环）</div>`
+          : res.errors.map((e) => `<div class="issue-row issue-err"><strong>[${esc(e.code)}]</strong> <code>${esc(e.path)}</code> — ${esc(e.msg)}</div>`).join("");
+
+        renderLivePreview(parsed, res);
+      }
+
+      let debounceTimer = null;
+      editorEl.addEventListener("input", () => {
+        updateLineNumbers();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(evaluateAndRender, 50);
+      });
+
+      document.addEventListener("click", (e) => {
+        const pBtn = e.target.closest("[data-preset-idx]");
+        if (pBtn) {
+          loadPreset(Number(pBtn.dataset.presetIdx));
+          return;
+        }
+
+        const lensBtn = e.target.closest("[data-pv-lens]");
+        if (lensBtn) {
+          state.previewLensIdx = Number(lensBtn.dataset.pvLens) || 0;
+          evaluateAndRender();
+          return;
+        }
+
+        if (e.target.closest("#inject-violation-btn")) {
+          try {
+            const cur = JSON.parse(editorEl.value);
+            cur.l0_pulse = cur.l0_pulse || {};
+            cur.l0_pulse.verdict = "这是一条故意写得极长无比、充斥着正确废话与多头修饰、严重超出六十个非空白字符硬上限从而触发首屏认知预算阻断闸门的违规核心裁决测试文本示例！";
+            if (cur.mindmap && cur.mindmap.lenses && cur.mindmap.lenses[0] && cur.mindmap.lenses[0].root) {
+              const r = cur.mindmap.lenses[0].root;
+              r.children = (r.children || []).slice(0, 4);
+              while (r.children.length < 5) {
+                r.children.push({ id: "overflow-" + r.children.length, label: "超载第 " + (r.children.length + 1) + " 分支（突破 Cowan 4 组块上限）", anchor_id: "ev-ghost-999" });
+              }
+            }
+            editorEl.value = JSON.stringify(cur, null, 2);
+            updateLineNumbers();
+            evaluateAndRender();
+          } catch (_e) {}
+          return;
+        }
+
+        if (e.target.closest("#restore-preset-btn")) {
+          loadPreset(state.presetIdx);
+          return;
+        }
+
+        if (e.target.closest("#format-json-btn")) {
+          try {
+            const obj = JSON.parse(editorEl.value);
+            editorEl.value = JSON.stringify(obj, null, 2);
+            updateLineNumbers();
+            evaluateAndRender();
+          } catch (_e) {}
+          return;
+        }
+
+        if (e.target.closest("#download-ir-btn")) {
+          const blob = new Blob([editorEl.value], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const arch = (PRESETS[state.presetIdx] && PRESETS[state.presetIdx].archetype) || "custom";
+          a.href = url;
+          a.download = `brief_${arch}_v16.ir.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1200);
+          return;
+        }
+
+        if (e.target.closest("#copy-cli-btn")) {
+          const txt = document.getElementById("cli-cmd-text").textContent;
+          const btn = document.getElementById("copy-cli-btn");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => { btn.textContent = "✓ 已复制命令"; });
+          } else {
+            btn.textContent = "✓ 已就绪";
+          }
+          return;
+        }
+
+        if (e.target.closest("#theme-toggle")) {
+          const root = document.documentElement;
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          document.getElementById("theme-toggle").textContent = next === "dark" ? "浅色" : "暗色";
+        }
+      });
+
+      loadPreset(0);
+    })();
+  </script>
+</body>
+</html>

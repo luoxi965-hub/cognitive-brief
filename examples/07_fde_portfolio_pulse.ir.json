@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.6",
+  "meta": {
+    "title": "跨项目 CEO 早会异常差分看板 · 四大业务板块周度脉搏与红线批复",
+    "subtitle": "省物联 2.0 × 国潮桌宠舱 AI 潮玩 × 跨境美元微 SaaS × 区块链合规储备｜125,812 字四大主案一手事实 v1.5 统合版",
+    "kind": "decision",
+    "archetype": "progress_pulse",
+    "schema_hook": "就像早班机长看异常告警屏：绿灯巡航全静音，只亮三处航向跃迁与两道红线。",
+    "source_words": 125812,
+    "generated_at": "2026-12-31",
+    "roles": [
+      {
+        "id": "ceo",
+        "label": "创始人 / 早会 60 秒集中批复视角",
+        "focus": "静音略过 4 项已封板稳态绿灯，1 分钟内审阅本周 3 项实质性航向跃迁（Delta）并批复 2 道防垫资/防抢跑现金红线"
+      },
+      {
+        "id": "cos",
+        "label": "幕僚长 / 跨项目资源调度视角",
+        "focus": "统筹 FDE 工程算力与 ≤10 万总风险敞口分配，监督各线严格按 Stage-Gate 验证尺推进，零越界偷跑"
+      }
+    ],
+    "source_files": [
+      "corpus/07_multi_project_portfolio/source_doc_01.md",
+      "corpus/07_multi_project_portfolio/source_doc_02.md",
+      "corpus/07_multi_project_portfolio/source_doc_03.md",
+      "corpus/07_multi_project_portfolio/source_doc_04.md",
+      "corpus/07_multi_project_portfolio/source_doc_05.md",
+      "corpus/07_multi_project_portfolio/source_doc_06.md",
+      "corpus/07_multi_project_portfolio/source_doc_07.md",
+      "corpus/07_multi_project_portfolio/source_doc_08.md"
+    ]
+  },
+  "glossary": [
+    {
+      "term": "异常差分管理",
+      "aliases": [
+        "Management by Exception",
+        "绿灯静音"
+      ],
+      "plain_explain": "高管早会只消费「偏离预期的风险阻塞」与「改变赔率的关键跃迁（Delta）」，按计划稳态推进的绿灯项一律折叠静音。",
+      "why_it_matters": "将跨 4 个项目近 28 万字周报压缩为 60 秒批复动作，把创始人工作记忆 100% 留给生死闸门。"
+    },
+    {
+      "term": "Stage-Gate现金锁仓",
+      "aliases": [
+        "分期止损闸门",
+        "零抢跑禁令"
+      ],
+      "plain_explain": "所有新业务首阶段均锁死极小验证敞口（国潮桌宠 Gate 1 ≤¥1.2 万、跨境池 1 ≤¥8,000），未拿真数据/真回款前严禁解锁重资产池。",
+      "why_it_matters": "即便两条创新线同时试错失败，合计最大现金回撤亦严格封顶在 2 万元以内。"
+    },
+    {
+      "term": "v3.0-Pro双步验收",
+      "aliases": [
+        "省物联v3.0-Pro"
+      ],
+      "plain_explain": "省物联 2.0 主力纯软交付包（31 人天，单线报备底价 ¥7.8 万）：前 10 工作日先验高感知指挥舱，再验红区离线底座。",
+      "why_it_matters": "是当前四条线中唯一能最快带来确定性政企大额正向现金流的 B 端压舱石业务。"
+    },
+    {
+      "term": "架构B2双厂解耦",
+      "aliases": [
+        "架构B2",
+        "深莞双厂拆单"
+      ],
+      "plain_explain": "国潮桌宠舱定型的 1.28\" 真圆屏头核 + 85°C 超容底座（深圳厂 ¥97.5）与无源透传皮肤（东莞厂 ¥21.5）拆单制造方案。",
+      "why_it_matters": "砍掉 30%–45% 转包加价并备好 300 套硅胶复模退路，使硬件试错从高危赌博变为可控期权。"
+    },
+    {
+      "term": "跨店履约黑名单",
+      "aliases": [
+        "路径2B微SaaS",
+        "防骗样插件"
+      ],
+      "plain_explain": "跨境赛道 Arena 83 分夺冠方向：切 $49–$129/月 Shopify/TTS 达人寄样防白嫖与签收催稿，沉淀跨百店脱敏信用数据。",
+      "why_it_matters": "既吃 Shopify 前 $100 万 0% 抽成红利，又防住海外技术店主用 Claude Code 自写脚本替代。"
+    },
+    {
+      "term": "双红线物理隔离",
+      "aliases": [
+        "发币与L0双隔离"
+      ],
+      "plain_explain": "区块链线严守银发〔2026〕42 号文境内零发币/零做市；省物联线严守联盟发起人文档一第 5.4 节 L0 国家秘密拒收与零海外 API。",
+      "why_it_matters": "两条刑事与保密高压线已前置封板，确保全盘创新绝不触碰底线系统性风险。"
+    },
+    {
+      "term": "真钱验证尺",
+      "aliases": [
+        "Day 30三店付费",
+        "自然流求购尺"
+      ],
+      "plain_explain": "严禁用免费点赞自嗨代替商业验证：跨境看 Day 30 是否收齐 ≥3 家海外店主美元付款；潮玩看 4 集零投流完播与求购私信。",
+      "why_it_matters": "用最冷酷的真金白银信号决定是加注还是无伤止损切换退路。"
+    },
+    {
+      "term": "甲方直采H1",
+      "aliases": [
+        "零硬件过账"
+      ],
+      "plain_explain": "省物联红区推理主机 H1（¥2.8–3.2 万）强制由甲方直接采购，我方不垫资、不过账硬件低毛利流水。",
+      "why_it_matters": "保护公司有限现金池不被 B 端硬件采购占压。"
+    }
+  ],
+  "l0_pulse": {
+    "verdict": "四线一盘棋：省物联收预付赚现金压舱，潮玩与跨境微SaaS严守首关≤2万轻验尺，区块链红区封存。",
+    "delta": "本周完成省物联¥7.8万双步案、潮玩架构B2(¥121)与跨境83分防骗样插件三大收敛；拦截无预付进场与提前开模注册两处抢跑隐患。",
+    "actions": [
+      {
+        "id": "fp-act-1",
+        "text": "批复省物联 2.0 进场铁闸：单线报备 ¥7.8 万底价，未收齐 ≥50%–60% 现金预付款及未跑完 6 项核查前严禁驻场，H1 主机一律甲方直采。",
+        "urgency": "high",
+        "roles": [
+          "ceo",
+          "cos"
+        ]
+      },
+      {
+        "id": "fp-act-2",
+        "text": "批复双创新线零重资产禁令：潮玩 Gate 1（≤¥1.2 万）仅放行 4 集短视频+5 厂零成本 RFQ+商标盲查；跨境池 1（≤¥8,000）未满 3 付费店禁注册海外公司。",
+        "urgency": "high",
+        "roles": [
+          "ceo",
+          "cos"
+        ]
+      },
+      {
+        "id": "fp-act-3",
+        "text": "锁定 FDE 研发排期优先级：优先保障省物联预付到账后的 10 天指挥舱亮灯，并行复用既有达人搜寻器底座在 20 天内搭出防骗样 MVP。",
+        "urgency": "medium",
+        "roles": [
+          "cos"
+        ]
+      }
+    ],
+    "role_verdicts": {
+      "ceo": {
+        "verdict": "B端靠省物联¥7.8万纯软现金单造血；C端/出海双期权首月合计风险敞口锁死≤2万，不达真钱尺绝不追加一分重资产。",
+        "delta": "4项合规与内容底盘已稳态绿灯归档；今天早会只需在下方2张红色边界预警卡上拍板签字即可收工。",
+        "focus_tip": "顶部 4 项绿灯稳态已为您静音折叠，直接审阅主舞台 3 项周度 Delta 与 2 项红色防抢跑阻塞点。"
+      },
+      "cos": {
+        "verdict": "算力按「现金压舱（省物联）> 美元复利（跨境2B）> 内容期权（潮玩Gate1）> 封存（区块链）」四级调度。",
+        "delta": "三大工程死角（飞书Meego席位死锁、潮玩1.54寸方屏与锂电上车、跨境铺货与纯UI插件被AI自建替代）本周已全部完成技术拆雷。",
+        "focus_tip": "点击「一键批示同意执行」后可直接导出 8 行微信早会决议发至各业务线主理人。"
+      }
+    }
+  },
+  "primary_canvas": {
+    "delta_board": {
+      "title": "四大业务板块周度异常差分看板（125,812 字核心主案实时收敛）",
+      "description": "严格遵循异常管理原则：无偏差绿灯项全部折叠入顶部静音舱，主舞台仅呈现改变商业赔率的 3 项实质跃迁与 2 道红线批示。",
+      "green_items": [
+        {
+          "label": "【区块链出海线】42 号文刑事红区物理隔离已封板",
+          "note": "境内团队 100% 剥离发币/ICO/做市/资金归集 5 条红线，仅保留纯境外主体 B2B RWA 技术服务合规预案作远期储备，本周零人力消耗。"
+        },
+        {
+          "label": "【国潮桌宠舱】首发 4 神人物圣经 V2.0 与去迷信红线词库就绪",
+          "note": "确立纯国潮职场解压文创定位，禁绝算命/开光/保发财词条，AI 算力包统一命名「灵气值/元气语聊包」。"
+        },
+        {
+          "label": "【省物联 2.0】称谓纪律与 L0 国家秘密拒收条款全员对齐",
+          "note": "定稿全文统一称「联盟发起人」、零虚职头衔，合同明确写入文档一第 5.4 节 L0 国家秘密拒收与零海外大模型 API。"
+        },
+        {
+          "label": "【跨境知识库】0→1 四道墙与 $100 订单剥皮模型标准化入库",
+          "note": "海关清关/跨洋物流/外汇结汇/TRO 冻结四大认知脚手架与五大灰产劝退清单已完成团队对齐。"
+        }
+      ],
+      "deltas": [
+        {
+          "metric": "省物联 2.0 · 协同架构与报价模型定型",
+          "before": "Meego跨企死锁+单步重交付",
+          "after": "v3.0-Pro双步案(底价¥7.8万)",
+          "direction": "up",
+          "magnitude_pct": 86,
+          "impact": "拆穿 ¥80/人/月席位死锁，改用单租户脱敏网关+免装 H5；剥离 H1 主机由甲方直采，锁定 75%+ 纯软高毛利现金流。"
+        },
+        {
+          "metric": "国潮桌宠舱 · 硬件堆叠纠偏与开模敞口砍半",
+          "before": "1.54\"方屏大头+四神模¥12万",
+          "after": "架构B2真圆屏+整机¥121",
+          "direction": "up",
+          "magnitude_pct": 79,
+          "impact": "下移 85°C 2S 超容至底座留足 4cc 音腔，深莞双厂拆单压住内胆 ¥97.5，并备妥 300 套 ≤¥8,000 硅胶复模免钢模退路。"
+        },
+        {
+          "metric": "跨境出海 · 六路径 Arena 赛马收敛至唯一主刀",
+          "before": "6条路径发散(代发仅15分)",
+          "after": "2B防骗样微SaaS(83分夺冠)",
+          "direction": "up",
+          "magnitude_pct": 83,
+          "impact": "淘汰一件代发与国内 RMB 工具，切 $49–$129/月达人寄样防白嫖+跨店履约黑名单，吃 Shopify 前 $100 万 0% 抽成红利。"
+        }
+      ],
+      "blockers": [
+        {
+          "id": "fp-blk-1",
+          "title": "省物联 2.0 防“无预付提前驻场 / 垫买硬件 / 期权抵开发费”红线闸门",
+          "owner": "商务与交付总负责（架构与战略组）",
+          "severity": "critical",
+          "deviation": "政企联盟推进中极易面临“先派人免费搭环境买服务器演示、合同走完再补款或拿一期股权抵扣”的口头施压，一旦松口将锁死 31 人天与 3 万现金。",
+          "decision_needed": "创始人批示焊死：只对渠方单点报 ¥7.8 万底价；未收齐 ≥50%–60% 首笔现金且未闭环 6 项前置核查前严禁进场开发；H1 主机必须甲方直采。",
+          "anchor_id": "FP-E1"
+        },
+        {
+          "id": "fp-blk-2",
+          "title": "潮玩与跨境双创新线防“未过真钱/自然流验证尺提前投重资产”抢跑禁令",
+          "owner": "增长与产品主理人（运营总监/内容总监/总架构师）",
+          "severity": "critical",
+          "deviation": "供应链与选品方案成型后，执行端易产生惯性冲动：在首批 4 集短视频自然流未达标前急付打样模具费，或在未收 3 家海外店真钱前先花 ¥1.2 万办美国公司。",
+          "decision_needed": "创始人批示双线锁仓：国潮桌宠 Gate 1 锁 ≤¥1.2 万（本周仅发零成本 RFQ 与商标盲查）；跨境池 1 锁 ≤¥8,000（Day 30 不满 3 家付费店立停切路径 1B）。",
+          "anchor_id": "FP-E3"
+        }
+      ]
+    }
+  },
+  "mindmap": {
+    "title": "跨项目投资组合治理 · 双切面空间思维导图（点击展开 · Cowan ≤4 分支）",
+    "lenses": [
+      {
+        "id": "lens-capital",
+        "label": "按现金造血与风险敞口分配解构",
+        "focus": "看清 B 端现金牛如何护航两条 ≤1 万首关成本的高赔率增长期权",
+        "root": {
+          "id": "mm-fp-r1",
+          "label": "四业务板块组合治理棋盘",
+          "children": [
+            {
+              "id": "fc-1",
+              "label": "现金压舱石：省物联2.0纯软交付(底价¥7.8万)",
+              "polarity": "+",
+              "scent": "首笔≥50%预付 · 零垫资",
+              "tier": "firsthand_green",
+              "weight_pct": 90,
+              "anchor_id": "FP-E1",
+              "children": [
+                {
+                  "id": "fc-1-1",
+                  "label": "31人天三层解耦双步验收，对外撑起¥14.8–16.8万总包锚点",
+                  "polarity": "+",
+                  "scent": "10工作日先亮灯指挥舱",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E1"
+                },
+                {
+                  "id": "fc-1-2",
+                  "label": "甲方直采H1主机(¥2.8-3.2万)，二期向车联网/中医药复制",
+                  "polarity": "+",
+                  "scent": "纯软毛利75%+",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E1"
+                }
+              ]
+            },
+            {
+              "id": "fc-2",
+              "label": "美元复利主刀：跨境Shopify/TTS防骗样微SaaS(83分)",
+              "polarity": "+",
+              "scent": "池1锁≤¥8,000 · 85%毛利",
+              "tier": "firsthand_green",
+              "weight_pct": 88,
+              "anchor_id": "FP-E3",
+              "children": [
+                {
+                  "id": "fc-2-1",
+                  "label": "切$49-$129/月寄样防白嫖+跨店黑名单，吃百万美元0%抽成",
+                  "polarity": "+",
+                  "scent": "防Claude Code自建替代",
+                  "tier": "external_amber",
+                  "anchor_id": "FP-E3"
+                },
+                {
+                  "id": "fc-2-2",
+                  "label": "Day 30不满3家真钱付费店立停，无伤切73分路径1B保84%本金",
+                  "polarity": "+",
+                  "scent": "未收钱禁办¥1.2万海外主体",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E3"
+                }
+              ]
+            },
+            {
+              "id": "fc-3",
+              "label": "爆款消费期权：国潮桌宠舱AI潮玩(Gate1锁≤¥1.2万)",
+              "polarity": "+",
+              "scent": "1K整机¥121 · 毛利67.2%",
+              "tier": "firsthand_green",
+              "weight_pct": 82,
+              "anchor_id": "FP-E2",
+              "children": [
+                {
+                  "id": "fc-3-1",
+                  "label": "先发4集零投流视频验完播与求购尺，本周仅发零成本5厂RFQ",
+                  "polarity": "+",
+                  "scent": "不达标绝不付打样开模费",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E2"
+                },
+                {
+                  "id": "fc-3-2",
+                  "label": "架构B2车规85°C零锂电+深莞双厂拆单+300套硅胶复模退路",
+                  "polarity": "+",
+                  "scent": "总风险敞口锁死≤10万",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E2"
+                }
+              ]
+            },
+            {
+              "id": "fc-4",
+              "label": "合规封存储备：区块链数据出海B2B技术隔离案",
+              "polarity": "·",
+              "scent": "零人力占用 · 红线封板",
+              "tier": "firsthand_green",
+              "weight_pct": 45,
+              "anchor_id": "FP-E4",
+              "children": [
+                {
+                  "id": "fc-4-1",
+                  "label": "严守42号文境内禁碰发币/做市/归集，仅留纯境外合规框架备查",
+                  "polarity": "+",
+                  "scent": "刑事风险清零",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "lens-guardrail",
+        "label": "按创始人红线闸门与防失控机制重构",
+        "focus": "任何一条业务线踩中即刻熔断的 4 道公司级安全护栏",
+        "root": {
+          "id": "mm-fp-r2",
+          "label": "公司级四大熔断护栏",
+          "children": [
+            {
+              "id": "fg-1",
+              "label": "现金流护栏：B端禁无预付驻场，C端禁越关投重资产",
+              "polarity": "⚡",
+              "scent": "最大回撤硬封顶",
+              "tier": "assumption_red",
+              "weight_pct": 95,
+              "anchor_id": "FP-E1",
+              "children": [
+                {
+                  "id": "fg-1-1",
+                  "label": "省物联未见50%-60%首付款绝不进场、绝不代垫H1硬件款",
+                  "polarity": "-",
+                  "scent": "拒一期股权抵开发费",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E1"
+                },
+                {
+                  "id": "fg-1-2",
+                  "label": "潮玩未过自然流尺不开模，跨境未见3店真钱不设海外主体",
+                  "polarity": "-",
+                  "scent": "首月双线试错上限≤2万",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E3"
+                }
+              ]
+            },
+            {
+              "id": "fg-2",
+              "label": "法律与保密护栏：刑事发币与L0国家秘密双物理熔断",
+              "polarity": "-",
+              "scent": "底线风险零容忍",
+              "tier": "firsthand_green",
+              "weight_pct": 96,
+              "anchor_id": "FP-E4",
+              "children": [
+                {
+                  "id": "fg-2-1",
+                  "label": "严守银发42号文与九部委通知，境内团队零触币零做市",
+                  "polarity": "-",
+                  "scent": "穿透式管辖红线",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E4"
+                },
+                {
+                  "id": "fg-2-2",
+                  "label": "省物联严守文档一5.4节L0拒收与零海外API，潮玩前置AI登记",
+                  "polarity": "+",
+                  "scent": "全栈合规留痕",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E1"
+                }
+              ]
+            },
+            {
+              "id": "fg-3",
+              "label": "供应链与产品护栏：禁锂电上车与禁碰高法责HTS报关",
+              "polarity": "-",
+              "scent": "消灭无限连带赔偿",
+              "tier": "firsthand_green",
+              "weight_pct": 85,
+              "anchor_id": "FP-E2",
+              "children": [
+                {
+                  "id": "fg-3-1",
+                  "label": "潮玩锁死85°C 2S车规超容四重保护+14+成人电子摆件定位",
+                  "polarity": "+",
+                  "scent": "零起火与零童玩3C卡壳",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E2"
+                },
+                {
+                  "id": "fg-3-2",
+                  "label": "跨境SaaS禁碰HTS海关编码自动申报与实物囤货代发",
+                  "polarity": "-",
+                  "scent": "避开CBP罚单与压货爆仓",
+                  "tier": "external_amber",
+                  "anchor_id": "FP-E3"
+                }
+              ]
+            },
+            {
+              "id": "fg-4",
+              "label": "商务与组织护栏：单点报价纪律与工程算力聚焦",
+              "polarity": "+",
+              "scent": "拒绝多线失焦",
+              "tier": "firsthand_green",
+              "weight_pct": 80,
+              "anchor_id": "FP-E1",
+              "children": [
+                {
+                  "id": "fg-4-1",
+                  "label": "省物联统一称「联盟发起人」零虚职，单线报备¥7.8万底价",
+                  "polarity": "+",
+                  "scent": "严防渠道串价",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E1"
+                },
+                {
+                  "id": "fg-4-2",
+                  "label": "FDE研发同一窗口只攻坚1个核心交付面，杜绝四线平均撒胡椒面",
+                  "polarity": "+",
+                  "scent": "先保现金单再跑MVP",
+                  "tier": "firsthand_green",
+                  "anchor_id": "FP-E3"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "l2_critic_and_claims": {
+    "objections": [
+      {
+        "id": "fp-obj-1",
+        "title": "四线并行下的 FDE 核心研发注意力稀释与排期撞车风险",
+        "severity": "critical",
+        "detail": "团队核心工程与内容战力高度精干，若省物联 2.0 进场开发、跨境 Shopify 防骗样插件冷启与潮玩固件打样在同一周并发抢算力，极易导致 B 端现金单延期、C 端验证半途而废。",
+        "mitigation": "严格实行硬触发顺序排期：① 区块链线封存零排期；② 潮玩线当前仅走内容发布与零成本商务发单（总架构师仅在自然流或原型获批后介入 3 天）；③ 工程主力聚焦省物联预付到账后的 10 天指挥舱交付与复用既有达人搜寻底座搭跨境 MVP。",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E1"
+      },
+      {
+        "id": "fp-obj-2",
+        "title": "执行惯性导致跳过首关真钱/自然流验证尺提前沉淀固定成本",
+        "severity": "critical",
+        "detail": "方案打磨越精细，团队越容易产生“肯定能成”的乐观错觉，从而在未收齐省物联首付款前先驻场，或在未收 3 家海外店主美元月费前先花 ¥1.2 万注册美国主体、未验短视频求购率前先付打样费。",
+        "mitigation": "把所有重资产支出设为财务物理锁：无渠方通道首笔 ≥50% 到账水单不派驻场；无首批 4 集自然流达标数据不批一分模具打样款；无 3 家种子店真实收款截图不解锁跨境池 2 公司注册费。",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E3"
+      }
+    ],
+    "slop_cut_words": 108400,
+    "slop_cut_notes": [
+      "将 4 条业务线已按计划封板的常规绿灯周报折叠为单行静音胶囊，不再占用早会讨论时长（约 46,200 字）",
+      "剥离各分报告中独立的底层技术参数与竞品铺垫，仅提取跨项目现金敞口与研发排期耦合界面（约 38,500 字）",
+      "把散落在 8 份主案里的财务风控条款收敛为 2 张可一键签批的创始人防抢跑红线卡（约 23,700 字）"
+    ],
+    "claims": [
+      {
+        "id": "fp-c1",
+        "statement": "省物联 2.0 已收敛为 31 人天 v3.0-Pro 三层解耦双步验收案（单线报备底价 ¥7.8 万，对外锚点 ¥14.8–16.8 万），一期 100% 现金且 H1 主机由甲方直采。",
+        "challenge": "未收齐 ≥50%–60% 首笔现金且未闭环 6 项前置核查前，任何人员不得提前驻场或代垫硬件采购款。",
+        "tier": "firsthand_green",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E1"
+      },
+      {
+        "id": "fp-c2",
+        "statement": "国潮桌宠舱定型架构 B2（1.28\" 真圆屏头核 + 85°C 2S 超容底座 + 东莞无源皮肤），1K 整机 BOM ¥121（毛利 67.2%），Gate 1 现金锁死 ≤¥1.2 万且备有 300 套硅胶复模退路。",
+        "challenge": "首批 4 集零投流短视频未验证完播与求购私信尺之前，严禁签署任何模具或大额样机付款单。",
+        "tier": "firsthand_green",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E2"
+      },
+      {
+        "id": "fp-c3",
+        "statement": "跨境出海六路径 Arena 盲评由路径 2B（美元 Shopify/TTS 达人寄样防骗样+跨店黑名单微 SaaS）以 83 分夺冠，Shopify 前 $100 万 0% 抽成，首月池 1 止损上限锁死 ≤¥8,000。",
+        "challenge": "Day 30 未收到 ≥3 家海外店主真实付费到账前，严禁动用池 2（¥1.2 万）注册美国或香港主体。",
+        "tier": "external_amber",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E3"
+      },
+      {
+        "id": "fp-c4",
+        "statement": "依据银发〔2026〕42 号文穿透式监管，境内团队涉发币/做市/资金池属刑事红线，区块链业务已完成物理隔离封存归档。",
+        "challenge": "保持零境内人力投入封存态，绝不为短期快钱触碰刑事穿透红线。",
+        "tier": "firsthand_green",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E4"
+      },
+      {
+        "id": "fp-c5",
+        "statement": "核心组合风险假设：若在未建立严格先后触发闸门的情况下允许两项以上重工程任务同周抢占核心开发人力，或松动预付款与首关验证尺，将击穿轻资产安全垫。",
+        "challenge": "由幕僚长每周按现金水单与验证尺数据执行硬触发排期，杜绝四线平均撒胡椒面。",
+        "tier": "assumption_red",
+        "roles": [
+          "ceo",
+          "cos"
+        ],
+        "anchor_id": "FP-E3"
+      }
+    ]
+  },
+  "l3_evidence_index": [
+    {
+      "id": "FP-E1",
+      "title": "省物联 2.0 v3.0-Pro 双步现金验收、单点报渠方底价与 L0 拒收铁律",
+      "file": "corpus/07_multi_project_portfolio/evidence_ref_01.md",
+      "location": "三层解耦架构总览、阶段报价与进场前置核查门禁",
+      "excerpt": "统一使用「联盟发起人」称谓，严守文档一第5.4节L0国家秘密拒收与零海外API；主推v3.0-Pro双步验收版（31人天，单线报备底价¥7.8万，对外¥14.8–16.8万），一期100%现金且首笔50%–60%预付到账进场，H1主机甲方直采。",
+      "note": "公司近期最确定的 B 端高毛利正向现金流支点。"
+    },
+    {
+      "id": "FP-E2",
+      "title": "国潮桌宠舱 Gate 1 零投流验证总案、架构 B2 ¥121 整机锚点与硅胶复模退路",
+      "file": "corpus/07_multi_project_portfolio/evidence_ref_02.md",
+      "location": "Gate 1 预算锁仓与供应链 RFQ 协同章节（联动硬件 BOM 与 ODM 询盘包）",
+      "excerpt": "Gate 1硬锁≤¥1.2万先发4集零投流视频验完播与求购率，未达标不开模不打样；工程定型架构B2（1.28\"真圆屏+85°C 2S超容底座+东莞无源皮肤），1K整机¥121（毛利67.2%），300套可退守≤¥8,000硅胶复模。",
+      "note": "将消费硬件试错敞口拆解为步步可退的轻量化期权。"
+    },
+    {
+      "id": "FP-E3",
+      "title": "跨境六路径 Arena 赛马（路径 2B 83 分夺冠）与五万四池 Day 30 真钱闸门",
+      "file": "corpus/07_multi_project_portfolio/evidence_ref_03.md",
+      "location": "第 6.1 节 Arena 量化盲评 & 第 7–9 节缝隙③主刀与四池止损",
+      "excerpt": "路径2B海外美元微SaaS以83分夺冠（路径1B 73分作退路，一件代发15分淘汰）；聚焦$49–$129/月达人寄样防骗样与跨店履约黑名单，Day 0–30锁死池1≤¥8,000，未收齐≥3家真实付费店前绝不动用¥1.2万注册海外公司。",
+      "note": "与团队强 AI/FDE 底牌最契合的零库存美元经常性收入增长极。"
+    },
+    {
+      "id": "FP-E4",
+      "title": "区块链与数据出海 42 号文穿透式监管 5 红 2 绿物理隔离档案",
+      "file": "corpus/07_multi_project_portfolio/evidence_ref_04.md",
+      "location": "银发〔2026〕42 号文核心红线与纯境外技术服务边界",
+      "excerpt": "境内团队参与境外发币、公募融资、做市护盘、二级分润及资金归集实行穿透式刑事追责（5红一票否决）；仅纯境外独立主体提供无币化B2B技术开发且全链隔离具有可探讨绿区，当前列为封存合规储备。",
+      "note": "前置排清刑事地雷，零试错损耗保护主业团队安全。"
+    }
+  ],
+  "director_walkthrough": {
+    "title": "跨项目 CEO 早会异常差分看板 · 4 幕分屏快报",
+    "presenter_name": "幕僚长",
+    "presenter_role": "联合财务风控官呈报本周 3 项实质跃迁与 2 道防抢跑现金铁闸",
+    "mode_hint": "默认静音零打扰：4 项稳态绿灯已自动折叠，按 ← / → 键 20 秒刷完本周 3 大跃迁与 2 道待批红线；点「🔊 语音同步带讲」听 2.5 分钟晨会快报。",
+    "beats": [
+      {
+        "id": "fp-beat-1",
+        "order": 1,
+        "beat_type": "hook",
+        "label": "四线组合底牌",
+        "slide_headline": "B端收预付造血，双创新线首月总敞口死锁 ≤2 万",
+        "focal_kpi": "≤¥2.0万",
+        "focal_caption": "潮玩 Gate 1 (≤¥1.2万) + 跨境池 1 (≤¥8k) 首关总风险封顶；4 项绿灯静音归档",
+        "executive_note": "早上好！近 28 万字的全仓周报已经替您滤掉了所有常规绿灯废话：区块链红区封存零消耗，省物联负责赚确定性纯软现金，潮玩和跨境微 SaaS 全部锁在两万块以内的极轻首关里验证。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l0-verdict-box",
+        "anchor_id": "FP-E3",
+        "turn_ids": [
+          "fp-t1",
+          "fp-t2"
+        ]
+      },
+      {
+        "id": "fp-beat-2",
+        "order": 2,
+        "beat_type": "board",
+        "label": "本周三大Delta",
+        "slide_headline": "省物联 ¥7.8万双步案、潮玩架构 B2 与跨境 83 分主刀定型",
+        "focal_kpi": "3 项跃迁",
+        "focal_caption": "拆掉 Meego 死锁、纠偏 1.54\" 方屏压至整机 ¥121、锁定防骗样美元插件",
+        "executive_note": "看右屏本周三项实质突破：省物联用存在性脱敏网关拆了跨企买席位的死结；国潮桌宠硬件定型架构 B2 并备好 300 套硅胶复模退路；跨境淘汰铺货，锁定 83 分达人寄样防骗样美元插件。",
+        "target_view": "spotlight",
+        "spotlight_target": "#progress-delta-card",
+        "anchor_id": "FP-E1",
+        "turn_ids": [
+          "fp-t3",
+          "fp-t4"
+        ]
+      },
+      {
+        "id": "fp-beat-3",
+        "order": 3,
+        "beat_type": "risk",
+        "label": "两道抢跑熔断",
+        "slide_headline": "严禁无预付驻场垫硬件，严禁未过验证尺提前开模设公司",
+        "focal_kpi": "2 道红线",
+        "focal_caption": "省物联首笔 ≥50% 现金到账才进场；潮玩看求购尺、跨境看 3 店真钱到账",
+        "executive_note": "越是方案顺畅越要防团队抢跑：第一，省物联没见到五成以上预付款绝不派人驻场、绝不代买三万块主机；第二，潮玩没跑通自然流不开模，跨境没收到三家海外店主真钱绝不花一万二注册公司。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l2-objections",
+        "anchor_id": "FP-E3",
+        "turn_ids": [
+          "fp-t5",
+          "fp-t6"
+        ]
+      },
+      {
+        "id": "fp-beat-4",
+        "order": 4,
+        "beat_type": "decision",
+        "label": "早会60秒批复",
+        "slide_headline": "签发两道现金锁仓令 + 按触发顺序集中调度 FDE 算力",
+        "focal_kpi": "60秒拍板",
+        "focal_caption": "勾选右屏 3 条决议一键导出 8 行微信早会口信，即刻派发各业务线",
+        "executive_note": "今天早会只需您在右屏确认这三条纪律并一键发出老板口信：工程研发拒绝撒胡椒面，优先保省物联预付到账后的十天亮灯交付，同时复用现成达人搜寻代码二十天搭出防骗样最小原型。",
+        "target_view": "spotlight",
+        "spotlight_target": "#l0-actions-card",
+        "anchor_id": "FP-E1",
+        "turn_ids": [
+          "fp-t7",
+          "fp-t8"
+        ]
+      }
+    ]
+  },
+  "audio_brief": {
+    "title": "CEO 早会异常差分快报 · 四大板块跃迁与两道现金闸门（约 2.5 分钟）",
+    "target_duration_sec": 150,
+    "speakers": [
+      {
+        "id": "cos",
+        "name": "幕僚长（策略总监）",
+        "role": "跨项目异常差分与资源统筹主讲",
+        "voice": "zh-CN-XiaoxiaoNeural"
+      },
+      {
+        "id": "controller",
+        "name": "财务与风控官",
+        "role": "现金锁仓与防多线失焦质询",
+        "voice": "zh-CN-YunjianNeural"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "fp-ch1",
+        "title": "绿灯静音：四项合规底盘封板与首月两万敞口锁仓",
+        "linked_layer": "l0"
+      },
+      {
+        "id": "fp-ch2",
+        "title": "三大跃迁：省物联双步案、潮玩架构 B2 与跨境 83 分主刀",
+        "linked_layer": "l1"
+      },
+      {
+        "id": "fp-ch3",
+        "title": "两道红线：防无预付驻场与防未过尺提前投重资产",
+        "linked_layer": "l2"
+      },
+      {
+        "id": "fp-ch4",
+        "title": "早会批复：按触发顺序排算力，一分钟签发口信",
+        "linked_layer": "l0"
+      }
+    ],
+    "turns": [
+      {
+        "id": "fp-t1",
+        "speaker": "cos",
+        "chapter_id": "fp-ch1",
+        "text": "早上好，开始两分半钟跨项目早会快报。全仓近二十八万字的一手材料里，区块链红区物理隔离封存、国潮桌宠舱去迷信人物圣经、省物联联盟发起人称谓规范和跨境全景知识库这四项绿灯稳态已经静音归档。今天只聚焦三项航向跃迁和两道现金红线。",
+        "anchor_id": "FP-E4"
+      },
+      {
+        "id": "fp-t2",
+        "speaker": "controller",
+        "chapter_id": "fp-ch1",
+        "text": "四条业务线听起来盘子不小，我先问最核心的财务底线：如果潮玩和跨境这两条新线首月同时试错受挫，我们最多会亏多少真金白银？",
+        "anchor_id": "FP-E3"
+      },
+      {
+        "id": "fp-t3",
+        "speaker": "cos",
+        "chapter_id": "fp-ch2",
+        "text": "两条新线首关加起来最大现金敞口死锁在两万块以内！再看本周三项实质突破：第一，省物联二点零拆掉了飞书跨企席位死锁，定型七万八纯软双步验收底价；第二，潮玩硬件纠偏一点二八寸真圆屏和底座车规超容，双厂拆单把整机压到一百二十一块，还备好三百套硅胶复模退路；第三，跨境六路径赛马锁定八十三分的达人寄样防骗样美元插件。",
+        "anchor_id": "FP-E1"
+      },
+      {
+        "id": "fp-t4",
+        "speaker": "controller",
+        "chapter_id": "fp-ch2",
+        "text": "方案打磨得越漂亮，下面执行团队越容易上头抢跑！我盯紧两个最容易漏钱的口子：省物联会不会还没拿到预付款就先派人驻场垫买服务器？新线会不会还没见回头钱就急着开模、注册美国公司？",
+        "anchor_id": "FP-E1"
+      },
+      {
+        "id": "fp-t5",
+        "speaker": "cos",
+        "chapter_id": "fp-ch3",
+        "text": "这正是今天呈请创始人批复的两张红色熔断令：省物联只对渠方单点报底价，首笔五到六成现金不到账、六项前置核查没跑完绝不进场，三万块的推理主机一律由甲方直采；潮玩本周只发零成本五厂询盘单和商标盲查，没跑通四集自然流求购尺绝不付一分模具打样钱。",
+        "anchor_id": "FP-E2"
+      },
+      {
+        "id": "fp-t6",
+        "speaker": "controller",
+        "chapter_id": "fp-ch3",
+        "text": "跨境微软件那边也要一样的冷酷尺度：在第三十天收到至少三家海外店主真金白银刷卡付费之前，绝不能动用第二池那一万二去注册海外公司。另外，总架构师的工程研发算力怎么防撞车？",
+        "anchor_id": "FP-E3"
+      },
+      {
+        "id": "fp-t7",
+        "speaker": "cos",
+        "chapter_id": "fp-ch4",
+        "text": "研发严格按现金触发排队，绝不撒胡椒面：第一顺位保省物联预付款到账后的十个工作日指挥舱亮灯交付；并行窗口复用现成达人搜寻代码，二十天搭出防骗样最小原型去跑种子店礼宾陪跑；潮玩硬件只在自然流达标后才切入三天现货原型验证。",
+        "anchor_id": "FP-E3"
+      },
+      {
+        "id": "fp-t8",
+        "speaker": "controller",
+        "chapter_id": "fp-ch4",
+        "text": "现金牛压舱、高赔率期权锁死两万试错上限、刑事与涉密红线物理清零。请直接在看板勾选批复，一键导出八行早会决议派单开工！",
+        "anchor_id": "FP-E1"
+      }
+    ]
+  }
+}
